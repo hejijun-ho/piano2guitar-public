@@ -310,6 +310,14 @@ Without any paired data, a Transformer pre-trained to reconstruct guitar tabs an
 
 \textbf{Code and demos.} Code and run queues: \url{https://github.com/hejijun-ho/piano2guitar-public}. Audio demos (piano source vs.\ outputs): \url{https://scf1030.asuscomm.com:18082/demo/}.
 
+\section{Additional Details}\label{app:details}
+
+\textbf{Reward terms.} $R_\text{mel}$ aligns the tab's top line to the piano melody monotonically and allows a global transposition chosen among 12 keys. $R_\text{chord}$ is a role-weighted chord-tone coverage with a boundary dynamic program. $R_\text{diff}$ uses quantiles of $D$ on GAPS as level boundaries. $R_\text{style}$ compares batch histograms of open-string share, chord-shape share and notes per beat with GAPS references per level.
+
+\textbf{Hand model constants} (from GAPS training tabs): comfortable span 59.6\,mm (75th percentile), maximum span 112.8\,mm (99.5th), free hand speed 637\,mm/s (95th); 99.88\,\% of real GAPS time points are feasible under these limits.
+
+\textbf{Listening-test protocol.} Passages are bars 16--31 of each song, played window bars 4--11, beam 2$\times$8 for every model. Round~2 kept the round-1 piano, Old and B2 clips byte for byte; raters gave a nickname so that returning raters could be linked (3 of 4 had done round~1). Mean overall rating by presentation position (positions 1--4: 2.80, 3.25, 3.10, 2.80) shows no trend, so the random order did not favour later versions.
+
 \section{AI Usage Statement}
 An AI coding assistant was used to help write and debug code, run and log experiments, and draft text. All design decisions, results and claims were checked by the authors.
 
@@ -330,13 +338,5 @@ An AI coding assistant was used to help write and debug code, run and log experi
 
 \smallskip\noindent\emph{Work by team members referred to in the text:} the independent end-to-end replication with annotated inputs (\secref{sec:e2e}), the voicing reward idea, and the seam-metric boundary bug report, all by S.-W. Ho.
 \end{CJK*}
-
-\section{Additional Details}\label{app:details}
-
-\textbf{Reward terms.} $R_\text{mel}$ aligns the tab's top line to the piano melody monotonically and allows a global transposition chosen among 12 keys. $R_\text{chord}$ is a role-weighted chord-tone coverage with a boundary dynamic program. $R_\text{diff}$ uses quantiles of $D$ on GAPS as level boundaries. $R_\text{style}$ compares batch histograms of open-string share, chord-shape share and notes per beat with GAPS references per level.
-
-\textbf{Hand model constants} (from GAPS training tabs): comfortable span 59.6\,mm (75th percentile), maximum span 112.8\,mm (99.5th), free hand speed 637\,mm/s (95th); 99.88\,\% of real GAPS time points are feasible under these limits.
-
-\textbf{Listening-test protocol.} Passages are bars 16--31 of each song, played window bars 4--11, beam 2$\times$8 for every model. Round~2 kept the round-1 piano, Old and B2 clips byte for byte; raters gave a nickname so that returning raters could be linked (3 of 4 had done round~1). Mean overall rating by presentation position (positions 1--4: 2.80, 3.25, 3.10, 2.80) shows no trend, so the random order did not favour later versions.
 
 \end{document}
