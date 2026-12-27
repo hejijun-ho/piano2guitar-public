@@ -304,7 +304,7 @@ Content quality is bounded by melody extraction and, for audio, by transcription
 \section{Conclusion}\label{sec:conclusion}
 Without any paired data, a Transformer pre-trained to reconstruct guitar tabs and fine-tuned with rule-rewarded GRPO arranges piano for guitar with better harmony than a strong rule system and follows a requested difficulty, which rule systems cannot. Three lessons stand out. Constrained decoding needs constrained log-probabilities, or long RL runs collapse. The end-to-end ceiling is set by the input front end, not the arranger. And objective fidelity is not what listeners reward: a reward fitted to listener ratings (melody on top, not too many notes) closed about half of the gap to the rule baseline, while a well-motivated voicing reward did not. Larger listening tests and human playing tests are the next steps.
 
-\textbf{Code and demos.} Code, run queues and checkpoints: \url{https://github.com/hejijun-ho/piano2guitar-public}. Audio demos (piano source vs.\ outputs): \url{https://scf1030.asuscomm.com:18082/demo/}.
+\textbf{Code and demos.} Code and run queues: \url{https://github.com/hejijun-ho/piano2guitar-public}. Audio demos (piano source vs.\ outputs): \url{https://scf1030.asuscomm.com:18082/demo/}.
 
 \section{AI Usage Statement}
 An AI coding assistant was used to help write and debug code, run and log experiments, and draft text. All design decisions, results and claims were checked by the authors.
