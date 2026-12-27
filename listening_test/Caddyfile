@@ -1,0 +1,45 @@
+# TLS front for the listening test (mp510). Router: "bot" 18082 -> :8082, "bot-tls" 443 -> :8443.
+# Certificate for scf1030.asuscomm.com from Let's Encrypt via the TLS-ALPN challenge on external 443 (-> :8443);
+# the same certificate also serves :8082, where plain-HTTP requests are redirected to HTTPS on the same port.
+{
+	https_port 8443
+	http_port 8088
+	servers {
+		listener_wrappers {
+			http_redirect
+			tls
+		}
+		# no HTTP/3: Caddy would advertise h3 on UDP :8082, which the router does not forward (external 18082)
+		protocols h1 h2
+	}
+}
+
+scf1030.asuscomm.com:8443, scf1030.asuscomm.com:8082 {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	encode gzip
+	# round 2 (12-16): new vs old Ours vs B2, designed from round 1; its own server, data and admin key
+	redir /r2 /r2/
+	handle_path /r2/* {
+		reverse_proxy p2g_listen_r2:8092
+	}
+	# talk demo (12-20): static page, piano vs llc_lis3 vs tmeldq5_llc on 6 choruses (report/talk/site)
+	redir /demo /demo/
+	handle_path /demo/* {
+		header Cache-Control "no-cache"
+		reverse_proxy p2g_demo:8093
+	}
+	# front-end A/B survey (12-25): old vs new timing front end on beginner-like choruses (build_fe_survey.py)
+	redir /fe /fe/
+	handle_path /fe/* {
+		reverse_proxy p2g_listen_fe:8094
+	}
+	# the withdrawn correction survey (never sent, 0 responses) points to round 2
+	redir /fix* /r2/
+	handle {
+		reverse_proxy p2g_listen:8090
+	}
+}

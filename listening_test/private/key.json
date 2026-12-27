@@ -1,0 +1,277 @@
+{
+ "clips": {
+  "647c5954fa48": {
+   "sid": 570,
+   "system": "piano",
+   "role": "mos"
+  },
+  "1ffceae7515b": {
+   "sid": 570,
+   "system": "ours",
+   "role": "mos"
+  },
+  "046ea59764fc": {
+   "sid": 570,
+   "system": "b2",
+   "role": "mos"
+  },
+  "3a696b1851ab": {
+   "sid": 570,
+   "system": "b1",
+   "role": "mos"
+  },
+  "0dd5ef8bcc17": {
+   "sid": 570,
+   "system": "ours_audio",
+   "role": "mos"
+  },
+  "13bf9fbd2919": {
+   "sid": 540,
+   "system": "piano",
+   "role": "mos"
+  },
+  "d2b6b744f482": {
+   "sid": 540,
+   "system": "ours",
+   "role": "mos"
+  },
+  "0d208f956998": {
+   "sid": 540,
+   "system": "b2",
+   "role": "mos"
+  },
+  "4b74cfc74994": {
+   "sid": 540,
+   "system": "b1",
+   "role": "mos"
+  },
+  "e178e55fe553": {
+   "sid": 540,
+   "system": "ours_audio",
+   "role": "mos"
+  },
+  "2bfcc8d86ddd": {
+   "sid": 520,
+   "system": "piano",
+   "role": "mos"
+  },
+  "0c00ce9169bc": {
+   "sid": 520,
+   "system": "ours",
+   "role": "mos"
+  },
+  "df210d1c4d77": {
+   "sid": 520,
+   "system": "b2",
+   "role": "mos"
+  },
+  "fd11dd6f3e94": {
+   "sid": 520,
+   "system": "b1",
+   "role": "mos"
+  },
+  "0b98e61bd483": {
+   "sid": 520,
+   "system": "ours_audio",
+   "role": "mos"
+  },
+  "1b4a3a1e2cf1": {
+   "sid": 710,
+   "system": "piano",
+   "role": "mos"
+  },
+  "3277f49c3ba0": {
+   "sid": 710,
+   "system": "ours",
+   "role": "mos"
+  },
+  "041aa13298ca": {
+   "sid": 710,
+   "system": "b2",
+   "role": "mos"
+  },
+  "0da1a8f65cc4": {
+   "sid": 710,
+   "system": "b1",
+   "role": "mos"
+  },
+  "2e205421b0b2": {
+   "sid": 710,
+   "system": "ours_audio",
+   "role": "mos"
+  },
+  "e862b970b489": {
+   "sid": 780,
+   "system": "piano",
+   "role": "mos"
+  },
+  "200597a699c8": {
+   "sid": 780,
+   "system": "ours",
+   "role": "mos"
+  },
+  "580dbb8dd593": {
+   "sid": 780,
+   "system": "b2",
+   "role": "mos"
+  },
+  "e0d8397773b6": {
+   "sid": 780,
+   "system": "b1",
+   "role": "mos"
+  },
+  "7b262fe8306f": {
+   "sid": 780,
+   "system": "ours_audio",
+   "role": "mos"
+  },
+  "c390833d61da": {
+   "sid": 40,
+   "system": "piano",
+   "role": "diff"
+  },
+  "3fb95f46a3ae": {
+   "sid": 40,
+   "system": "beg",
+   "role": "diff"
+  },
+  "269b670b1c31": {
+   "sid": 40,
+   "system": "int",
+   "role": "diff"
+  },
+  "8caae839302b": {
+   "sid": 40,
+   "system": "adv",
+   "role": "diff"
+  },
+  "30ec512ec6e2": {
+   "sid": 450,
+   "system": "piano",
+   "role": "diff"
+  },
+  "f75b07134016": {
+   "sid": 450,
+   "system": "beg",
+   "role": "diff"
+  },
+  "fa9f8e9a4656": {
+   "sid": 450,
+   "system": "int",
+   "role": "diff"
+  },
+  "e84bf16afb28": {
+   "sid": 450,
+   "system": "adv",
+   "role": "diff"
+  },
+  "6268e8b949cc": {
+   "sid": 270,
+   "system": "piano",
+   "role": "diff"
+  },
+  "4a0be14fb700": {
+   "sid": 270,
+   "system": "beg",
+   "role": "diff"
+  },
+  "0f889e5ff52c": {
+   "sid": 270,
+   "system": "int",
+   "role": "diff"
+  },
+  "6ba6f46ac263": {
+   "sid": 270,
+   "system": "adv",
+   "role": "diff"
+  },
+  "b879105f47a3": {
+   "sid": 70,
+   "system": "piano",
+   "role": "long"
+  },
+  "93d8c846bc6e": {
+   "sid": 70,
+   "system": "ours",
+   "role": "long"
+  },
+  "915f395bcf52": {
+   "sid": 410,
+   "system": "piano",
+   "role": "long"
+  },
+  "9da4c208384f": {
+   "sid": 410,
+   "system": "ours",
+   "role": "long"
+  },
+  "a61d5e700876": {
+   "sid": 570,
+   "system": "catch",
+   "role": "mos",
+   "from_sid": 540
+  }
+ },
+ "songs": [
+  {
+   "sid": 570,
+   "role": "mos",
+   "tempo": 100.0,
+   "clips": {}
+  },
+  {
+   "sid": 540,
+   "role": "mos",
+   "tempo": 100.0,
+   "clips": {}
+  },
+  {
+   "sid": 520,
+   "role": "mos",
+   "tempo": 100.0,
+   "clips": {}
+  },
+  {
+   "sid": 710,
+   "role": "mos",
+   "tempo": 100.0,
+   "clips": {}
+  },
+  {
+   "sid": 780,
+   "role": "mos",
+   "tempo": 100.0,
+   "clips": {}
+  },
+  {
+   "sid": 40,
+   "role": "diff",
+   "tempo": 100.0,
+   "clips": {}
+  },
+  {
+   "sid": 450,
+   "role": "diff",
+   "tempo": 100.0,
+   "clips": {}
+  },
+  {
+   "sid": 270,
+   "role": "diff",
+   "tempo": 100.0,
+   "clips": {}
+  },
+  {
+   "sid": 70,
+   "role": "long",
+   "tempo": 100.0,
+   "clips": {}
+  },
+  {
+   "sid": 410,
+   "role": "long",
+   "tempo": 100.0,
+   "clips": {}
+  }
+ ]
+}

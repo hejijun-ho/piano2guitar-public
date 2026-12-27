@@ -1,0 +1,58 @@
+% Method overview. Included by main.tex inside figure* (scaled to \textwidth); test page: figs/method_standalone.tex.
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >={Stealth[length=1.7mm]},
+  box/.style={draw, rounded corners=1.5pt, align=center, inner sep=2pt, text width=24mm, minimum height=8.5mm, fill=white},
+  data/.style={box, fill=gray!14},
+  model/.style={box, fill=blue!10, draw=blue!55!black, line width=.7pt},
+  rew/.style={box, fill=orange!13, draw=orange!60!black, text width=36mm},
+  stage/.style={draw=gray!65, dashed, rounded corners=3pt, inner xsep=2.5mm, inner ysep=1.6mm},
+  lab/.style={font=\sffamily\bfseries\scriptsize, anchor=west, inner sep=0pt},
+  arr/.style={->, line width=.6pt},
+  note/.style={font=\sffamily\tiny, text=black!75}
+]
+\def\dx{3.05}
+% ======== Stage 1 ========
+\node[lab] (l1) at (-1.25, .95) {Stage 1 \textmd{-- self-supervised pre-training on guitar tabs only (GAPS)}};
+\node[data]  (gaps) at (0,0)      {Guitar tab $y$\\(GAPS)};
+\node[box]   (E1)   at (\dx,0)    {Content extractor $E$\\melody + chord/beat};
+\node[box]   (aug)  at (2*\dx,0)  {Augment: pianoize $E(y)$,\\simplify target $y$};
+\node[box]   (hind) at (3*\dx,0)  {Hindsight condition\\tokens $D(y)$, span$(y)$};
+\node[model] (T1)   at (4*\dx,0)  {Transformer\\85M, decoder-only};
+\node[box]   (ce)   at (5*\dx,0)  {Cross-entropy:\\reconstruct $y$};
+\foreach \a/\b in {gaps/E1, E1/aug, aug/hind, hind/T1, T1/ce} \draw[arr] (\a) -- (\b);
+\begin{scope}[on background layer]\node[stage, fit=(l1)(gaps)(ce)] {};\end{scope}
+
+% ======== Stage 2 / 3 ========
+\def\yb{-2.55}
+\node[lab] (l2) at (-1.25, \yb+.95) {Stage 2 \textmd{-- GRPO with rule rewards on piano input (no paired data)} \;\;+\;\; Stage 3 \textmd{-- listener-derived reward terms}};
+\node[data]  (pop)  at (0,\yb)      {Piano segment $x$\\(POP909)};
+\node[box]   (E2)   at (\dx,\yb)    {Learned melody\\+ chord recogniser};
+\node[box]   (cond) at (2*\dx,\yb)  {+ random condition\\beg / int / adv, hand};
+\node[model] (pol)  at (4*\dx,\yb)  {Policy $\pi_\theta$\\(init.\ from Stage 1)};
+\node[box]   (samp) at (5*\dx,\yb)  {Sample $G{=}8$ tabs,\\grammar-constrained};
+\draw[arr] (pop) -- (E2); \draw[arr] (E2) -- (cond); \draw[arr] (cond) -- (pol); \draw[arr] (pol) -- (samp);
+\draw[arr, gray!70!black, densely dotted] (T1) -- node[right, note]{init.\ weights} (pol);
+\def\yr{-4.15}
+\node[rew] (r2)  at (4.75*\dx,\yr) {\textbf{Rule rewards} vs.\ the piano:\\melody F1, chord recognition,\\difficulty, GAPS style match};
+\node[rew] (r3)  at (3.05*\dx,\yr) {\textbf{Stage 3 listener terms}:\\melody on top, onset sync,\\density hinge ($>$3.4 notes/beat)};
+\node[box, text width=36mm] (adv) at (1.2*\dx,\yr) {Group-relative advantage\\$A_i=(r_i-\mathrm{mean}\,r)/\mathrm{std}\,r$,\\log-prob over legal tokens only};
+\draw[arr] (samp) -- (samp |- r2.north);
+\draw[arr, dashed] (r3) -- node[above, note]{$+$} (r2);
+\draw[arr] (r2.south) -- ++(0,-.32) -| node[pos=.25, above, note]{rewards $r_1,\dots,r_G$} (adv.south);
+\draw[arr] (adv.north) |- node[pos=.75, above, note]{policy-gradient update} ($(pol.south)+(0,-.38)$) -- (pol.south);
+\coordinate (lowr) at ($(r2.south)+(0,-.42)$);
+\begin{scope}[on background layer]\node[stage, fit=(l2)(pop)(samp)(adv)(r2)(lowr)] {};\end{scope}
+
+% ======== Inference ========
+\def\yc{-7.0}
+\node[lab] (l3) at (-1.25, \yc+.95) {Inference \textmd{-- whole song, MIDI or audio}};
+\node[data]  (in)   at (0,\yc)      {Piano MIDI\\or audio};
+\node[box]   (fe)   at (\dx,\yc)    {Timing front end:\\Basic Pitch (audio),\\beat tracking + fix};
+\node[box]   (E3)   at (2*\dx,\yc)  {Learned melody\\+ chords per beat};
+\node[model] (pol2) at (3*\dx,\yc)  {Trained policy\\+ user condition};
+\node[box]   (seam) at (4*\dx,\yc)  {4-bar segments,\\beam 2$\times$8 with\\seam score};
+\node[data]  (out)  at (5*\dx,\yc)  {Guitar tab\\(MusicXML / audio)};
+\foreach \a/\b in {in/fe, fe/E3, E3/pol2, pol2/seam, seam/out} \draw[arr] (\a) -- (\b);
+\begin{scope}[on background layer]\node[stage, fit=(l3)(in)(out)(fe)] {};\end{scope}
+\end{tikzpicture}

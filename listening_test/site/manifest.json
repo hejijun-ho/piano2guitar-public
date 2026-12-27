@@ -1,0 +1,106 @@
+{
+ "songs": [
+  {
+   "song": "93be58c1364f",
+   "role": "mos",
+   "clips": [
+    "1ffceae7515b",
+    "046ea59764fc",
+    "3a696b1851ab",
+    "0dd5ef8bcc17",
+    "a61d5e700876"
+   ],
+   "reference": "647c5954fa48"
+  },
+  {
+   "song": "98dabc0a1c97",
+   "role": "mos",
+   "clips": [
+    "d2b6b744f482",
+    "0d208f956998",
+    "4b74cfc74994",
+    "e178e55fe553"
+   ],
+   "reference": "13bf9fbd2919"
+  },
+  {
+   "song": "607e64f8ca94",
+   "role": "mos",
+   "clips": [
+    "0c00ce9169bc",
+    "df210d1c4d77",
+    "fd11dd6f3e94",
+    "0b98e61bd483"
+   ],
+   "reference": "2bfcc8d86ddd"
+  },
+  {
+   "song": "c24c37c72328",
+   "role": "mos",
+   "clips": [
+    "3277f49c3ba0",
+    "041aa13298ca",
+    "0da1a8f65cc4",
+    "2e205421b0b2"
+   ],
+   "reference": "1b4a3a1e2cf1"
+  },
+  {
+   "song": "3c1d6809639a",
+   "role": "mos",
+   "clips": [
+    "200597a699c8",
+    "580dbb8dd593",
+    "e0d8397773b6",
+    "7b262fe8306f"
+   ],
+   "reference": "e862b970b489"
+  },
+  {
+   "song": "e28137f8a503",
+   "role": "diff",
+   "clips": [
+    "3fb95f46a3ae",
+    "269b670b1c31",
+    "8caae839302b"
+   ],
+   "reference": "c390833d61da"
+  },
+  {
+   "song": "1e55c5d8a0be",
+   "role": "diff",
+   "clips": [
+    "f75b07134016",
+    "fa9f8e9a4656",
+    "e84bf16afb28"
+   ],
+   "reference": "30ec512ec6e2"
+  },
+  {
+   "song": "7ccd1b599cb4",
+   "role": "diff",
+   "clips": [
+    "4a0be14fb700",
+    "0f889e5ff52c",
+    "6ba6f46ac263"
+   ],
+   "reference": "6268e8b949cc"
+  },
+  {
+   "song": "dba50f248ec2",
+   "role": "long",
+   "clips": [
+    "93d8c846bc6e"
+   ],
+   "reference": "b879105f47a3"
+  },
+  {
+   "song": "4ccbe81f3b89",
+   "role": "long",
+   "clips": [
+    "9da4c208384f"
+   ],
+   "reference": "915f395bcf52"
+  }
+ ]
+}

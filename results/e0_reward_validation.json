@@ -1,0 +1,101 @@
+{
+ "playability": {
+  "viterbi_mm": {
+   "mean_real": 0.9109092909170482,
+   "mean_span": 0.4834076765407872,
+   "mean_jump": 0.565428528607898,
+   "auc_span": 0.9885011506510142,
+   "auc_jump": 0.9760152507649726
+  },
+  "local_mm": {
+   "mean_real": 0.9955869531791538,
+   "mean_span": 0.8291908589087028,
+   "mean_jump": 0.9239534368706298,
+   "auc_span": 0.9733649570842411,
+   "auc_jump": 0.7784506790810091
+  },
+  "local_fret": {
+   "mean_real": 0.993516232722609,
+   "mean_span": 0.8271693039777073,
+   "mean_jump": 0.9042762873261639,
+   "auc_span": 0.9691852287665819,
+   "auc_jump": 0.7994772842752079
+  }
+ },
+ "content": {
+  "monotonic": {
+   "auc_reasonable_vs_unreasonable": 0.9942637000779097,
+   "mean_octave": 1.0,
+   "mean_key": 1.0,
+   "mean_drop_orn": 0.8622,
+   "mean_anticipate": 0.9944,
+   "mean_shuffle_mel": 0.2238,
+   "mean_other_song": 0.1129,
+   "mean_wrong_notes": 0.4767
+  },
+  "positional": {
+   "auc_reasonable_vs_unreasonable": 0.9144391370463535,
+   "mean_octave": 1.0,
+   "mean_key": 1.0,
+   "mean_drop_orn": 0.589,
+   "mean_anticipate": 0.9606,
+   "mean_shuffle_mel": 0.2309,
+   "mean_other_song": 0.1028,
+   "mean_wrong_notes": 0.4906
+  },
+  "hungarian": {
+   "auc_reasonable_vs_unreasonable": 0.8536777979735239,
+   "mean_octave": 1.0,
+   "mean_key": 1.0,
+   "mean_drop_orn": 0.8626,
+   "mean_anticipate": 0.9961,
+   "mean_shuffle_mel": 0.9383,
+   "mean_other_song": 0.5862,
+   "mean_wrong_notes": 0.7265
+  },
+  "harm_weighted_aligned": {
+   "auc_reasonable_vs_unreasonable": 0.8418032972820705,
+   "mean_octave": 0.9206,
+   "mean_key": 0.9206,
+   "mean_drop_orn": 0.876,
+   "mean_anticipate": 0.9103,
+   "mean_drop_5th": 0.8938,
+   "mean_other_song": 0.3097,
+   "mean_wrong_acc": 0.756,
+   "mean_drop_3rd": 0.8241
+  },
+  "harm_weighted_noalign": {
+   "auc_reasonable_vs_unreasonable": 0.8454545342062184,
+   "mean_octave": 0.9091,
+   "mean_key": 0.9091,
+   "mean_drop_orn": 0.8579,
+   "mean_anticipate": 0.8813,
+   "mean_drop_5th": 0.8754,
+   "mean_other_song": 0.2001,
+   "mean_wrong_acc": 0.7052,
+   "mean_drop_3rd": 0.7999
+  },
+  "harm_binary": {
+   "auc_reasonable_vs_unreasonable": 0.8653757749206777,
+   "mean_octave": 1.0,
+   "mean_key": 0.9984,
+   "mean_drop_orn": 0.8454,
+   "mean_anticipate": 0.8059,
+   "mean_drop_5th": 0.8403,
+   "mean_other_song": 0.0425,
+   "mean_wrong_acc": 0.3845,
+   "mean_drop_3rd": 0.7501
+  },
+  "tex": {
+   "auc_reasonable_vs_unreasonable": 0.8524185608942989,
+   "mean_octave": 0.9039,
+   "mean_key": 0.9039,
+   "mean_drop_orn": 0.8619,
+   "mean_anticipate": 0.8446,
+   "mean_drop_5th": 0.8985,
+   "mean_other_song": 0.268,
+   "mean_wrong_acc": 0.6794,
+   "mean_drop_3rd": 0.757
+  }
+ }
+}

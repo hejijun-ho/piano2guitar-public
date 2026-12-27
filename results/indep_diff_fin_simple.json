@@ -1,0 +1,43 @@
+{
+ "name": "fin_simple",
+ "D": {
+  "means": {
+   "beg": 0.375,
+   "int": 0.646,
+   "adv": 1.017
+  },
+  "pair_order": 0.987
+ },
+ "a_move": {
+  "means": {
+   "beg": 0.926,
+   "int": 1.28,
+   "adv": 1.534
+  },
+  "pair_order": 0.833
+ },
+ "a_string": {
+  "means": {
+   "beg": 0.893,
+   "int": 1.09,
+   "adv": 1.324
+  },
+  "pair_order": 0.917
+ },
+ "ft_diff": {
+  "means": {
+   "beg": 2.122,
+   "int": 3.204,
+   "adv": 5.231
+  },
+  "pair_order": 0.99
+ },
+ "density": {
+  "means": {
+   "beg": 2.781,
+   "int": 3.141,
+   "adv": 3.31
+  },
+  "pair_order": 0.763
+ }
+}

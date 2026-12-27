@@ -1,0 +1,31 @@
+# datasets (scripts/download_data.py), checkpoints, logs
+data/
+runs/
+logs/
+*.pt
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+results/demo/*.mp3
+results/demo/*.wav
+results/demo/*_piano.mid
+# listening test: generated audio and working files (rebuild with listening_test/build_stimuli.py)
+listening_test/site/audio/
+listening_test/private/work/
+listening_test/data/
+out/
+report/demo/audio/
+# front-end A/B survey build
+listening_test/fe_build/site/audio/
+# report LaTeX build files
+report/paper/*.aux
+report/paper/*.log
+report/paper/*.blg
+report/paper/*.bbl
+report/paper/*.out
+report/paper/figs/*.aux
+report/paper/figs/*.log
+report/paper/figs/*.pdf
+listening_test/red_build/site/audio/
+listening_test/red_build/private/

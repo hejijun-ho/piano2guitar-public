@@ -1,0 +1,47 @@
+{
+ "beg": {
+  "n": 3560,
+  "D": 0.396,
+  "a_move": 1.124,
+  "a_string": 0.972,
+  "ft_diff": 2.322,
+  "density": 3.302,
+  "f_mean_fret": 1.913,
+  "f_poly": 1.445,
+  "f_open": 0.32,
+  "f_density": 3.302,
+  "f_chord_frac": 0.101,
+  "f_bass_frac": 0.202,
+  "f_range": 25.283
+ },
+ "int": {
+  "n": 3569,
+  "D": 0.687,
+  "a_move": 1.466,
+  "a_string": 1.188,
+  "ft_diff": 3.398,
+  "density": 3.704,
+  "f_mean_fret": 3.544,
+  "f_poly": 1.523,
+  "f_open": 0.212,
+  "f_density": 3.704,
+  "f_chord_frac": 0.139,
+  "f_bass_frac": 0.189,
+  "f_range": 28.711
+ },
+ "adv": {
+  "n": 3560,
+  "D": 1.038,
+  "a_move": 1.641,
+  "a_string": 1.396,
+  "ft_diff": 4.841,
+  "density": 4.245,
+  "f_mean_fret": 5.755,
+  "f_poly": 1.669,
+  "f_open": 0.161,
+  "f_density": 4.245,
+  "f_chord_frac": 0.194,
+  "f_bass_frac": 0.16,
+  "f_range": 31.387
+ }
+}

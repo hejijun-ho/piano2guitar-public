@@ -1,0 +1,942 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>P2G 說明</title><style>
+@page { size: A4; margin: 14mm 13mm; }
+body { font-family: "PingFang TC", "Heiti TC", "Noto Sans CJK TC", sans-serif; font-size: 10.5pt; color: #222; line-height: 1.55; }
+h1 { font-size: 18pt; margin: 0 0 4pt; } h1 + p { color: #666; font-size: 9.5pt; }
+h2 { font-size: 14pt; border-bottom: 2px solid #335; padding-bottom: 2pt; margin-top: 16pt; }
+h3 { font-size: 12pt; margin: 12pt 0 4pt; color: #1a4d8f; } h4 { font-size: 11pt; margin: 10pt 0 3pt; color: #335; }
+p { margin: 4pt 0; } ul, ol { margin: 2pt 0 6pt; padding-left: 18pt; } li { margin: 2pt 0; }
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 4pt 0 10pt; }
+th, td { border: 1px solid #bbb; padding: 3pt 5pt; vertical-align: top; } th { background: #eef1f7; }
+tr { page-break-inside: avoid; }
+code { font-family: Menlo, monospace; font-size: 8.8pt; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f6f6f6; border-left: 3px solid #999; padding: 5pt 8pt; font-size: 8.8pt; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+hr { border: 0; border-top: 1px solid #ddd; margin: 10pt 0; }
+svg { width: 100%; height: auto; } .b { fill: #eef3fb; stroke: #4a6fa5; stroke-width: 1.4; }
+.d { fill: #f6f6f6; stroke: #888; stroke-width: 1.2; } .h { fill: #fff4e5; stroke: #d98c1f; stroke-width: 1.6; }
+.mo { fill: #eaf6ea; stroke: #3d8b3d; stroke-width: 1.6; }
+.bt { font-size: 14px; font-weight: 700; text-anchor: middle; fill: #223; } .bl { font-size: 12px; text-anchor: middle; fill: #333; }
+.ar { stroke: #555; stroke-width: 1.6; } .al { font-size: 11px; fill: #555; } .lane { font-size: 14px; font-weight: 700; fill: #335; }
+.lg { font-size: 12px; fill: #333; }
+</style></head><body><h1>鋼琴轉吉他編曲（Piano-to-Guitar, P2G）：給工程師的完整說明</h1>
+<p>2026-12-20 · 數據來源：docs/experiment_notes.md、report/report.md · 第二輪聽測為初步結果（3 位聽者）</p>
+<h2>0. 怎麼讀這份文件</h2>
+<ul>
+<li><strong>不需要音樂背景。</strong> 每個音樂概念都先換成資料結構或公式再使用。</li>
+<li>專有名詞保留英文（self-supervised learning、reward、GRPO …），第一次出現時解釋。</li>
+<li>閱讀順序：<ol>
+<li>任務是什麼（§1）。</li>
+<li>音樂資料怎麼表示（§2）。後面每一節都會用到。</li>
+<li><strong>怎麼評估好壞（§3）</strong>：先講客觀指標，再講主觀聽測。後面所有「進步」都用這些指標衡量。</li>
+<li>方法整體架構（§4）。</li>
+<li>每個優化手段的動機、做法和效果（§5）。</li>
+<li>結果表（§6）和結論（§7）。</li>
+</ol>
+</li>
+</ul>
+<hr />
+<h2>1. 任務</h2>
+<p><strong>Input：</strong> 一首鋼琴曲，可以是 MIDI（音符序列），也可以是錄音（wav）。</p>
+<p><strong>Output：</strong> 一份獨奏吉他譜（guitar tab）。要求：</p>
+<ul>
+<li>一個人、一把吉他就彈得出來；</li>
+<li>聽起來還是同一首歌。</li>
+</ul>
+<p><strong>為什麼難：</strong> 鋼琴和吉他的「硬體」差很多。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>鋼琴</th>
+<th>吉他</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同時能發幾個音</td>
+<td>兩手 10 指，常同時 6–10 個音</td>
+<td>6 條弦，最多 6 個音</td>
+</tr>
+<tr>
+<td style='white-space:nowrap'>音域</td>
+<td style='white-space:nowrap'>88 個鍵</td>
+<td>約 45 個音高</td>
+</tr>
+<tr>
+<td style='white-space:nowrap'>物理限制</td>
+<td style='white-space:nowrap'>幾乎沒有</td>
+<td>左手手指能張開的距離有限；換位置要時間</td>
+</tr>
+</tbody>
+</table>
+<p>所以不能逐音照抄，必須<strong>刪音、把某些音搬高或搬低、重新排列</strong>。這叫 arrangement（編曲），不是 transcription（逐音轉錄）。</p>
+<p>類比：把一支為 10 核 CPU 寫的程式移植到 6 核、記憶體有限的嵌入式板子上。功能（＝聽起來是同一首歌）要保留，實作必須重寫。</p>
+<hr />
+<h2>2. 音樂資料 = 資料結構</h2>
+<h3>2.1 音（note）</h3>
+<p>一個音 = <code>(onset, duration, pitch)</code>：</p>
+<ul>
+<li><code>onset</code>：開始時間；</li>
+<li><code>duration</code>：長度；</li>
+<li><code>pitch</code>：音高。</li>
+</ul>
+<p><strong>時間單位是「拍」（beat）。</strong> 一拍大約 0.4–0.7 秒，看歌的速度。程式把每拍切成 12 格，所有 onset 都對齊到格子上；「同一時間」的意思就是落在同一格。</p>
+<p><strong>4 拍 = 1 小節（bar）。</strong> 小節是樂譜上的分段單位。</p>
+<p><strong>pitch 是 MIDI 整數：</strong></p>
+<ul>
+<li>60 = 鋼琴正中間的 C。</li>
+<li>+1 = 半音，也就是鋼琴上相鄰的兩個鍵。</li>
+<li>+12 = 高一個<strong>八度（octave）</strong>。聽起來是「同一個音，只是比較高」。例如 60 和 72 都叫 C。</li>
+</ul>
+<h3>2.2 pitch class</h3>
+<p><code>pitch class = pitch mod 12</code>，值是 0–11，對應 C、C#、D … B。</p>
+<p>很多指標只比 pitch class，原因是吉他音域比鋼琴窄，常常要把整段旋律搬高或搬低一個八度。搬八度後歌還是聽得出來，所以不該扣分。</p>
+<h3>2.3 旋律（melody）</h3>
+<p><strong>定義：</strong> 人會哼出來的那一條線，同一時間只有一個音。</p>
+<p><strong>問題：</strong> MIDI 檔裡沒有標記哪些音是旋律，只能「猜」。</p>
+<p><strong>最簡單的猜法：skyline。</strong> 假設旋律就是每個時間點<strong>最高</strong>的那個音（如果上一個旋律音還在響、新的音比它低，就不算）。</p>
+<p><strong>這個假設常常錯。</strong> 例如：</p>
+<ul>
+<li>伴奏在旋律上方彈裝飾音；</li>
+<li>旋律在中音域，上面還有別的音。</li>
+</ul>
+<p>對 POP909 的人工標註，skyline 的 F1 只有 .589（定義見 §3.1）。所以我們後來另外訓練了一個 learned melody extractor（§5.4）。</p>
+<h3>2.4 和弦（chord）</h3>
+<p><strong>直覺：</strong> 每一拍「同時響的那一團音」的摘要。和弦決定伴奏的「顏色」。彈錯和弦，聽起來就是「不搭」、「走音」。</p>
+<p><strong>資料上的表示：</strong> label = <code>(root, quality)</code>。</p>
+<ul>
+<li><code>root</code>（根音）：0–11 的 pitch class。</li>
+<li><code>quality</code>（性質）：maj、min、dom7、maj7、min7、sus4 等類別。</li>
+<li>例：pitch class 集合 {C, E, G} = C maj；{A, C, E} = A min。</li>
+</ul>
+<p><strong>程式怎麼判斷：</strong></p>
+<ol>
+<li>把一拍內所有響著的音，依 pitch class 做成 12 維直方圖（chroma vector，以響的時間長度加權）。</li>
+<li>和每個 chord 的 template（例如 C maj = 位置 0、4、7 為 1）做 matching 打分；最低音是根音時加分。</li>
+<li>用 Viterbi 沿時間平滑，避免每拍亂跳。</li>
+</ol>
+<h3>2.5 Content：一首歌的「骨架」</h3>
+<p><strong>定義：</strong> <code>content = melody ＋ 每拍的 chord label（＋ 每拍最低音）</code>。</p>
+<p><strong>整個方法的核心假設：</strong> 只要 content 相同，就算音的數量和排列完全不同，人還是會覺得是「同一首歌」。</p>
+<p><strong>Content extractor E：</strong> 一個函式，把<strong>任何</strong>音符序列（鋼琴的或吉他的）轉成 content。做法就是 §2.3 的 skyline 加上 §2.4 的和弦判斷，是純規則、deterministic。</p>
+<h3>2.6 吉他譜（tab）</h3>
+<p>一個吉他音 = <code>(onset, duration, string, fret)</code>：</p>
+<ul>
+<li><code>string</code>：第 1–6 弦。</li>
+<li><code>fret</code>：左手壓在第幾格，0 = 不壓（空弦）。</li>
+<li><code>pitch = 該弦空弦音高 + fret</code>。</li>
+</ul>
+<p><strong>同一個 pitch 通常可以在 2–3 個 (string, fret) 位置彈出來</strong>，所以除了選音，還要選指法（fingering）。</p>
+<p><strong>物理限制：</strong></p>
+<ul>
+<li>同一時間最多 6 個音，每條弦一次只能一個音。</li>
+<li>左手同時按的格子不能離太遠。跨度叫 <strong>span</strong>，用 mm 計算。</li>
+<li>換位置要時間。手移動的距離叫 <strong>hand movement</strong>。</li>
+<li><strong>barre（封閉和弦）</strong>：一根手指同時壓多條弦，比較累、比較難。</li>
+<li><strong>capo（移調夾）</strong>：夾在第 k 格，等於所有弦整體升高 k 個半音。</li>
+</ul>
+<h3>2.7 織體（texture）與配置（voicing）</h3>
+<p>同一個和弦有很多種彈法：</p>
+<ul>
+<li>一起刷（block chord）；</li>
+<li>一個一個彈（分解和弦，arpeggio）；</li>
+<li>只彈最低音；</li>
+<li>等等。</li>
+</ul>
+<p>這個「怎麼排」叫 texture。和弦的音分配到哪些高度叫 voicing。</p>
+<p><strong>doubling（重複音）：</strong> 同一時間彈兩個 pitch class 相同的音，例如低音 C 加高音 C。適量會讓聲音飽滿，太多會讓聲音混濁。</p>
+<h3>2.8 演奏難度 D</h3>
+<p>做法：</p>
+<ol>
+<li>先用 Viterbi 算出整段最省力的指法（state = 左手位置，cost = 手張開的寬度＋移動距離）。</li>
+<li>然後計算：</li>
+</ol>
+<pre><code>D = 平均 span / 最大可張開距離
+    + 0.5 × min(第 95 百分位的手移動速度 / 自由移動速度, 3)
+    + 平均把位高度 / 第 12 格的高度
+    + barre 的比例
+</code></pre>
+<p><strong>三個難度等級：</strong> beg（初級）、int（中級）、adv（高級）。切點是真實吉他譜（GAPS）D 值的 33 % 和 67 % 分位數。所以「beg」的意思是「比真實吉他譜中最簡單的三分之一還要簡單」。</p>
+<h3>2.9 Segment 與接縫</h3>
+<ul>
+<li><strong>segment：</strong> 模型一次處理 4 小節（16 拍，約 8–10 秒）。</li>
+<li><strong>整首歌：</strong> 由很多 segment 依序生成、接起來。</li>
+<li><strong>接縫（seam / join）：</strong> 兩段接起來的地方。可能出現旋律突然跳八度、左手突然大移動。</li>
+</ul>
+<h3>2.10 資料集</h3>
+<table>
+<thead>
+<tr>
+<th>資料集</th>
+<th>內容</th>
+<th>缺什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style='white-space:nowrap'>GAPS</td>
+<td>真人寫的古典吉他譜</td>
+<td>沒有對應的鋼琴原曲</td>
+</tr>
+<tr>
+<td style='white-space:nowrap'>POP909</td>
+<td>909 首流行歌的鋼琴 MIDI，附人工標註的旋律和和弦</td>
+<td style='white-space:nowrap'>沒有吉他版</td>
+</tr>
+<tr>
+<td>POP909-CL</td>
+<td>POP909 切成 4 小節 segment 的版本，分 train / dev / test</td>
+<td style='white-space:nowrap'>同上</td>
+</tr>
+</tbody>
+</table>
+<p><strong>關鍵事實：</strong> 世界上沒有足夠的「同一首歌的鋼琴版 ↔ 吉他版」配對資料，所以<strong>不能直接做 supervised learning</strong>。整個方法設計都從這一點出發（§4）。</p>
+<hr />
+<h2>3. 評估方法（先讀這節）</h2>
+<h3>3.0 為什麼要兩種評估</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>客觀指標（程式自動算）</th>
+<th>主觀聽測（人打分數）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style='white-space:nowrap'>優點</td>
+<td>便宜，每次實驗可以算幾千個樣本</td>
+<td>量的就是真正的目標：好不好聽</td>
+</tr>
+<tr>
+<td style='white-space:nowrap'>缺點</td>
+<td>只量得到我們想得到、寫得出公式的東西</td>
+<td>貴、人少、雜訊大</td>
+</tr>
+</tbody>
+</table>
+<p><strong>兩者會不一致。</strong> 第一輪聽測裡，我們的和弦準確率贏過規則系統 B2（.895 vs .818），聽眾卻明顯偏好 B2（3.86 vs 3.06 分）。所以兩種都需要。</p>
+<p><strong>比較對象（baselines）：</strong></p>
+<ul>
+<li><strong>B1（規則）：</strong> 只彈旋律＋每個和弦的根音（低音）。</li>
+<li><strong>B2（規則）：</strong> 旋律放在最上面，下面用吉他和弦表裡的標準按法（Fretwork 和弦形狀）。這是常見的人工簡易編曲做法。</li>
+<li><strong>Stage 1 only：</strong> 只做完 §4 的第一階段、還沒做 RL 的模型。</li>
+</ul>
+<h3>3.1 客觀指標</h3>
+<p>每個指標都列出：怎麼算、範圍、越接近哪個值越好、代表什麼、量不到什麼。</p>
+<h4>A. 內容保留：像不像同一首歌</h4>
+<p><strong>MA（melody accuracy，旋律 F1）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong><ol>
+<li>對輸出的吉他譜跑 E，取出旋律。</li>
+<li>和輸入的旋律比。onset 在同一格、pitch class 相同才算對上（允許整首移調，12 種移調取最好的）。</li>
+<li><code>P = 對上的 / 輸出旋律音數</code>，<code>R = 對上的 / 輸入旋律音數</code>，<code>F1 = 2PR / (P + R)</code>。</li>
+</ol>
+</li>
+<li><strong>範圍 0–1，1 最好。</strong></li>
+<li><strong>代表：</strong> 旋律有沒有被完整、準確地保留下來。</li>
+<li><strong>為什麼要 strict：</strong> 曾經用過寬鬆版本（只在旋律的時間點檢查有沒有對的音）。RL 立刻學會在旋律音之間塞大量填充音，寬鬆分數很高，旋律卻被淹沒（§5.2）。</li>
+</ul>
+<p><strong>CA（chord accuracy，和弦準確率）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> 對輸出跑 E，得到每拍的 chord label；和輸入的 label 逐拍比，root 和 quality 都相同才算對。CA = 對的拍數 / 總拍數。</li>
+<li><strong>範圍 0–1，1 最好。</strong></li>
+<li><strong>代表：</strong> 伴奏彈出來的和弦，是否「聽起來」就是原曲的和弦。</li>
+</ul>
+<p><strong>CC（content coverage）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> 三個比例的平均：<ul>
+<li>旋律音有被彈到的比例；</li>
+<li>每個和弦區段有彈到根音的比例；</li>
+<li>每個和弦區段有彈到三度音的比例（三度音決定大調／小調的「明亮／憂鬱」感）。</li>
+</ul>
+</li>
+<li><strong>範圍 0–1，1 最好。</strong></li>
+</ul>
+<p><strong>MA_h、CA_h（對人工標註計分）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> 和 MA、CA 一樣，但參考答案換成 POP909 的人工標註，不是 E 抽出來的結果。</li>
+<li><strong>用途：</strong> end-to-end 評估，看「從原始鋼琴到吉他」整條 pipeline 保留了多少<strong>真正的</strong>旋律和和弦。</li>
+<li><strong>上限：</strong> 直接給模型人工標註當輸入時，分數是 MA_h .92、CA_h .82。</li>
+</ul>
+<h4>B. 可控性：使用者要求的難度做不做得到</h4>
+<p><strong>CSR（condition success rate，條件達成率）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> 使用者指定難度（beg / int / adv），統計輸出的 D 落在該等級區間內的比例。三個等級各算一個數，每級 n = 1000。</li>
+<li><strong>手部限制版本（CSR hand）：</strong> 使用者指定最大跨度、是否允許 barre、最高用到第幾格，統計輸出全部滿足的比例。</li>
+<li><strong>範圍 0–1，1 最好。</strong></li>
+<li><strong>代表：</strong> 能不能幫初學者和高手生成不同難度的版本。規則系統做不到這件事。</li>
+</ul>
+<p><strong>難度單調性（monotonicity）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> Spearman 相關係數（要求的等級 0/1/2，實際量到的 D）。</li>
+<li><strong>範圍 −1 到 1，1 最好。</strong></li>
+</ul>
+<h4>C. 像不像真人寫的吉他譜</h4>
+<p><strong>idiom distance</strong></p>
+<ul>
+<li><strong>怎麼算：</strong><ol>
+<li>取 7 個織體特徵：平均格數、每個時間點同時幾個音、空弦比例、每拍音數、三音以上和弦的比例、低音弦比例、音域。</li>
+<li>每個特徵在「模型輸出」和「GAPS 真實吉他譜」上各畫一張直方圖。</li>
+<li>距離 = 1 − 兩張直方圖的重疊面積。7 個特徵取平均。</li>
+</ol>
+</li>
+<li><strong>範圍 0–1，0 最好</strong>（分布和真人完全一樣）。</li>
+<li><strong>類比：</strong> 簡化版的 FID。</li>
+</ul>
+<p><strong>diversity（多樣性）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> 同一個輸入取樣 8 次，左手形狀序列兩兩計算 normalized edit distance，再取平均。</li>
+<li><strong>範圍 0–1。不是越高越好</strong>（亂彈也會很高），主要用來偵測 mode collapse，也就是不管輸入是什麼都輸出同一種彈法。</li>
+</ul>
+<h4>D. 整首歌的接縫</h4>
+<ul>
+<li><strong>接縫／段內手部移動比：</strong> 接縫處的平均手部移動距離 ÷ segment 內部的平均手部移動距離。1 表示接縫和段內一樣順，越大表示接縫處跳得越遠。</li>
+<li><strong>接縫八度跳：</strong> 接縫處，輸出旋律的音程和原曲音程相差 ≥ 9 個半音的比例。範圍 0–1，0 最好。這個情況聽起來像「旋律突然掉到別的高度」。</li>
+</ul>
+<h4>E. 聽感相關特徵（第一輪聽測之後才加入）</h4>
+<p>這些是從第一輪聽測分數反推出來、和分數相關的可量測特徵。</p>
+<p><strong>每段音數（notes per clip）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> 20 秒聽測片段內的音數。</li>
+<li><strong>沒有「越少越好」。</strong> 第一輪的相關係數 r = −.38（音越多分數越低），但太少會變單薄。參考值是 B2 的約 106。</li>
+</ul>
+<p><strong>最高音旋律 F1（top）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> 對每個旋律音的 onset，看輸出在同一時刻<strong>最高的那個音</strong>是不是這個旋律音（比 pitch class）。統計比例。</li>
+<li><strong>範圍 0–1，1 最好。</strong></li>
+<li><strong>代表：</strong> 旋律有沒有「浮在最上面」被聽見。r = +.36，是和分數關係最強的一項。</li>
+<li><strong>和 MA 的差別：</strong> MA 只問「旋律音有沒有被彈」，top 問「它是不是最高的那個音」。被別的音蓋在下面的旋律，MA 可以很高，聽起來卻聽不清楚。</li>
+</ul>
+<p><strong>sync（節奏同步率）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> 輸出的 onset 中，落在原曲某個 onset 上的比例。</li>
+<li><strong>範圍 0–1，1 = 完全照原曲的節奏。</strong></li>
+</ul>
+<p><strong>doubling（重複音密度）</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> 每拍內，同時出現的多餘同 pitch class 音數。</li>
+<li><strong>0 = 最乾淨</strong>，但 0 不代表比較好聽。</li>
+</ul>
+<p><strong>預測整體分</strong></p>
+<ul>
+<li><strong>怎麼算：</strong> 用第一輪（20 個片段 × 6 人）擬合的線性回歸：<code>2.88 + 1.65 × top − 0.008 × 音數</code>。</li>
+<li><strong>範圍 1–5。</strong> 只是 proxy，不是真的聽測分數。</li>
+</ul>
+<h3>3.2 主觀指標：聽測</h3>
+<p><strong>流程：</strong></p>
+<ol>
+<li>每首歌先聽鋼琴原曲（reference）。</li>
+<li>再聽 3–5 個吉他版本。版本名稱隱藏，播放順序隨機。所有版本都用同一個吉他音色合成，只比較音符。</li>
+<li>每個版本回答 4 題，每題 1–5 分（Likert scale）。題目採用編曲論文的常用指標：<ul>
+<li><strong>Faithfulness</strong>（忠實度）：和鋼琴原曲比，聽得出是同一首歌嗎？</li>
+<li><strong>Harmonicity</strong>（和聲）：伴奏有沒有彈錯、不搭的音？</li>
+<li><strong>Naturalness</strong>（自然度）：像不像真人吉他手會做的改編？</li>
+<li><strong>Overall</strong>（整體）：整體好聽嗎？</li>
+<li>來源：Q&amp;A（arXiv 2306.01635）、audio-to-symbolic arrangement（arXiv 2112.15110）。</li>
+</ul>
+</li>
+<li>每首歌選一個最喜歡的版本。</li>
+</ol>
+<p><strong>統計方法：</strong></p>
+<ul>
+<li><strong>MOS（mean opinion score）：</strong> 所有人、所有歌的平均分。</li>
+<li><strong>± 95 % CI：</strong> <code>1.96 × sd / √n</code>，表示平均分的不確定範圍。</li>
+<li><strong>Paired difference（配對差）：</strong> 同一位聽者、同一首歌，兩個版本的分數相減，再對所有配對取平均。這樣可以消掉兩種干擾：<ul>
+<li>有的人打分本來就比較嚴；</li>
+<li>有的歌本來就比較難編。</li>
+</ul>
+</li>
+<li><strong>勝／平／負與 sign test：</strong> 統計配對中 A &gt; B、A = B、A &lt; B 的次數。sign test 的 p 值 &lt; .05 才算統計顯著。</li>
+<li><strong>Attention check：</strong> 同一個片段在問卷中出現兩次，兩次分數差太多的聽者會被剔除。</li>
+<li><strong>人數：</strong> 第一輪 7 人；第二輪目前 3 人，結果是初步的。</li>
+</ul>
+<hr />
+<h2>4. 方法整體架構</h2>
+<svg viewBox='0 0 1060 660' xmlns='http://www.w3.org/2000/svg'><defs><marker id='ah' markerWidth='10' markerHeight='8' refX='9' refY='4' orient='auto'><path d='M0,0 L10,4 L0,8 z' fill='#555'/></marker></defs><text x='10' y='22' class='lane'>訓練（離線做一次）</text><rect x='10' y='36' width='240' height='160' rx='8' class='d'/><text x='130.0' y='57' class='bt'>資料</text><text x='130.0' y='78' class='bl'>GAPS：真人寫的吉他譜</text><text x='130.0' y='95' class='bl'>POP909：鋼琴曲（只當 prompt）</text><text x='130.0' y='112' class='bl'>沒有鋼琴↔吉他配對資料</text><text x='130.0' y='129' class='bl'>橋樑 = content：</text><text x='130.0' y='146' class='bl'>旋律 ＋ 每拍和弦</text><rect x='280' y='36' width='240' height='160' rx='8' class='b'/><text x='400.0' y='57' class='bt'>Stage 1</text><text x='400.0' y='78' class='bl'>self-supervised learning</text><text x='400.0' y='95' class='bl'>吉他譜的 content → 還原吉他譜</text><text x='400.0' y='112' class='bl'>資料增強：simplify、pianoize、</text><text x='400.0' y='129' class='bl'>melody thinning、前一小節 context</text><text x='400.0' y='146' class='bl'>條件 token：難度、手部限制</text><rect x='550' y='36' width='240' height='160' rx='8' class='b'/><text x='670.0' y='57' class='bt'>Stage 2</text><text x='670.0' y='78' class='bl'>RL（GRPO），規則 reward：</text><text x='670.0' y='95' class='bl'>旋律 F1 ＋ 和弦可辨識度</text><text x='670.0' y='112' class='bl'>＋ 難度符合 ＋ 織體像真人</text><text x='670.0' y='129' class='bl'>masked log-prob（穩定訓練）</text><text x='670.0' y='146' class='bl'>→ tmeldq5_llc（客觀指標最高）</text><rect x='820' y='36' width='240' height='160' rx='8' class='h'/><text x='940.0' y='57' class='bt'>Stage 3</text><text x='940.0' y='78' class='bl'>RL（GRPO），聽感 reward：</text><text x='940.0' y='95' class='bl'>旋律在最高音</text><text x='940.0' y='112' class='bl'>跟原曲節奏</text><text x='940.0' y='129' class='bl'>音不要太密（&gt; 3.4 音／拍才罰）</text><text x='940.0' y='146' class='bl'>→ llc_lis3（聽感最好）</text><line x1='250' y1='116.0' x2='276' y2='116.0' class='ar' marker-end='url(#ah)'/><line x1='520' y1='116.0' x2='546' y2='116.0' class='ar' marker-end='url(#ah)'/><line x1='790' y1='116.0' x2='816' y2='116.0' class='ar' marker-end='url(#ah)'/><rect x='400' y='244' width='260' height='80' rx='8' class='mo'/><text x='530.0' y='265' class='bt'>模型</text><text x='530.0' y='286' class='bl'>85M decoder-only Transformer</text><text x='530.0' y='303' class='bl'>輸出吉他譜 tokens（弦、格、時間）</text><line x1='940.0' y1='196' x2='664' y2='276' class='ar' marker-end='url(#ah)'/><text x='808.0' y='240.0' class='al'>訓練好的權重</text><text x='10' y='362' class='lane'>推論（使用者每次呼叫）</text><rect x='10' y='376' width='196' height='170' rx='8' class='d'/><text x='108.0' y='397' class='bt'>1. 輸入</text><text x='108.0' y='418' class='bl'>鋼琴 MIDI</text><text x='108.0' y='435' class='bl'>或 鋼琴錄音：</text><text x='108.0' y='452' class='bl'>Basic Pitch 轉成音符</text><text x='108.0' y='469' class='bl'>→ 偵測拍點</text><text x='108.0' y='486' class='bl'>→ 修正相位、去抖動</text><rect x='220' y='376' width='196' height='170' rx='8' class='b'/><text x='318.0' y='397' class='bt'>2. 抽 content</text><text x='318.0' y='418' class='bl'>learned melody extractor</text><text x='318.0' y='435' class='bl'>（哪些音是旋律）</text><text x='318.0' y='452' class='bl'>learned chord recogniser</text><text x='318.0' y='469' class='bl'>（每拍是什麼和弦）</text><rect x='430' y='376' width='196' height='170' rx='8' class='b'/><text x='528.0' y='397' class='bt'>3. 切段 ＋ 條件</text><text x='528.0' y='418' class='bl'>每 4 小節一段</text><text x='528.0' y='435' class='bl'>附上前一小節的吉他譜</text><text x='528.0' y='452' class='bl'>使用者指定：</text><text x='528.0' y='469' class='bl'>難度 beg / int / adv</text><text x='528.0' y='486' class='bl'>或手部限制</text><rect x='640' y='376' width='196' height='170' rx='8' class='mo'/><text x='738.0' y='397' class='bt'>4. 生成與挑選</text><text x='738.0' y='418' class='bl'>grammar ＋ hand mask</text><text x='738.0' y='435' class='bl'>每段取樣 8 個候選</text><text x='738.0' y='452' class='bl'>跨段 beam search（2 條）</text><text x='738.0' y='469' class='bl'>挑選看 reward ＋</text><text x='738.0' y='486' class='bl'>接縫順不順</text><rect x='850' y='376' width='196' height='170' rx='8' class='d'/><text x='948.0' y='397' class='bt'>5. 輸出</text><text x='948.0' y='418' class='bl'>獨奏吉他譜</text><text x='948.0' y='435' class='bl'>（每個音的弦 ＋ 格）</text><text x='948.0' y='452' class='bl'>→ MIDI／音檔</text><line x1='206' y1='461.0' x2='216' y2='461.0' class='ar' marker-end='url(#ah)'/><line x1='416' y1='461.0' x2='426' y2='461.0' class='ar' marker-end='url(#ah)'/><line x1='626' y1='461.0' x2='636' y2='461.0' class='ar' marker-end='url(#ah)'/><line x1='836' y1='461.0' x2='846' y2='461.0' class='ar' marker-end='url(#ah)'/><line x1='530' y1='324' x2='738.0' y2='374' class='ar' marker-end='url(#ah)'/><rect x='10' y='580' width='22' height='16' rx='3' class='d'/><text x='40' y='593' class='lg'>資料／輸入輸出</text><rect x='240' y='580' width='22' height='16' rx='3' class='b'/><text x='270' y='593' class='lg'>訓練或處理步驟</text><rect x='470' y='580' width='22' height='16' rx='3' class='h'/><text x='500' y='593' class='lg'>第一輪聽測後新增</text><rect x='700' y='580' width='22' height='16' rx='3' class='mo'/><text x='730' y='593' class='lg'>模型與解碼</text><text x='10' y='630' class='lg'>llc_lis3 = tmeldq5_llc 再多做 600 步 Stage 3；arrange.py 目前的預設仍是 tmeldq5_llc。</text></svg>
+
+<h3>4.1 為什麼分三個 stage</h3>
+<p>因為沒有鋼琴↔吉他配對資料（§2.10），我們用 <strong>content 當橋樑</strong>：E 可以同時套用在吉他譜和鋼琴上。</p>
+<p><strong>Stage 1：self-supervised learning（重建）</strong></p>
+<ul>
+<li><strong>做法：</strong> 拿一份真實吉他譜 y，算出它的 content E(y)，訓練模型「從 E(y) 還原出 y」。</li>
+<li><strong>為什麼不需要配對資料：</strong> 訓練資料全部是吉他譜，答案就是吉他譜本身。</li>
+<li><strong>推論時：</strong> 把<strong>鋼琴</strong>的 content 餵進去，模型就會輸出「有這個骨架的吉他譜」。</li>
+<li><strong>類比：</strong> denoising autoencoder。content 是一個刻意丟掉大部分資訊的 bottleneck，模型學的是「從骨架長出一份真人會寫的吉他譜」。</li>
+</ul>
+<p><strong>Stage 2：reinforcement learning，用規則寫的 reward（GRPO）</strong></p>
+<ul>
+<li><strong>為什麼需要：</strong> Stage 1 訓練時只看過「從吉他譜抽出的 content」。鋼琴的 content 長得不一樣：旋律比較高、和弦比較複雜、音比較密。所以模型面對鋼琴時表現很差（MA .775、CA .282）。</li>
+<li><strong>做法：</strong><ol>
+<li>拿 POP909 的鋼琴 segment 當 prompt。</li>
+<li>模型對每個 prompt 生成 8 個候選吉他譜。</li>
+<li>用程式算每個候選的 reward（旋律保留、和弦正確、難度符合要求……）。</li>
+<li>更新模型，讓高分候選的機率上升、低分的下降。</li>
+</ol>
+</li>
+<li><strong>GRPO（Group Relative Policy Optimization）：</strong> 同一個 prompt 的 8 個候選之間，把 reward 做 z-score 當作 advantage，用 PPO 式的 clipped objective 更新。不需要額外訓練 value network。</li>
+<li><strong>KL penalty：</strong> 懲罰模型離 reference model 太遠，避免為了拿高 reward 而變得不像吉他譜。</li>
+</ul>
+<p><strong>Stage 3：從聽測結果設計的 reward（listener reward）</strong></p>
+<ul>
+<li><strong>為什麼需要：</strong> 第一輪聽測發現，Stage 2 的規則 reward 把客觀指標推到最高，聽眾卻不買單（§3.0）。</li>
+<li><strong>做法：</strong> 從聽測分數找出和「好聽」相關的可量測特徵（§3.1 E），把它們加進 reward，再繼續做 GRPO。</li>
+</ul>
+<h3>4.2 模型與解碼</h3>
+<p><strong>模型：</strong> 85M 參數的 decoder-only Transformer（d 768、12 層、RoPE、RMSNorm、SwiGLU）。</p>
+<p><strong>Token 序列：</strong></p>
+<pre><code>[條件 tokens] [content tokens] → [吉他譜 tokens]
+</code></pre>
+<ul>
+<li>條件 tokens：難度、手部限制。</li>
+<li>content tokens：旋律＋和弦。</li>
+<li>吉他譜 tokens：時間、弦、格、長度。詞彙量 593。</li>
+</ul>
+<p><strong>Constrained decoding（受限解碼）：</strong> 取樣時，每一步把不合法的 token 機率設為 0。</p>
+<ul>
+<li><strong>grammar mask：</strong> 保證輸出是一份格式正確的譜，例如時間不能倒退、格數在範圍內、同一條弦同時只有一個音。</li>
+<li><strong>hand mask：</strong> 根據使用者的手部限制，禁止跨度太大的指法。</li>
+</ul>
+<h3>4.3 推論 pipeline（整首歌）</h3>
+<ol>
+<li><strong>輸入：</strong> 鋼琴 MIDI；或鋼琴錄音，先用 Basic Pitch（Spotify 的 audio-to-MIDI 轉譜模型）轉成音符，再做節拍偵測和修正（§5.4）。</li>
+<li><strong>抽 content：</strong> 用 learned melody extractor 和 learned chord recogniser（§5.4）。</li>
+<li><strong>切段：</strong> 每 4 小節一段，前一小節生成好的吉他譜當 context，再加上使用者的難度條件。</li>
+<li><strong>生成：</strong> 每段取樣多個候選，用 reward ＋ 接縫分數挑選，跨段做 beam search（§5.5）。</li>
+<li><strong>輸出：</strong> 吉他譜（每個音的弦和格），以及合成的 MIDI／音檔。</li>
+</ol>
+<hr />
+<h2>5. 每個優化手段：動機 → 做法 → 效果</h2>
+<p>格式說明：</p>
+<ul>
+<li><strong>動機</strong> = 觀察到什麼問題；</li>
+<li><strong>做法</strong> = 具體改了什麼；</li>
+<li><strong>效果</strong> = 指標前 → 後。</li>
+</ul>
+<p>除非另外註明，數字來自 POP909-CL 的 test（或 dev）segment。</p>
+<h3>5.1 Stage 1（self-supervised learning）</h3>
+<p><strong>(1) Hindsight condition tokens（事後量出來的條件）</strong></p>
+<ul>
+<li><strong>動機：</strong> 我們希望使用者可以指定難度。但 GAPS 的吉他譜沒有人標過難度。</li>
+<li><strong>做法：</strong><ol>
+<li>對每份訓練用的吉他譜，直接<strong>量</strong>出它的難度等級和手部數據（最大跨度、有沒有 barre、最高到第幾格），當作條件 tokens 放進 prompt。</li>
+<li>模型學到「條件寫 beg，答案就是一份 beg 難度的譜」。</li>
+<li>訓練時隨機丟掉部分條件，或把條件放寬，讓模型也能處理「沒指定」或「只是上限」的情況。</li>
+</ol>
+</li>
+<li>「hindsight」的意思是：先有答案，再回頭替答案貼上條件標籤。</li>
+</ul>
+<p><strong>(2) simplify（把真實譜隨機刪簡，當作簡單版的答案）</strong></p>
+<ul>
+<li><strong>動機：</strong> 只用 (1) 時，模型<strong>完全忽略</strong>難度條件（POP dev 上 CSR beg 只有 .02；難度單調性 .04）。</li>
+<li><strong>原因：</strong> 在 GAPS 裡，一份 content 只對應一份譜，難度是固定的。模型只要看 content 就能猜到難度，條件 token 是多餘的資訊，所以被忽略。</li>
+<li>
+<p><strong>做法：</strong> 訓練時有一半機率把目標吉他譜「刪簡」：</p>
+<ul>
+<li>旋律音全部保留；</li>
+<li>和弦換的地方的最低音，以 70 % 機率保留；</li>
+<li>其餘音隨機刪掉 0–70 %；</li>
+<li>有時禁止用到某格以上的高把位；</li>
+<li>再重新排指法，有時整體降八度。</li>
+</ul>
+<p><strong>content 維持原譜的 content，但條件改成量刪簡後的譜。</strong></p>
+</li>
+<li>
+<p><strong>效果：</strong> 現在<strong>同一份 content 會對應不同難度的答案</strong>，模型必須看條件 token 才能決定要彈多少音。CSR beg .02 → .30、hand .03 → .11。</p>
+</li>
+</ul>
+<p><strong>(3) pianoize（把吉他來源的 content 改得像鋼琴來源）</strong></p>
+<ul>
+<li><strong>動機：</strong> 訓練時 content 來自吉他譜，推論時 content 來自鋼琴。兩者的統計分布不同（distribution shift）：<ul>
+<li>鋼琴旋律通常高一個八度；</li>
+<li>鋼琴的和弦比較複雜（例如常加七度音）；</li>
+<li>鋼琴的旋律節奏比較密；</li>
+<li>E 在鋼琴上判斷和弦錯誤率較高。</li>
+</ul>
+</li>
+<li><strong>做法：</strong> 訓練時有一半機率對 content 做以下改動（答案吉他譜不變）：<ul>
+<li>70 % 機率把旋律整體升高 12（一個八度）；</li>
+<li>30 % 機率把較長的旋律音切成兩半，讓節奏變密；</li>
+<li>30 % 機率把和弦 label 換成更複雜的版本（maj → maj7 或 dom7）；</li>
+<li>8 % 機率把和弦 label 換成錯的，模擬 E 在鋼琴上的錯誤率。</li>
+</ul>
+</li>
+<li><strong>類比：</strong> domain randomization。讓訓練輸入涵蓋推論時會看到的樣子。</li>
+<li><strong>效果（simplify ＋ pianoize 一起）：</strong><ul>
+<li>CSR beg .02 → .56；</li>
+<li>hand .03 → .45；</li>
+<li>MA .661 → .776。</li>
+<li>拿掉這兩個增強後再做 GRPO，難度單調性只剩 .04（有增強時 .84）。</li>
+</ul>
+</li>
+</ul>
+<p><strong>(4) melody thinning（tmel：旋律稀疏化）</strong></p>
+<ul>
+<li><strong>動機：</strong> 推論時，輸入的旋律來自 learned melody extractor，比 skyline 稀疏，因為真旋律不是「每個時間點最高的音」。但 Stage 1 訓練時，旋律永遠是吉他譜的 skyline，每個時間點都有。模型因此學到一個錯誤的捷徑：「旋律有幾個音，伴奏就彈幾個音」。輸入稀疏旋律時，模型就幾乎不彈伴奏。</li>
+<li>
+<p><strong>做法：</strong> 訓練時隨機刪掉 skyline 旋律中的一部分音：</p>
+<ul>
+<li>正拍上或長的音，保留 95 %；</li>
+<li>短的反拍音，保留 60 %。</li>
+</ul>
+<p>答案仍然是完整的吉他譜。模型被迫學會「旋律稀疏時，伴奏也要補滿」。</p>
+</li>
+<li>
+<p><strong>效果：</strong> 輸入 learned melody 時，CA_h .670 → .745，每拍音數 2.87 → 3.20（不再空洞）。</p>
+</li>
+</ul>
+<p><strong>(5) Context（把前一小節放進 prompt）</strong></p>
+<ul>
+<li><strong>動機：</strong> 整首歌是一段一段生成的。各段獨立生成時，接縫處旋律常跳八度、左手常大跳。</li>
+<li><strong>做法：</strong> 訓練時 50 % 的樣本在 prompt 中附上前一小節的吉他譜，讓模型學會「接著前面彈」。</li>
+<li><strong>效果（搭配 Stage 2 的 context 任務）：</strong> 接縫大跳 1.77 % → .76 %，CA +.011，CSR +.010。</li>
+</ul>
+<h3>5.2 Stage 2：reward 設計</h3>
+<p><strong>(6) Reward v2-fast：strict 旋律 F1 ＋ 和弦可辨識度</strong></p>
+<ul>
+<li><strong>動機：</strong> 最初的 reward 有 6 項規則分數，訓練 800 步後就飽和了。例如和弦 reward 已經 .79，實際 CA 卻只有 .41。</li>
+<li><strong>原因：</strong> 原本的和弦 reward 只檢查「和弦裡的音有沒有被彈到」。但多彈幾個不相干的音，也能把所有和弦音都蓋到，聽起來卻是別的和弦。</li>
+<li><strong>做法：</strong><ul>
+<li>和弦 reward 改成 <strong>chord recognisability</strong>：對輸出跑 E，看抽出來的 chord label 和原曲是否一致（root 佔 .6、quality 佔 .4）。也就是直接問「聽起來是不是這個和弦」。</li>
+<li>旋律 reward 改成 strict F1（同 MA 的定義）。</li>
+<li>learning rate 2e-6 → 5e-6，KL 權重 β .04 → .01（更新不要太保守）。</li>
+</ul>
+</li>
+<li><strong>效果（800 步）：</strong> MA .825 → .902、CA .368 → .595、難度單調性 .71 → .84。</li>
+</ul>
+<p><strong>(7) 旋律 reward 必須 strict（reward hacking 的教訓）</strong></p>
+<ul>
+<li><strong>動機：</strong> 曾試過寬鬆版的旋律 reward（只看旋律的時間點有沒有對的音）。</li>
+<li><strong>結果：</strong> RL 學會在旋律音之間塞填充音，每拍 4.6 個音。寬鬆 reward 很高，strict MA 卻掉到 .646，旋律被淹沒。</li>
+<li><strong>結論：</strong> 旋律 reward 一定要同時算 precision（輸出被判成旋律的音，有多少真的是旋律）。</li>
+</ul>
+<p><strong>(8) 拿掉 playability reward（R_play）</strong></p>
+<ul>
+<li><strong>動機：</strong> R_play 原本是用來保證「彈得出來」的分數，算法是手部用力（effort）的成本。</li>
+<li><strong>問題：</strong> 每多彈一個音就多一份成本，所以它其實在鼓勵「彈越少越好」，和「保留和弦」互相拉扯。</li>
+<li><strong>為什麼可以拿掉：</strong> constrained decoding 的 hand mask 已經保證彈得出來；難度則由 R_diff 單獨控制。</li>
+<li><strong>效果（300 步、2 個 seed）：</strong> CA .487 → .54；手部移動 13 → 17 mm，回到真實吉他譜的範圍（GAPS 約 16–17 mm）。</li>
+</ul>
+<p><strong>(9) Batch style matching（依難度對齊真人的織體分布）</strong></p>
+<ul>
+<li><strong>動機：</strong> 只用內容 reward 時，模型會收斂到少數幾種「拿分最穩」的彈法，所有輸出長得一樣（mode collapse），不像真人寫的譜（idiom distance .367）。</li>
+<li><strong>做法：</strong><ol>
+<li>每個 batch 內，對每個樣本的 7 個織體特徵（§3.1 C），看它落在直方圖的哪一格。</li>
+<li>如果這一格在 batch 中出現的比例比真實吉他譜高（太多樣本擠在這裡），就降低它的 reward：<code>r = min(1, p_真人(格) / p_batch(格))</code>。</li>
+<li>真人分布依要求的難度等級分開計算，因為簡單譜和困難譜本來就長得不同。</li>
+</ol>
+</li>
+<li><strong>類比：</strong> 不訓練 discriminator 的 GAIL：用直方圖直接當 discriminator。</li>
+<li><strong>效果：</strong> idiom distance .367 → .172、diversity .41 → .59（代價是 MA −.018、CA −.015）。</li>
+</ul>
+<p><strong>(10) 難度 reward 用 quantile 目標</strong></p>
+<ul>
+<li><strong>動機：</strong> 原本的難度 reward 把目標設在等級區間的中心。結果同一個等級的輸出都擠在中心附近，難度變化少；區間最窄的 int 也最常落到區間外。</li>
+<li><strong>做法：</strong> 每個 prompt 隨機抽一個目標分位數（例如「int 區間裡、真實吉他譜難度的第 30 百分位」），reward 鼓勵 D 接近這個目標。</li>
+<li><strong>效果（搭配延長訓練）：</strong> CA .895 → .929；CSR 平均 .915 → .925（int .842 → .877）；diversity .48 → .52。</li>
+</ul>
+<h3>5.3 Stage 2：訓練穩定性</h3>
+<p><strong>(11) Grammar-masked log-prob（--masked_lp）——最關鍵的修正</strong></p>
+<ul>
+<li><strong>動機：</strong> 長時間訓練必定崩潰。約 1,700–4,700 步時，MA 從 .93 突然掉到 .58，換 seed、降 learning rate、加大 KL 都只是延後崩潰。</li>
+<li><strong>找到的根本原因：</strong><ul>
+<li>取樣時用 grammar mask，不合法 token 的機率被設成 0 後重新 normalize。</li>
+<li>但計算 loss 時，log-prob 是在<strong>完整詞彙表</strong>的 softmax 上算的。</li>
+<li>結果：不合法的 token 永遠不會被取樣，所以也永遠不會被懲罰。每次更新都有一點機率「漏」到它們身上。</li>
+<li>監測到不合法 token 的機率（第 99 百分位）.03 → .24 → .52 → .64，最後趨近 1。</li>
+<li>此時「訓練看到的分布」和「實際取樣的分布」差太多，梯度方向變成錯的，模型就崩了。</li>
+</ul>
+</li>
+<li><strong>做法：</strong> 計算 log-prob、importance ratio、KL 時，都使用和取樣時相同的 masked softmax。</li>
+<li><strong>效果：</strong><ul>
+<li>不再崩潰，9k–12k 步仍在進步；</li>
+<li>gradient norm 從 10³–10⁴ 降到約 .25；</li>
+<li>因此可以把 learning rate 提高到 1e-5：1k 步時 CA .682 → .738，6k 步時 MA / CA 達 .978 / .904。</li>
+</ul>
+</li>
+</ul>
+<p><strong>(12) 移動的 KL anchor</strong></p>
+<ul>
+<li><strong>做法：</strong> KL 的 reference model 每 200 步更新成目前的模型；每個 token 的 log-ratio 限制在 ±5。β = .01。</li>
+<li><strong>效果：</strong> 在找到 (11) 之前，可以讓 6000 步不崩。之後保留，作為額外的保險。</li>
+</ul>
+<p><strong>(13) 訓練時 50 % 的 prompt 改用推論時的 learned 旋律／和弦（tmeldq5_llc）</strong></p>
+<ul>
+<li><strong>動機：</strong> RL 訓練時，prompt 的 content 用的是規則 E；部署時用的是 learned extractor。兩者的錯誤型態不同，屬於 train／deploy mismatch。</li>
+<li><strong>做法：</strong> RL 的 prompt 有 50 % 機率把旋律換成 learned melody、50 % 機率把和弦換成 learned chord。</li>
+<li><strong>效果：</strong> CSR 平均 .927 → .940；端到端品質不變（±.005）。</li>
+</ul>
+<h3>5.4 輸入端：從鋼琴抽 content</h3>
+<p><strong>(14) Learned chord recogniser</strong></p>
+<ul>
+<li><strong>動機：</strong> 規則 E 判斷和弦，對人工標註只有 79 % 正確。和弦一開始就判斷錯，編得再好也沒用。</li>
+<li><strong>做法：</strong> 在 POP909 的人工和弦標註上訓練一個雙向 Transformer 分類器。輸入是每拍的 chroma、最低音、最高音等特徵，每拍輸出一個 chord label，最後用 Viterbi 平滑。推論時取代規則 E 的和弦部分。</li>
+<li><strong>效果：</strong> 和弦正確率 .790 → .849（test）；segment CA_h .755 → .814；完整 pipeline 30 首 CA_h +.033 ± .011。</li>
+</ul>
+<p><strong>(15) Learned melody extractor（ext5bp，門檻 .08）</strong></p>
+<ul>
+<li><strong>動機：</strong> skyline 假設「旋律 = 最高音」，對人工標註只有 F1 .589。實驗發現，只要把輸入換成人工標註的旋律，MA_h 可以從 .65 升到 .92。所以<strong>整條 pipeline 最大的瓶頸是旋律抽取</strong>，不是編曲模型。</li>
+<li><strong>做法：</strong><ul>
+<li>在 POP909 的人工旋律標註上訓練一個小型 Transformer encoder，對每個音做二元分類：「這個音是不是旋律」。特徵包括音高、在小節中的位置、長度、同一時刻由上往下數第幾個音等。每個時間點最多選一個機率超過門檻的音。</li>
+<li>用 Basic Pitch 轉譜後的音符一起訓練，讓它也能處理錄音。</li>
+<li>門檻 .08 是在 dev 上選的。</li>
+<li>編曲模型也改用這種旋律重新訓練（§5.1 (4)、§5.3 (13)）。</li>
+</ul>
+</li>
+<li><strong>效果：</strong> MIDI 輸入 MA_h .652 → .767（30 首中 25 首進步）；錄音輸入 MA_h .499 → .568。</li>
+</ul>
+<p><strong>(16) 錄音：節拍修正（refine_beats）</strong></p>
+<ul>
+<li><strong>動機：</strong> 錄音沒有「拍」的資訊，要用節拍偵測（beat tracking）估計。估錯時，所有音都會被放到錯的格子、和弦被切在錯的位置。觀察到兩種錯：<ol>
+<li>整體有固定延遲（約 47 ms），有時甚至鎖在反拍上；</li>
+<li>演算法把第一個偵測到的拍當作小節第一拍，只有約 1/4 的歌是對的。</li>
+</ol>
+</li>
+<li><strong>做法：</strong><ol>
+<li>用轉譜得到的音符 onset 相對拍點的位置，取 circular mean（低音和大聲的音權重較高，因為它們通常落在拍上），整體平移拍點。</li>
+<li>小節起點選「讓最多低音和和弦變化落在小節第一拍」的那個相位。</li>
+</ol>
+</li>
+<li><strong>效果：</strong> 錄音 CA_h .685 → .854（12 首），幾乎補回節拍偵測造成的損失。</li>
+</ul>
+<p><strong>(17) 錄音：節拍去抖動（±8 拍局部直線擬合）</strong></p>
+<ul>
+<li><strong>動機：</strong> 節拍偵測以 23 ms 為單位放拍點，所以穩定的速度會變成 ±12 ms 的鋸齒。在格子邊緣的音會被推到隔壁格，例如 16 分音符被讀成三連音。</li>
+<li><strong>做法：</strong> 對每個拍點，用前後各 8 拍做線性回歸，取擬合值。保留緩慢的速度變化，去掉抖動。</li>
+<li><strong>效果（90 首）：</strong> MA_h +.022 ± .005、CA_h +.026 ± .009。</li>
+</ul>
+<h3>5.5 推論端：整首歌</h3>
+<p><strong>(18) 接縫處理：前一小節 context ＋ join 分數 ＋ 八度懲罰</strong></p>
+<ul>
+<li><strong>動機：</strong> 各段單獨挑最好的候選時，接縫處手部移動比段內多 69 %，旋律也常跳八度。</li>
+<li><strong>做法：</strong> 每段生成 G 個候選，挑選分數 = reward ＋ 以下兩項：<ul>
+<li>join 項：<code>exp(−進入這段所需的額外手部移動)</code>，接得越順分數越高；</li>
+<li>八度項：接縫處旋律音程和原曲差 ≥ 9 半音時扣 1。</li>
+</ul>
+</li>
+<li><strong>效果：</strong> 接縫／段內手部移動比 ×1.69 → ×1.39。</li>
+</ul>
+<p><strong>(19) 跨段 beam search（beam 2 × G 8）</strong></p>
+<ul>
+<li><strong>動機：</strong> 一段一段貪婪地挑（greedy），這一段的最佳選擇可能讓下一段很難接。</li>
+<li><strong>做法：</strong> 同時保留 2 條最好的「整首路徑」。每條路徑對下一段生成 8 個候選，再留下總分最高的 2 條。</li>
+<li><strong>效果：</strong> 接縫八度跳 .245 → .199（−20 %）、接縫大跳 .0043 → .0026；整體 reward 最高（代價 CA −.009）。</li>
+</ul>
+<h3>5.6 Stage 3：聽感</h3>
+<p><strong>(20) Listener reward（llc_lis3）——聽感進步的來源</strong></p>
+<ul>
+<li><strong>動機：</strong> 第一輪聽測（7 人 × 5 首）中，我們輸給規則系統 B2 約 .8 分。比較片段的可量測特徵後，發現 B2 有三個特點：<ol>
+<li>旋律永遠是最高音（top .99，我們 .80）——旋律聽得清楚。</li>
+<li>音比較少（每段約 106 個音，我們約 130–157 個）——不雜亂。</li>
+<li>完全跟著原曲的節奏。</li>
+</ol>
+</li>
+<li>
+<p><strong>做法：</strong> 從 tmeldq5_llc 開始，再做 600 步 GRPO。原本的 reward 加上三項：</p>
+<ul>
+<li><code>+ 1 × top</code>（旋律在最高音）；</li>
+<li><code>+ 1 × sync</code>（跟原曲節奏）；</li>
+<li><code>− 每拍音數超過 3.4 的部分</code>。只懲罰太密，不懲罰少，避免模型變成只彈旋律。</li>
+</ul>
+<p>另外和弦 reward 權重提高到 1.5，避免減音時把和弦也減掉。</p>
+</li>
+<li>
+<p><strong>效果：</strong></p>
+<ul>
+<li>每段音數 130 → 88；</li>
+<li>最高音旋律 F1 .80 → .89；</li>
+<li>預測整體分 3.15 → 3.64。</li>
+<li>第二輪聽測：新版本比舊版本整體 +.40，3 位聽者都給新版本較高分；和 B2 的差距從 −1.07 縮小到 −.67。</li>
+<li>代價：CA .92 → .88。</li>
+</ul>
+</li>
+</ul>
+<p><strong>(21) Voicing reward（llc_lisv）——試過但不採用</strong></p>
+<ul>
+<li><strong>動機：</strong> 第一輪也發現我們的重複音偏多，推測聲音會因此混濁。</li>
+<li><strong>做法：</strong> 在 (20) 之上再懲罰重複音（權重 .5），並獎勵和弦音覆蓋。</li>
+<li><strong>效果：</strong> 重複音 .11 → .04／拍（−65 %），但第二輪聽測整體 −.13、自然度 −.40。聽眾聽不出好處，所以不採用。</li>
+</ul>
+<h3>5.7 試過但沒用的方法（避免重複嘗試）</h3>
+<table>
+<thead>
+<tr>
+<th>嘗試</th>
+<th>結果</th>
+<th>原因／結論</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型放大到 206M</td>
+<td>沒有比 85M 好</td>
+<td>資料量不夠，只會背訓練集</td>
+</tr>
+<tr>
+<td>pseudo-piano</td>
+<td style='white-space:nowrap'>MA 下降</td>
+<td>方法是把吉他譜合成成假的鋼琴譜，再抽 content；結果比 pianoize 差</td>
+</tr>
+<tr>
+<td>SSR（replay 舊樣本）</td>
+<td style='white-space:nowrap'>收斂明顯變慢</td>
+<td>我們的 reward 是連續值，不缺訊號，replay 只帶來過時的梯度</td>
+</tr>
+<tr>
+<td>Best-of-N（取樣 32 個挑最好）</td>
+<td>對人工標註幾乎沒進步（.757 → .762）</td>
+<td>規則 reward 已經挑不出真正更好的樣本：reward 到天花板了</td>
+</tr>
+<tr>
+<td>溫度調低（0.85 / 0.7）</td>
+<td>MA +.005，CSR −.02，diversity −.04 / −.09</td>
+<td style='white-space:nowrap'>維持 1.0</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. 結果</h2>
+<p><strong>欄位說明：</strong></p>
+<ul>
+<li><strong>llc_lis3：</strong> 目前聽感最好的版本，是最終方法。</li>
+<li><strong>tmeldq5_llc：</strong> 少做 Stage 3 的同一個模型，也是 arrange.py 的部署預設，客觀指標最高。</li>
+<li>兩者是<strong>同一條訓練線</strong>的前後兩個階段。</li>
+</ul>
+<h3>6.1 Segment 層級客觀指標（POP909-CL）</h3>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>範圍</th>
+<th>越接近哪個值越好</th>
+<th>llc_lis3</th>
+<th>tmeldq5_llc</th>
+<th>B2 規則</th>
+<th>評語</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MA 旋律 F1</td>
+<td style='white-space:nowrap'>0–1</td>
+<td style='white-space:nowrap'>1</td>
+<td style='white-space:nowrap'>.980</td>
+<td style='white-space:nowrap'>.978</td>
+<td style='white-space:nowrap'>.936</td>
+<td>兩個模型都接近滿分，旋律保留不是問題</td>
+</tr>
+<tr>
+<td>CA 和弦準確率</td>
+<td style='white-space:nowrap'>0–1</td>
+<td style='white-space:nowrap'>1</td>
+<td style='white-space:nowrap'>.88</td>
+<td style='white-space:nowrap'>.92</td>
+<td style='white-space:nowrap'>.818</td>
+<td>聽感 reward 為了減音付出 −.04，是唯一明顯的退步；仍比 B2 高 .06</td>
+</tr>
+<tr>
+<td>CC 內容覆蓋</td>
+<td style='white-space:nowrap'>0–1</td>
+<td style='white-space:nowrap'>1</td>
+<td style='white-space:nowrap'>.96</td>
+<td style='white-space:nowrap'>.97</td>
+<td style='white-space:nowrap'>.946</td>
+<td>減音後和弦音幾乎沒丟，刪掉的主要是重複音</td>
+</tr>
+<tr>
+<td>CSR beg / int / adv</td>
+<td style='white-space:nowrap'>0–1</td>
+<td style='white-space:nowrap'>1</td>
+<td>.94 / .88 / .98</td>
+<td>.958 / .903 / .960</td>
+<td>.08 / .19 / .73</td>
+<td>難度控制保留下來；規則系統無法控制難度</td>
+</tr>
+<tr>
+<td>idiom distance</td>
+<td style='white-space:nowrap'>0–1</td>
+<td style='white-space:nowrap'>0</td>
+<td style='white-space:nowrap'>未重新量</td>
+<td>未重新量（前一版 .172）</td>
+<td style='white-space:nowrap'>.382</td>
+<td>前一版的距離不到 B2 的一半</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 聽測片段的可量測特徵（5 首聽測歌）</h3>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>範圍</th>
+<th>越接近哪個值越好</th>
+<th>llc_lis3</th>
+<th>tmeldq5_llc</th>
+<th>B2</th>
+<th>評語</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style='white-space:nowrap'>每段音數</td>
+<td style='white-space:nowrap'>≥ 0</td>
+<td>約 90–110（B2 的密度），不是越少越好</td>
+<td style='white-space:nowrap'>88</td>
+<td style='white-space:nowrap'>130</td>
+<td style='white-space:nowrap'>106</td>
+<td>已降到 B2 以下；再少會變單薄</td>
+</tr>
+<tr>
+<td>最高音旋律 F1</td>
+<td style='white-space:nowrap'>0–1</td>
+<td style='white-space:nowrap'>1</td>
+<td style='white-space:nowrap'>.89</td>
+<td style='white-space:nowrap'>.80</td>
+<td style='white-space:nowrap'>.99</td>
+<td>進步明顯，但仍輸 B2，是下一步最該補的地方</td>
+</tr>
+<tr>
+<td style='white-space:nowrap'>sync</td>
+<td style='white-space:nowrap'>0–1</td>
+<td style='white-space:nowrap'>1</td>
+<td style='white-space:nowrap'>.93</td>
+<td style='white-space:nowrap'>.92</td>
+<td style='white-space:nowrap'>1.00</td>
+<td style='white-space:nowrap'>幾乎沒變</td>
+</tr>
+<tr>
+<td style='white-space:nowrap'>重複音／拍</td>
+<td style='white-space:nowrap'>≥ 0</td>
+<td>0（但 0 不代表好聽）</td>
+<td style='white-space:nowrap'>.11</td>
+<td style='white-space:nowrap'>.26</td>
+<td style='white-space:nowrap'>.73</td>
+<td>比 B2 乾淨很多</td>
+</tr>
+<tr>
+<td style='white-space:nowrap'>預測整體分</td>
+<td style='white-space:nowrap'>1–5</td>
+<td style='white-space:nowrap'>5</td>
+<td style='white-space:nowrap'>3.64</td>
+<td style='white-space:nowrap'>3.15</td>
+<td style='white-space:nowrap'>3.66</td>
+<td>預測追平 B2，實際聽測仍低 .67，代表回歸模型漏掉了某些聽感因素</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 End-to-end（30 首整首歌，對 POP909 人工標註計分；tmeldq5_llc）</h3>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>範圍</th>
+<th>越接近哪個值越好</th>
+<th>MIDI 輸入</th>
+<th>錄音輸入</th>
+<th>上限（輸入人工標註）</th>
+<th>評語</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style='white-space:nowrap'>MA_h</td>
+<td style='white-space:nowrap'>0–1</td>
+<td style='white-space:nowrap'>1</td>
+<td style='white-space:nowrap'>.768</td>
+<td style='white-space:nowrap'>.573</td>
+<td style='white-space:nowrap'>.92</td>
+<td>錄音比 MIDI 差 .20，損失主要在轉譜</td>
+</tr>
+<tr>
+<td style='white-space:nowrap'>CA_h</td>
+<td style='white-space:nowrap'>0–1</td>
+<td style='white-space:nowrap'>1</td>
+<td style='white-space:nowrap'>.795</td>
+<td style='white-space:nowrap'>.800</td>
+<td style='white-space:nowrap'>.82</td>
+<td>和弦已接近上限；剩下的瓶頸在旋律抽取，不在編曲模型</td>
+</tr>
+</tbody>
+</table>
+<p>llc_lis3 還沒有跑 end-to-end。</p>
+<h3>6.4 聽測第二輪（初步：3 位聽者 × 5 首）</h3>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>範圍</th>
+<th>越接近哪個值越好</th>
+<th>llc_lis3（新）</th>
+<th>第一輪的舊版本</th>
+<th>B2</th>
+<th>評語</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faithfulness</td>
+<td style='white-space:nowrap'>1–5</td>
+<td style='white-space:nowrap'>5</td>
+<td style='white-space:nowrap'>4.13</td>
+<td style='white-space:nowrap'>4.00</td>
+<td style='white-space:nowrap'>4.73</td>
+<td>+.13；和 B2 仍差 .6，和「最高音旋律 F1 仍輸 B2」一致</td>
+</tr>
+<tr>
+<td>Harmonicity</td>
+<td style='white-space:nowrap'>1–5</td>
+<td style='white-space:nowrap'>5</td>
+<td style='white-space:nowrap'>3.27</td>
+<td style='white-space:nowrap'>3.07</td>
+<td style='white-space:nowrap'>4.07</td>
+<td>+.20；和 B2 差距最大的一項</td>
+</tr>
+<tr>
+<td>Naturalness</td>
+<td style='white-space:nowrap'>1–5</td>
+<td style='white-space:nowrap'>5</td>
+<td style='white-space:nowrap'>2.87</td>
+<td style='white-space:nowrap'>2.73</td>
+<td style='white-space:nowrap'>3.40</td>
+<td style='white-space:nowrap'>+.14</td>
+</tr>
+<tr>
+<td>Overall</td>
+<td style='white-space:nowrap'>1–5</td>
+<td style='white-space:nowrap'>5</td>
+<td style='white-space:nowrap'>3.07</td>
+<td style='white-space:nowrap'>2.67</td>
+<td style='white-space:nowrap'>3.73</td>
+<td>+.40，3 位聽者都給新版本較高分</td>
+</tr>
+<tr>
+<td>最喜歡的版本（15 次）</td>
+<td style='white-space:nowrap'>0–15</td>
+<td style='white-space:nowrap'>15</td>
+<td>1（＋lisv 3）</td>
+<td style='white-space:nowrap'>1</td>
+<td style='white-space:nowrap'>10</td>
+<td>B2 仍最受歡迎</td>
+</tr>
+</tbody>
+</table>
+<p><strong>配對差（整體分）：</strong></p>
+<ul>
+<li>新 − 舊：+.40 ± .50（7 勝 5 平 3 負）；</li>
+<li>新 − B2：−.67 ± .76；</li>
+<li>舊 − B2：−1.07 ± .59。</li>
+</ul>
+<p>人數少，未達統計顯著（sign test p ≈ .34），視為方向一致的進步。</p>
+<hr />
+<h2>7. 結論</h2>
+<ol>
+<li><strong>客觀指標：</strong> Stage 1＋2（tmeldq5_llc）在旋律、和弦、難度控制上都超過規則系統。尤其難度控制是規則系統做不到的（CSR .96 / .90 / .96 vs .08 / .19 / .73）。</li>
+<li><strong>聽感：</strong> 規則 reward 把客觀指標推到最高，聽眾仍偏好 B2。我們從聽測分數反推出「旋律要在最高音、音不要太多」，做成 Stage 3 reward。聽眾的評分因此上升，和 B2 的差距縮小約 40 %。</li>
+<li><strong>剩下的差距：</strong><ul>
+<li>旋律還不夠「浮在最上面」（top .89 vs .99）；</li>
+<li>和聲分數差 B2 .8；</li>
+<li>錄音輸入的旋律抽取損失 .20。</li>
+</ul>
+</li>
+<li><strong>限制：</strong> 第二輪只有 3 位聽者，差異未達統計顯著；llc_lis3 還沒跑 end-to-end；idiom distance 還沒在新模型上重新量。</li>
+</ol></body></html>

@@ -1,0 +1,81 @@
+{
+ "n_segments": 200,
+ "G": 4,
+ "E_vs_human": {
+  "melody_F1": 0.655,
+  "chord_root": 0.922,
+  "chord_full": 0.788
+ },
+ "Lc_vs_human": {
+  "chord_root": 0.946,
+  "chord_full": 0.865
+ },
+ "L_vs_human": {
+  "melody_F1": 0.818,
+  "chord_root": 0.926,
+  "chord_full": 0.807
+ },
+ "E": {
+  "MA_E": 0.979,
+  "MA_human": 0.649,
+  "MAc_human": 0.796,
+  "CA_E": 0.926,
+  "CA_human": 0.755,
+  "PR": 1.0,
+  "npb": 3.799
+ },
+ "Hmel": {
+  "MA_E": 0.646,
+  "MA_human": 0.941,
+  "MAc_human": 0.99,
+  "CA_E": 0.896,
+  "CA_human": 0.737,
+  "PR": 1.0,
+  "npb": 3.239
+ },
+ "Hchord": {
+  "MA_E": 0.979,
+  "MA_human": 0.648,
+  "MAc_human": 0.793,
+  "CA_E": 0.757,
+  "CA_human": 0.919,
+  "PR": 1.0,
+  "npb": 3.778
+ },
+ "H": {
+  "MA_E": 0.645,
+  "MA_human": 0.939,
+  "MAc_human": 0.988,
+  "CA_E": 0.742,
+  "CA_human": 0.884,
+  "PR": 1.0,
+  "npb": 3.239
+ },
+ "L": {
+  "MA_E": 0.652,
+  "MA_human": 0.785,
+  "MAc_human": 0.876,
+  "CA_E": 0.835,
+  "CA_human": 0.75,
+  "PR": 1.0,
+  "npb": 3.374
+ },
+ "Lc": {
+  "MA_E": 0.981,
+  "MA_human": 0.649,
+  "MAc_human": 0.795,
+  "CA_E": 0.802,
+  "CA_human": 0.824,
+  "PR": 1.0,
+  "npb": 3.736
+ },
+ "LLc": {
+  "MA_E": 0.652,
+  "MA_human": 0.784,
+  "MAc_human": 0.875,
+  "CA_E": 0.794,
+  "CA_human": 0.793,
+  "PR": 1.0,
+  "npb": 3.306
+ }
+}

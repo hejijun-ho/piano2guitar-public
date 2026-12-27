@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鋼琴 → 吉他 自動編曲 · Demo</title>
+<style>
+:root { --ink:#1b2232; --mut:#646d7e; --line:#e3e6ee; --bg:#f5f6fa; --piano:#6b7280; --a:#e0702a; --b:#2f6fd6; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink);
+  background:var(--bg); font-size:22px; line-height:1.5; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 28px; }
+.hero { background:linear-gradient(135deg,#1c2640,#34497a 60%,#8a5228 130%); color:#fff; padding:56px 0 60px; }
+.hero h1 { font-size:54px; margin:0 0 10px; }
+.hero p { font-size:26px; margin:0; color:#e3e9f6; }
+h2 { font-size:34px; margin:52px 0 18px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.vcard { background:#fff; border-radius:20px; padding:24px 24px 18px; border-top:8px solid var(--piano); box-shadow:0 2px 10px rgba(20,30,60,.06); }
+.vcard.v-a { border-top-color:var(--a); } .vcard.v-b { border-top-color:var(--b); }
+.vcard .t { font-size:20px; font-weight:700; color:var(--mut); }
+.vcard h3 { font-size:34px; margin:2px 0 4px; } .v-a h3 { color:var(--a); } .v-b h3 { color:var(--b); }
+.vcard code { font-family:Menlo,Consolas,monospace; font-size:19px; background:#f0f2f8; padding:2px 8px; border-radius:8px; }
+.vcard ul { margin:14px 0 0; padding-left:24px; } .vcard li { margin:8px 0; }
+.one { background:#fff; border-radius:20px; padding:22px 28px; font-size:26px; box-shadow:0 2px 10px rgba(20,30,60,.06); }
+.one b.a { color:var(--a); } .one b.b { color:var(--b); }
+.songs { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.song { background:#fff; border-radius:22px; padding:20px 22px 12px; box-shadow:0 2px 10px rgba(20,30,60,.06); }
+.song header { display:flex; align-items:baseline; gap:14px; margin-bottom:6px; }
+.song h3 { margin:0; font-size:36px; } .artist { color:var(--mut); font-size:22px; }
+.track { display:flex; gap:16px; align-items:center; padding:10px 0; border-top:1px solid var(--line); }
+.play { flex:none; width:60px; height:60px; border-radius:50%; border:0; cursor:pointer; background:var(--piano);
+  display:grid; place-items:center; transition:transform .1s; }
+.play:hover { transform:scale(1.08); } .v-a .play { background:var(--a); } .v-b .play { background:var(--b); }
+.ic { width:0; height:0; border-left:18px solid #fff; border-top:12px solid transparent; border-bottom:12px solid transparent; margin-left:5px; }
+.play.on .ic { width:18px; height:22px; border:0; margin:0; background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%); }
+.tinfo { flex:1; } .tname { font-size:24px; font-weight:600; }
+.v-a .tname { color:var(--a); } .v-b .tname { color:var(--b); }
+.bar { height:8px; background:#edf0f5; border-radius:4px; margin-top:6px; cursor:pointer; }
+.fill { height:100%; width:0; border-radius:4px; background:var(--piano); }
+.v-a .fill { background:var(--a); } .v-b .fill { background:var(--b); }
+.blk { background:#fff; border-radius:22px; padding:22px 24px 10px; margin-bottom:22px; box-shadow:0 2px 10px rgba(20,30,60,.06); }
+.blk.star { outline:4px solid #f2c14e; }
+.blk h3 { font-size:32px; margin:0 0 10px; }
+.mtag { display:inline-block; vertical-align:middle; font-size:20px; font-weight:700; color:#fff; background:var(--a);
+  border-radius:999px; padding:4px 14px; margin-left:8px; }
+.hear { font-size:28px; font-weight:700; background:#fff6e0; border-radius:14px; padding:12px 18px; }
+.why { font-size:21px; color:var(--mut); margin:10px 2px 4px; }
+.pair h4 { font-size:28px; margin:16px 0 4px; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.vcol .track { border-top:0; }
+.c-l .play { background:#8a93a5; } .c-l .fill { background:#8a93a5; } .c-l .tname { color:#4b5467; }
+.c-r .play { background:#7c4dce; } .c-r .fill { background:#7c4dce; } .c-r .tname { color:#7c4dce; }
+.fb { display:grid; grid-template-columns:repeat(16,1fr); gap:3px; margin:4px 0 6px; }
+.fb i { height:18px; background:#eceff4; border-radius:3px; }
+.c-l .fb i.u { background:#8a93a5; } .c-r .fb i.u { background:#7c4dce; }
+.facts { display:flex; gap:18px; font-size:19px; color:var(--mut); flex-wrap:wrap; padding-bottom:10px; }
+.facts b { color:var(--ink); font-size:22px; }
+.sub { font-size:20px; font-weight:700; color:var(--mut); margin:12px 0 0; }
+.legend { font-size:19px; color:var(--mut); margin:-6px 0 16px; }
+footer { margin:50px 0 40px; font-size:17px; color:var(--mut); }
+@media (max-width:900px) { .grid3, .songs { grid-template-columns:1fr; } .hero h1 { font-size:40px; } }
+</style></head><body>
+<section class="hero"><div class="wrap">
+  <h1>鋼琴 → 吉他 自動編曲</h1>
+  <p>6 首沒訓練過的歌，副歌 20 秒，三個版本對聽。</p>
+</div></section>
+<main class="wrap">
+<h2>三個版本</h2>
+<div class="grid3">
+  <div class="vcard"><div class="t">原曲</div><h3>鋼琴</h3>
+    <ul><li>POP909 鋼琴 MIDI。</li><li>兩個模型拿到的輸入。</li></ul></div>
+  <div class="vcard v-a"><div class="t">人評最高</div><h3>版本 A</h3><code>llc_lis3</code>
+    <ul><li>B ＋ 200 步聽感 reward（600 步中 dev 最好的一點）。</li><li>音更少、旋律在最上面。</li><li>聽測 3.07 分（舊版 2.67）。</li></ul></div>
+  <div class="vcard v-b"><div class="t">客觀指標最高</div><h3>版本 B</h3><code>tmeldq5_llc</code>
+    <ul><li>Stage 1 ＋ 規則 reward RL。</li><li>多彈和弦音，和弦最準。</li><li>和弦準確率 .92（A 是 .88）。</li></ul></div>
+</div>
+<h2>差在哪</h2>
+<div class="one">生成流程相同，只差 200 步聽感訓練：<b class="a">A 平均 109 個音</b>，<b class="b">B 平均 144 個音</b>。</div>
+<h2>試聽</h2>
+<div class="songs">
+  <article class="song"><header><h3>甜蜜蜜</h3><span class="artist">鄧麗君 · 1979</span></header>
+      <div class="track v-piano"><button class="play" data-src="audio/640_piano.mp3" aria-label="播放 鋼琴原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴原曲</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-a"><button class="play" data-src="audio/640_lis3.mp3" aria-label="播放 A · 人評最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">A · 人評最高</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-b"><button class="play" data-src="audio/640_llc.mp3" aria-label="播放 B · 客觀指標最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">B · 客觀指標最高</div><div class="bar"><div class="fill"></div></div></div></div>
+  </article>
+  <article class="song"><header><h3>勇氣</h3><span class="artist">梁靜茹 · 2000</span></header>
+      <div class="track v-piano"><button class="play" data-src="audio/210_piano.mp3" aria-label="播放 鋼琴原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴原曲</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-a"><button class="play" data-src="audio/210_lis3.mp3" aria-label="播放 A · 人評最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">A · 人評最高</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-b"><button class="play" data-src="audio/210_llc.mp3" aria-label="播放 B · 客觀指標最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">B · 客觀指標最高</div><div class="bar"><div class="fill"></div></div></div></div>
+  </article>
+  <article class="song"><header><h3>十年</h3><span class="artist">陳奕迅 · 2003</span></header>
+      <div class="track v-piano"><button class="play" data-src="audio/220_piano.mp3" aria-label="播放 鋼琴原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴原曲</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-a"><button class="play" data-src="audio/220_lis3.mp3" aria-label="播放 A · 人評最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">A · 人評最高</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-b"><button class="play" data-src="audio/220_llc.mp3" aria-label="播放 B · 客觀指標最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">B · 客觀指標最高</div><div class="bar"><div class="fill"></div></div></div></div>
+  </article>
+  <article class="song"><header><h3>曹操</h3><span class="artist">林俊傑 · 2006</span></header>
+      <div class="track v-piano"><button class="play" data-src="audio/520_piano.mp3" aria-label="播放 鋼琴原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴原曲</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-a"><button class="play" data-src="audio/520_lis3.mp3" aria-label="播放 A · 人評最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">A · 人評最高</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-b"><button class="play" data-src="audio/520_llc.mp3" aria-label="播放 B · 客觀指標最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">B · 客觀指標最高</div><div class="bar"><div class="fill"></div></div></div></div>
+  </article>
+  <article class="song"><header><h3>小幸運</h3><span class="artist">田馥甄 · 2015</span></header>
+      <div class="track v-piano"><button class="play" data-src="audio/330_piano.mp3" aria-label="播放 鋼琴原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴原曲</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-a"><button class="play" data-src="audio/330_lis3.mp3" aria-label="播放 A · 人評最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">A · 人評最高</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-b"><button class="play" data-src="audio/330_llc.mp3" aria-label="播放 B · 客觀指標最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">B · 客觀指標最高</div><div class="bar"><div class="fill"></div></div></div></div>
+  </article>
+  <article class="song"><header><h3>光年之外</h3><span class="artist">鄧紫棋 · 2016</span></header>
+      <div class="track v-piano"><button class="play" data-src="audio/170_piano.mp3" aria-label="播放 鋼琴原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴原曲</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-a"><button class="play" data-src="audio/170_lis3.mp3" aria-label="播放 A · 人評最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">A · 人評最高</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-b"><button class="play" data-src="audio/170_llc.mp3" aria-label="播放 B · 客觀指標最高"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">B · 客觀指標最高</div><div class="bar"><div class="fill"></div></div></div></div>
+  </article>
+</div>
+<h2>同一首歌，不同的手</h2>
+<div class="legend">這一區全部是 <b style="color:var(--a)">版本 A（llc_lis3，人評最高）</b>，只改使用者給的條件；橫條是左手在指板上用到的格子（第 1–16 格）。</div>
+
+  <section class="blk star">
+    <h3>★ 手部限制：給手小的初學者 <span class="mtag">版本 A・人評最高</span></h3>
+    <div class="hear">👂 預期聽到：限制版整體比較低、比較悶；音的數量差不多。</div>
+    <div class="why">✋ 限制內容：手張開 ≤ 6 公分、不用封閉和弦、最高按到第 5 格。</div>
+    
+      <div class="pair"><h4>勇氣 <span class="artist">梁靜茹 · 2000</span></h4>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/210_none.mp3" aria-label="播放 不指定"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">不指定</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class='fb c-l' title='左手用到的格子範圍'><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class=''></i></div>
+          <div class="facts"><span>最高第 <b>15</b> 格</span><span>手張 <b>8.9</b> 公分</span><span>難度 <b>0.86</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/210_strict.mp3" aria-label="播放 嚴格限制"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">嚴格限制</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class='fb c-r' title='左手用到的格子範圍'><i class='u'></i><i class='u'></i><i class='u'></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></div>
+          <div class="facts"><span>最高第 <b>3</b> 格</span><span>手張 <b>3.4</b> 公分</span><span>難度 <b>0.30</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>小幸運 <span class="artist">田馥甄 · 2015</span></h4>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/330_none.mp3" aria-label="播放 不指定"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">不指定</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class='fb c-l' title='左手用到的格子範圍'><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class=''></i><i class=''></i><i class=''></i></div>
+          <div class="facts"><span>最高第 <b>13</b> 格</span><span>手張 <b>8.7</b> 公分</span><span>難度 <b>0.82</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/330_strict.mp3" aria-label="播放 嚴格限制"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">嚴格限制</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class='fb c-r' title='左手用到的格子範圍'><i class='u'></i><i class='u'></i><i class='u'></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></div>
+          <div class="facts"><span>最高第 <b>3</b> 格</span><span>手張 <b>3.4</b> 公分</span><span>難度 <b>0.28</b></span></div>
+        </div></div></div>
+  </section>
+  <section class="blk">
+    <h3>只限制「最高按到第 5 格」 <span class="mtag">版本 A・人評最高</span></h3>
+    <div class="hear">👂 預期聽到：和上一組很像：高音不見了，整體變低。</div>
+    <div class="why">✋ 只改一個旋鈕，效果主要來自不准用高把位。</div>
+    
+      <div class="pair"><h4>光年之外 <span class="artist">鄧紫棋 · 2016</span></h4>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/170_none.mp3" aria-label="播放 不指定"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">不指定</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class='fb c-l' title='左手用到的格子範圍'><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i></div>
+          <div class="facts"><span>最高第 <b>16</b> 格</span><span>手張 <b>8.2</b> 公分</span><span>難度 <b>0.91</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/170_fret5.mp3" aria-label="播放 最高第 5 格"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">最高第 5 格</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class='fb c-r' title='左手用到的格子範圍'><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></div>
+          <div class="facts"><span>最高第 <b>4</b> 格</span><span>手張 <b>6.3</b> 公分</span><span>難度 <b>0.28</b></span></div>
+        </div></div></div>
+  </section>
+  <section class="blk">
+    <h3>難度：初級 vs 高級 <span class="mtag">版本 A・人評最高</span></h3>
+    <div class="hear">👂 預期聽到：高級版旋律比較高、比較亮；音的數量幾乎一樣，難度差在手上。</div>
+    <div class="why">✋ 難度看的是手：張多開、移多快、按多高。</div>
+    
+      <div class="pair"><h4>十年 <span class="artist">陳奕迅 · 2003</span></h4>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/220_beg.mp3" aria-label="播放 初級"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">初級</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class='fb c-l' title='左手用到的格子範圍'><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></div>
+          <div class="facts"><span>最高第 <b>6</b> 格</span><span>手張 <b>6.7</b> 公分</span><span>難度 <b>0.38</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/220_adv.mp3" aria-label="播放 高級"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">高級</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class='fb c-r' title='左手用到的格子範圍'><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class='u'></i><i class=''></i></div>
+          <div class="facts"><span>最高第 <b>15</b> 格</span><span>手張 <b>10.6</b> 公分</span><span>難度 <b>1.29</b></span></div>
+        </div></div></div>
+  </section>
+
+<h2>新：先把鋼琴簡化再編吉他（12-25）</h2>
+<div class="legend">想法：初學者彈不完整也聽得出是哪首歌，所以先把鋼琴簡化（只留上面的旋律線＋拍點上的低音，去掉被蓋住的快速內聲部；
+規則 p2g/reduce.py 'beg'，沒有調過），再交給模型。新模型用「簡化後的鋼琴」當輸入訓練，但獎勵仍然跟<b>原曲</b>比。
+舊 = <b style="color:var(--b)">版本 B（tmeldq5_llc，客觀指標最高）</b>直接吃原曲。副歌 8 小節、穩定速度。
+旋律 / 和弦 = 跟 POP909 人工標註（原曲）比對的準確度（0–1，越高越好）；每拍音數越少越簡單。</div>
+<div class="one">平均（6 首）：旋律 0.69 → 0.47、和弦 0.81 → 0.73、
+每拍音數 3.5 → 2.8。客觀分數下降（30 首完整歌曲也一樣：旋律 .77 → .56、和弦 .79 → .72），
+但吉他變簡單了；你的假設是「人聽起來可能更好」，這要靠試聽判斷。</div>
+<section class="blk">
+      <div class="pair"><h4>甜蜜蜜 <span class="artist">鄧麗君 · 1979</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/640_r_piano_full.mp3" aria-label="播放 鋼琴・原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・原曲（每拍 4.3 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/640_r_piano_beg.mp3" aria-label="播放 鋼琴・簡化後（新系統的輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・簡化後（新系統的輸入）（每拍 2.4 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/640_r_g_old.mp3" aria-label="播放 舊：原曲直接編（版本 B）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：原曲直接編（版本 B）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.87</b></span><span>和弦 <b>0.97</b></span><span>每拍音數 <b>2.1</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/640_r_g_red_beg.mp3" aria-label="播放 新：先簡化再編（red_beg）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：先簡化再編（red_beg）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.49</b></span><span>和弦 <b>0.83</b></span><span>每拍音數 <b>1.7</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>勇氣 <span class="artist">梁靜茹 · 2000</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/210_r_piano_full.mp3" aria-label="播放 鋼琴・原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・原曲（每拍 3.8 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/210_r_piano_beg.mp3" aria-label="播放 鋼琴・簡化後（新系統的輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・簡化後（新系統的輸入）（每拍 2.2 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/210_r_g_old.mp3" aria-label="播放 舊：原曲直接編（版本 B）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：原曲直接編（版本 B）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.85</b></span><span>和弦 <b>0.66</b></span><span>每拍音數 <b>3.1</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/210_r_g_red_beg.mp3" aria-label="播放 新：先簡化再編（red_beg）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：先簡化再編（red_beg）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.93</b></span><span>和弦 <b>0.50</b></span><span>每拍音數 <b>3.8</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>十年 <span class="artist">陳奕迅 · 2003</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/220_r_piano_full.mp3" aria-label="播放 鋼琴・原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・原曲（每拍 3.8 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/220_r_piano_beg.mp3" aria-label="播放 鋼琴・簡化後（新系統的輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・簡化後（新系統的輸入）（每拍 2.3 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/220_r_g_old.mp3" aria-label="播放 舊：原曲直接編（版本 B）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：原曲直接編（版本 B）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.75</b></span><span>和弦 <b>0.75</b></span><span>每拍音數 <b>2.1</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/220_r_g_red_beg.mp3" aria-label="播放 新：先簡化再編（red_beg）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：先簡化再編（red_beg）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.16</b></span><span>和弦 <b>0.59</b></span><span>每拍音數 <b>2.0</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>曹操 <span class="artist">林俊傑 · 2006</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/520_r_piano_full.mp3" aria-label="播放 鋼琴・原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・原曲（每拍 10.2 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/520_r_piano_beg.mp3" aria-label="播放 鋼琴・簡化後（新系統的輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・簡化後（新系統的輸入）（每拍 3.8 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/520_r_g_old.mp3" aria-label="播放 舊：原曲直接編（版本 B）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：原曲直接編（版本 B）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.72</b></span><span>和弦 <b>0.88</b></span><span>每拍音數 <b>6.7</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/520_r_g_red_beg.mp3" aria-label="播放 新：先簡化再編（red_beg）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：先簡化再編（red_beg）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.30</b></span><span>和弦 <b>0.91</b></span><span>每拍音數 <b>2.8</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>小幸運 <span class="artist">田馥甄 · 2015</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/330_r_piano_full.mp3" aria-label="播放 鋼琴・原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・原曲（每拍 4.2 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/330_r_piano_beg.mp3" aria-label="播放 鋼琴・簡化後（新系統的輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・簡化後（新系統的輸入）（每拍 2.6 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/330_r_g_old.mp3" aria-label="播放 舊：原曲直接編（版本 B）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：原曲直接編（版本 B）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.71</b></span><span>和弦 <b>0.84</b></span><span>每拍音數 <b>4.1</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/330_r_g_red_beg.mp3" aria-label="播放 新：先簡化再編（red_beg）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：先簡化再編（red_beg）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.62</b></span><span>和弦 <b>0.84</b></span><span>每拍音數 <b>4.8</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>光年之外 <span class="artist">鄧紫棋 · 2016</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/170_r_piano_full.mp3" aria-label="播放 鋼琴・原曲"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・原曲（每拍 7.8 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/170_r_piano_beg.mp3" aria-label="播放 鋼琴・簡化後（新系統的輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・簡化後（新系統的輸入）（每拍 3.2 音）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/170_r_g_old.mp3" aria-label="播放 舊：原曲直接編（版本 B）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：原曲直接編（版本 B）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.26</b></span><span>和弦 <b>0.75</b></span><span>每拍音數 <b>2.9</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/170_r_g_red_beg.mp3" aria-label="播放 新：先簡化再編（red_beg）"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：先簡化再編（red_beg）</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.28</b></span><span>和弦 <b>0.69</b></span><span>每拍音數 <b>1.9</b></span></div>
+        </div></div></div>
+</section>
+
+<h2>新：拍子不穩的輸入（12-24）</h2>
+<div class="legend">把副歌（前面多 4 小節）用模擬的「初學者彈法」重彈：速度忽快忽慢、每個音 ±40 ms、15% 的小節前停頓一下。
+再用 <b style="color:var(--b)">版本 B（tmeldq5_llc，客觀指標最高；arrange.py 預設設定）</b> 編曲，只換前處理。吉他一律用穩定速度播放。
+旋律 / 和弦 = 跟 POP909 人工標註比對的準確度（0–1，越高越好）。每首只有一次隨機彈法，單首數字波動大，看平均。</div>
+<div class="one">平均（6 首）：MIDI 旋律 0.42 → <b class="b">0.43</b>、和弦 0.65 → <b class="b">0.71</b>；
+錄音 旋律 0.31 → <b class="b">0.34</b>、和弦 0.64 → <b class="b">0.66</b>。
+（較大規模的模擬測試（16 首 × 4 種不穩程度），看的是旋律和弦「抽取」的準確度：MIDI +.028 / +.038，錄音 +.016 / +.017）</div>
+<section class="blk">
+      <div class="pair"><h4>甜蜜蜜 <span class="artist">鄧麗君 · 1979</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/640_u_steady.mp3" aria-label="播放 鋼琴・照譜彈（參考）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・照譜彈（參考）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/640_u_beg.mp3" aria-label="播放 鋼琴・初學者彈（輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・初學者彈（輸入）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="sub">輸入是 MIDI 檔</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/640_u_midi_old.mp3" aria-label="播放 舊：照檔案速度"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：照檔案速度</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.38</b></span><span>和弦 <b>0.75</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/640_u_midi_new.mp3" aria-label="播放 新：辨識器 → PM2S"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：辨識器 → PM2S</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.29</b></span><span>和弦 <b>0.79</b></span></div>
+        </div></div>
+        <div class="sub">輸入是錄音</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/640_u_audio_old.mp3" aria-label="播放 舊：librosa 抓拍"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：librosa 抓拍</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.24</b></span><span>和弦 <b>0.79</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/640_u_audio_new.mp3" aria-label="播放 新：beat_this ＋ 整理"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：beat_this ＋ 整理</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.32</b></span><span>和弦 <b>0.79</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>勇氣 <span class="artist">梁靜茹 · 2000</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/210_u_steady.mp3" aria-label="播放 鋼琴・照譜彈（參考）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・照譜彈（參考）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/210_u_beg.mp3" aria-label="播放 鋼琴・初學者彈（輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・初學者彈（輸入）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="sub">輸入是 MIDI 檔</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/210_u_midi_old.mp3" aria-label="播放 舊：照檔案速度"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：照檔案速度</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.55</b></span><span>和弦 <b>0.60</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/210_u_midi_new.mp3" aria-label="播放 新：辨識器 → PM2S"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：辨識器 → PM2S</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.70</b></span><span>和弦 <b>0.67</b></span></div>
+        </div></div>
+        <div class="sub">輸入是錄音</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/210_u_audio_old.mp3" aria-label="播放 舊：librosa 抓拍"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：librosa 抓拍</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.47</b></span><span>和弦 <b>0.54</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/210_u_audio_new.mp3" aria-label="播放 新：beat_this ＋ 整理"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：beat_this ＋ 整理</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.46</b></span><span>和弦 <b>0.71</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>十年 <span class="artist">陳奕迅 · 2003</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/220_u_steady.mp3" aria-label="播放 鋼琴・照譜彈（參考）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・照譜彈（參考）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/220_u_beg.mp3" aria-label="播放 鋼琴・初學者彈（輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・初學者彈（輸入）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="sub">輸入是 MIDI 檔</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/220_u_midi_old.mp3" aria-label="播放 舊：照檔案速度"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：照檔案速度</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.26</b></span><span>和弦 <b>0.54</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/220_u_midi_new.mp3" aria-label="播放 新：辨識器 → PM2S"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：辨識器 → PM2S</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.15</b></span><span>和弦 <b>0.54</b></span></div>
+        </div></div>
+        <div class="sub">輸入是錄音</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/220_u_audio_old.mp3" aria-label="播放 舊：librosa 抓拍"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：librosa 抓拍</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.15</b></span><span>和弦 <b>0.56</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/220_u_audio_new.mp3" aria-label="播放 新：beat_this ＋ 整理"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：beat_this ＋ 整理</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.12</b></span><span>和弦 <b>0.58</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>曹操 <span class="artist">林俊傑 · 2006</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/520_u_steady.mp3" aria-label="播放 鋼琴・照譜彈（參考）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・照譜彈（參考）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/520_u_beg.mp3" aria-label="播放 鋼琴・初學者彈（輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・初學者彈（輸入）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="sub">輸入是 MIDI 檔</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/520_u_midi_old.mp3" aria-label="播放 舊：照檔案速度"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：照檔案速度</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.51</b></span><span>和弦 <b>0.73</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/520_u_midi_new.mp3" aria-label="播放 新：辨識器 → PM2S"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：辨識器 → PM2S</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.50</b></span><span>和弦 <b>0.81</b></span></div>
+        </div></div>
+        <div class="sub">輸入是錄音</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/520_u_audio_old.mp3" aria-label="播放 舊：librosa 抓拍"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：librosa 抓拍</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.29</b></span><span>和弦 <b>0.73</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/520_u_audio_new.mp3" aria-label="播放 新：beat_this ＋ 整理"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：beat_this ＋ 整理</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.34</b></span><span>和弦 <b>0.62</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>小幸運 <span class="artist">田馥甄 · 2015</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/330_u_steady.mp3" aria-label="播放 鋼琴・照譜彈（參考）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・照譜彈（參考）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/330_u_beg.mp3" aria-label="播放 鋼琴・初學者彈（輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・初學者彈（輸入）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="sub">輸入是 MIDI 檔</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/330_u_midi_old.mp3" aria-label="播放 舊：照檔案速度"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：照檔案速度</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.47</b></span><span>和弦 <b>0.73</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/330_u_midi_new.mp3" aria-label="播放 新：辨識器 → PM2S"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：辨識器 → PM2S</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.52</b></span><span>和弦 <b>0.83</b></span></div>
+        </div></div>
+        <div class="sub">輸入是錄音</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/330_u_audio_old.mp3" aria-label="播放 舊：librosa 抓拍"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：librosa 抓拍</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.46</b></span><span>和弦 <b>0.79</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/330_u_audio_new.mp3" aria-label="播放 新：beat_this ＋ 整理"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：beat_this ＋ 整理</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.48</b></span><span>和弦 <b>0.79</b></span></div>
+        </div></div></div>
+      <div class="pair"><h4>光年之外 <span class="artist">鄧紫棋 · 2016</span></h4>
+      <div class="track v-piano"><button class="play" data-src="audio/170_u_steady.mp3" aria-label="播放 鋼琴・照譜彈（參考）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・照譜彈（參考）</div><div class="bar"><div class="fill"></div></div></div></div>
+      <div class="track v-piano"><button class="play" data-src="audio/170_u_beg.mp3" aria-label="播放 鋼琴・初學者彈（輸入）"><span class="ic"></span></button>
+        <div class="tinfo"><div class="tname">鋼琴・初學者彈（輸入）</div><div class="bar"><div class="fill"></div></div></div></div>
+        <div class="sub">輸入是 MIDI 檔</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/170_u_midi_old.mp3" aria-label="播放 舊：照檔案速度"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：照檔案速度</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.34</b></span><span>和弦 <b>0.52</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/170_u_midi_new.mp3" aria-label="播放 新：辨識器 → PM2S"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：辨識器 → PM2S</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.41</b></span><span>和弦 <b>0.60</b></span></div>
+        </div></div>
+        <div class="sub">輸入是錄音</div>
+        <div class="cols">
+        <div class="vcol c-l">
+          <div class="track c-l"><button class="play" data-src="audio/170_u_audio_old.mp3" aria-label="播放 舊：librosa 抓拍"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">舊：librosa 抓拍</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.28</b></span><span>和弦 <b>0.40</b></span></div>
+        </div>
+        <div class="vcol c-r">
+          <div class="track c-r"><button class="play" data-src="audio/170_u_audio_new.mp3" aria-label="播放 新：beat_this ＋ 整理"><span class="ic"></span></button>
+            <div class="tinfo"><div class="tname">新：beat_this ＋ 整理</div><div class="bar"><div class="fill"></div></div></div></div>
+          <div class="facts"><span>旋律 <b>0.33</b></span><span>和弦 <b>0.48</b></span></div>
+        </div></div></div>
+</section>
+<footer>同一吉他音色合成 · POP909 test split · 85M Transformer · 生成設定同第二輪聽測</footer>
+</main>
+<script>
+let cur = null;
+function stop() { if (cur) { cur.a.pause(); cur.b.classList.remove("on"); } cur = null; }
+document.querySelectorAll(".track").forEach(tr => {
+  const b = tr.querySelector(".play"), fill = tr.querySelector(".fill"), bar = tr.querySelector(".bar");
+  const a = new Audio(b.dataset.src); a.preload = "auto";
+  a.addEventListener("timeupdate", () => { fill.style.width = (100 * a.currentTime / (a.duration || 1)) + "%"; });
+  a.addEventListener("ended", () => { b.classList.remove("on"); fill.style.width = "0"; cur = null; });
+  const start = () => { stop(); a.play(); b.classList.add("on"); cur = { a, b }; };
+  b.addEventListener("click", () => { if (cur && cur.a === a) stop(); else start(); });
+  bar.addEventListener("click", e => {
+    const r = bar.getBoundingClientRect(), go = () => { a.currentTime = (e.clientX - r.left) / r.width * a.duration; };
+    if (!(cur && cur.a === a)) start();
+    if (a.readyState >= 1) go(); else a.addEventListener("loadedmetadata", go, { once: true });
+  });
+});
+</script>
+</body></html>

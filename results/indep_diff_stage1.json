@@ -1,0 +1,43 @@
+{
+ "name": "stage1",
+ "D": {
+  "means": {
+   "beg": 0.559,
+   "int": 0.721,
+   "adv": 0.888
+  },
+  "pair_order": 0.862
+ },
+ "a_move": {
+  "means": {
+   "beg": 1.389,
+   "int": 1.494,
+   "adv": 1.638
+  },
+  "pair_order": 0.609
+ },
+ "a_string": {
+  "means": {
+   "beg": 0.879,
+   "int": 0.963,
+   "adv": 1.039
+  },
+  "pair_order": 0.766
+ },
+ "ft_diff": {
+  "means": {
+   "beg": 2.853,
+   "int": 3.566,
+   "adv": 4.36
+  },
+  "pair_order": 0.878
+ },
+ "density": {
+  "means": {
+   "beg": 2.304,
+   "int": 2.568,
+   "adv": 2.751
+  },
+  "pair_order": 0.729
+ }
+}

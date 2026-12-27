@@ -1,0 +1,431 @@
+{
+ "clips": {
+  "2102c53e2083": {
+   "sid": 640,
+   "version": "steady"
+  },
+  "7918cbc5662c": {
+   "sid": 640,
+   "version": "beg"
+  },
+  "6269390ca256": {
+   "sid": 640,
+   "version": "midi_old"
+  },
+  "c6cfcb7297a5": {
+   "sid": 640,
+   "version": "midi_new"
+  },
+  "a1dc9490b1a4": {
+   "sid": 640,
+   "version": "audio_old"
+  },
+  "9aea351dcbfc": {
+   "sid": 640,
+   "version": "audio_new"
+  },
+  "17cfb09ec66b": {
+   "sid": 330,
+   "version": "steady"
+  },
+  "2e2270c87123": {
+   "sid": 330,
+   "version": "beg"
+  },
+  "7cdd4f057005": {
+   "sid": 330,
+   "version": "midi_old"
+  },
+  "c8f4e0bef1ab": {
+   "sid": 330,
+   "version": "midi_new"
+  },
+  "864aff5f37e5": {
+   "sid": 330,
+   "version": "audio_old"
+  },
+  "4eab0958e9e8": {
+   "sid": 330,
+   "version": "audio_new"
+  },
+  "607a83a343a9": {
+   "sid": 210,
+   "version": "steady"
+  },
+  "2e9de4346232": {
+   "sid": 210,
+   "version": "beg"
+  },
+  "c785fb544797": {
+   "sid": 210,
+   "version": "midi_old"
+  },
+  "b3f788e640d1": {
+   "sid": 210,
+   "version": "midi_new"
+  },
+  "c61f532aacb7": {
+   "sid": 210,
+   "version": "audio_old"
+  },
+  "97f92c985ecf": {
+   "sid": 210,
+   "version": "audio_new"
+  },
+  "6aa4254920c6": {
+   "sid": 170,
+   "version": "steady"
+  },
+  "440f5216b722": {
+   "sid": 170,
+   "version": "beg"
+  },
+  "65ca7cfae7f9": {
+   "sid": 170,
+   "version": "midi_old"
+  },
+  "a171a9f008f9": {
+   "sid": 170,
+   "version": "midi_new"
+  },
+  "1fcd094c9d3d": {
+   "sid": 170,
+   "version": "audio_old"
+  },
+  "108d4ba67cb8": {
+   "sid": 170,
+   "version": "audio_new"
+  },
+  "ebc7442c00ee": {
+   "sid": 220,
+   "version": "steady"
+  },
+  "e2e91a39f935": {
+   "sid": 220,
+   "version": "beg"
+  },
+  "cce308adfccf": {
+   "sid": 220,
+   "version": "midi_old"
+  },
+  "0bc2c2751252": {
+   "sid": 220,
+   "version": "midi_new"
+  },
+  "74e1f0c8ae17": {
+   "sid": 220,
+   "version": "audio_old"
+  },
+  "89c4c0826182": {
+   "sid": 220,
+   "version": "audio_new"
+  },
+  "0f9f71f95266": {
+   "sid": 520,
+   "version": "steady"
+  },
+  "165a2405560d": {
+   "sid": 520,
+   "version": "beg"
+  },
+  "358dfaa5a40d": {
+   "sid": 520,
+   "version": "midi_old"
+  },
+  "d16606ac719a": {
+   "sid": 520,
+   "version": "midi_new"
+  },
+  "36cbdf14ad96": {
+   "sid": 520,
+   "version": "audio_old"
+  },
+  "b80b6a0578f7": {
+   "sid": 520,
+   "version": "audio_new"
+  }
+ },
+ "pairs": {
+  "640_midi": {
+   "A": "midi_old",
+   "B": "midi_new"
+  },
+  "640_audio": {
+   "A": "audio_new",
+   "B": "audio_old"
+  },
+  "330_midi": {
+   "A": "midi_new",
+   "B": "midi_old"
+  },
+  "330_audio": {
+   "A": "audio_old",
+   "B": "audio_new"
+  },
+  "210_midi": {
+   "A": "midi_new",
+   "B": "midi_old"
+  },
+  "210_audio": {
+   "A": "audio_old",
+   "B": "audio_new"
+  },
+  "170_midi": {
+   "A": "midi_old",
+   "B": "midi_new"
+  },
+  "170_audio": {
+   "A": "audio_new",
+   "B": "audio_old"
+  },
+  "220_midi": {
+   "A": "midi_new",
+   "B": "midi_old"
+  },
+  "220_audio": {
+   "A": "audio_old",
+   "B": "audio_new"
+  },
+  "520_midi": {
+   "A": "midi_old",
+   "B": "midi_new"
+  },
+  "520_audio": {
+   "A": "audio_old",
+   "B": "audio_new"
+  }
+ },
+ "scores": {
+  "level": "beginner",
+  "level_params": {
+   "sd": 0.06,
+   "jit": 0.04,
+   "p_pause": 0.15
+  },
+  "ckpt": "runs/tmeldq5_llc/best.pt",
+  "songs": [
+   {
+    "sid": 330,
+    "bars": [
+     33,
+     45
+    ],
+    "steady_sec": 28.8,
+    "beg_sec": 28.6,
+    "midi_old": {
+     "MA_h": 0.465,
+     "CA_h": 0.729,
+     "tempo": 100.0,
+     "frontend": "nominal",
+     "nom_fit": 0.525
+    },
+    "midi_new": {
+     "MA_h": 0.521,
+     "CA_h": 0.833,
+     "tempo": 104.0,
+     "frontend": "pm2s_fix",
+     "nom_fit": 0.525
+    },
+    "audio_old": {
+     "MA_h": 0.462,
+     "CA_h": 0.792,
+     "tempo": 197.0,
+     "frontend": "track_refine_smooth",
+     "nom_fit": null
+    },
+    "audio_new": {
+     "MA_h": 0.482,
+     "CA_h": 0.792,
+     "tempo": 107.1,
+     "frontend": "beatthis_fix",
+     "nom_fit": null
+    }
+   },
+   {
+    "sid": 210,
+    "bars": [
+     62,
+     74
+    ],
+    "steady_sec": 28.8,
+    "beg_sec": 30.3,
+    "midi_old": {
+     "MA_h": 0.551,
+     "CA_h": 0.604,
+     "tempo": 100.0,
+     "frontend": "nominal",
+     "nom_fit": 0.5116
+    },
+    "midi_new": {
+     "MA_h": 0.699,
+     "CA_h": 0.667,
+     "tempo": 114.0,
+     "frontend": "pm2s_fix",
+     "nom_fit": 0.5116
+    },
+    "audio_old": {
+     "MA_h": 0.467,
+     "CA_h": 0.542,
+     "tempo": 96.4,
+     "frontend": "track_refine_smooth",
+     "nom_fit": null
+    },
+    "audio_new": {
+     "MA_h": 0.458,
+     "CA_h": 0.708,
+     "tempo": 103.4,
+     "frontend": "beatthis_fix",
+     "nom_fit": null
+    }
+   },
+   {
+    "sid": 220,
+    "bars": [
+     20,
+     32
+    ],
+    "steady_sec": 28.8,
+    "beg_sec": 31.4,
+    "midi_old": {
+     "MA_h": 0.262,
+     "CA_h": 0.542,
+     "tempo": 100.0,
+     "frontend": "nominal",
+     "nom_fit": 0.4479
+    },
+    "midi_new": {
+     "MA_h": 0.148,
+     "CA_h": 0.542,
+     "tempo": 104.9,
+     "frontend": "pm2s_fix",
+     "nom_fit": 0.4479
+    },
+    "audio_old": {
+     "MA_h": 0.149,
+     "CA_h": 0.562,
+     "tempo": 185.1,
+     "frontend": "track_refine_smooth",
+     "nom_fit": null
+    },
+    "audio_new": {
+     "MA_h": 0.118,
+     "CA_h": 0.583,
+     "tempo": 112.1,
+     "frontend": "beatthis_fix",
+     "nom_fit": null
+    }
+   },
+   {
+    "sid": 520,
+    "bars": [
+     12,
+     24
+    ],
+    "steady_sec": 28.8,
+    "beg_sec": 32.0,
+    "midi_old": {
+     "MA_h": 0.512,
+     "CA_h": 0.729,
+     "tempo": 100.0,
+     "frontend": "nominal",
+     "nom_fit": 0.5506
+    },
+    "midi_new": {
+     "MA_h": 0.499,
+     "CA_h": 0.812,
+     "tempo": 122.9,
+     "frontend": "pm2s_fix",
+     "nom_fit": 0.5506
+    },
+    "audio_old": {
+     "MA_h": 0.288,
+     "CA_h": 0.729,
+     "tempo": 120.3,
+     "frontend": "track_refine_smooth",
+     "nom_fit": null
+    },
+    "audio_new": {
+     "MA_h": 0.345,
+     "CA_h": 0.625,
+     "tempo": 87.0,
+     "frontend": "beatthis_fix",
+     "nom_fit": null
+    }
+   },
+   {
+    "sid": 640,
+    "bars": [
+     29,
+     41
+    ],
+    "steady_sec": 28.8,
+    "beg_sec": 28.6,
+    "midi_old": {
+     "MA_h": 0.375,
+     "CA_h": 0.747,
+     "tempo": 100.0,
+     "frontend": "nominal",
+     "nom_fit": 0.4372
+    },
+    "midi_new": {
+     "MA_h": 0.288,
+     "CA_h": 0.792,
+     "tempo": 107.4,
+     "frontend": "pm2s_fix",
+     "nom_fit": 0.4372
+    },
+    "audio_old": {
+     "MA_h": 0.24,
+     "CA_h": 0.792,
+     "tempo": 102.9,
+     "frontend": "track_refine_smooth",
+     "nom_fit": null
+    },
+    "audio_new": {
+     "MA_h": 0.32,
+     "CA_h": 0.792,
+     "tempo": 100.0,
+     "frontend": "beatthis_fix",
+     "nom_fit": null
+    }
+   },
+   {
+    "sid": 170,
+    "bars": [
+     9,
+     21
+    ],
+    "steady_sec": 28.8,
+    "beg_sec": 29.2,
+    "midi_old": {
+     "MA_h": 0.344,
+     "CA_h": 0.521,
+     "tempo": 100.0,
+     "frontend": "nominal",
+     "nom_fit": 0.5341
+    },
+    "midi_new": {
+     "MA_h": 0.405,
+     "CA_h": 0.604,
+     "tempo": 119.4,
+     "frontend": "pm2s_fix",
+     "nom_fit": 0.5341
+    },
+    "audio_old": {
+     "MA_h": 0.283,
+     "CA_h": 0.396,
+     "tempo": 187.7,
+     "frontend": "track_refine_smooth",
+     "nom_fit": null
+    },
+    "audio_new": {
+     "MA_h": 0.325,
+     "CA_h": 0.479,
+     "tempo": 93.8,
+     "frontend": "beatthis_fix",
+     "nom_fit": null
+    }
+   }
+  ]
+ }
+}

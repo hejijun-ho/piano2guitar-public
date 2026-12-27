@@ -1,0 +1,29 @@
+{
+ "split": "test",
+ "windows": 1578,
+ "skyline": {
+  "F1": 0.5128,
+  "P": 0.4177,
+  "R": 0.664,
+  "notes_per_window": 30.4
+ },
+ "human_notes_per_window": 19.1,
+ "runs/melody_ext3/best.pt": {
+  "F1": 0.4291,
+  "P": 0.6474,
+  "R": 0.3209,
+  "notes_per_window": 9.5
+ },
+ "runs/melody_ext4n/best.pt": {
+  "F1": 0.4585,
+  "P": 0.6394,
+  "R": 0.3574,
+  "notes_per_window": 10.7
+ },
+ "runs/melody_ext5bp/best.pt": {
+  "F1": 0.6663,
+  "P": 0.7007,
+  "R": 0.635,
+  "notes_per_window": 17.3
+ }
+}

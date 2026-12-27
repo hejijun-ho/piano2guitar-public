@@ -1,0 +1,3003 @@
+{
+ "args": {
+  "split": "dev",
+  "n": 0,
+  "levels": "none,outer,beg,sparse",
+  "melody_ckpt": "runs/melody_ext5bp/best.pt",
+  "chord_ckpt": "runs/chord_e200_d384_c256/best.pt",
+  "out": "results/reduce_extract_dev.json"
+ },
+ "n_songs": 91,
+ "summary": {
+  "none": {
+   "kept": 1.0,
+   "mel_rule": 0.5948,
+   "mel_learned": 0.8207,
+   "chord_rule": 0.7962,
+   "chord_learned": 0.8614
+  },
+  "outer": {
+   "kept": 0.7571,
+   "mel_rule": 0.5885,
+   "mel_rule_diff": [
+    -0.0062,
+    0.0021
+   ],
+   "mel_learned": 0.6869,
+   "mel_learned_diff": [
+    -0.1338,
+    0.0286
+   ],
+   "chord_rule": 0.7001,
+   "chord_rule_diff": [
+    -0.096,
+    0.0153
+   ],
+   "chord_learned": 0.8112,
+   "chord_learned_diff": [
+    -0.0502,
+    0.0118
+   ]
+  },
+  "beg": {
+   "kept": 0.6007,
+   "mel_rule": 0.5888,
+   "mel_rule_diff": [
+    -0.0059,
+    0.0022
+   ],
+   "mel_learned": 0.6198,
+   "mel_learned_diff": [
+    -0.2008,
+    0.0349
+   ],
+   "chord_rule": 0.6413,
+   "chord_rule_diff": [
+    -0.1549,
+    0.0183
+   ],
+   "chord_learned": 0.7782,
+   "chord_learned_diff": [
+    -0.0832,
+    0.0143
+   ]
+  },
+  "sparse": {
+   "kept": 0.4278,
+   "mel_rule": 0.5145,
+   "mel_rule_diff": [
+    -0.0803,
+    0.0208
+   ],
+   "mel_learned": 0.4475,
+   "mel_learned_diff": [
+    -0.3731,
+    0.0353
+   ],
+   "chord_rule": 0.523,
+   "chord_rule_diff": [
+    -0.2732,
+    0.0284
+   ],
+   "chord_learned": 0.702,
+   "chord_learned_diff": [
+    -0.1594,
+    0.0235
+   ]
+  }
+ },
+ "rows": [
+  {
+   "sid": 5,
+   "notes": 1524,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.8861,
+    "mel_learned": 0.9144,
+    "chord_rule": 0.8339,
+    "chord_learned": 0.8638
+   },
+   "outer": {
+    "kept": 0.76,
+    "mel_rule": 0.8845,
+    "mel_learned": 0.903,
+    "chord_rule": 0.7841,
+    "chord_learned": 0.6711
+   },
+   "beg": {
+    "kept": 0.64,
+    "mel_rule": 0.8867,
+    "mel_learned": 0.8927,
+    "chord_rule": 0.7342,
+    "chord_learned": 0.6645
+   },
+   "sparse": {
+    "kept": 0.467,
+    "mel_rule": 0.6045,
+    "mel_learned": 0.2472,
+    "chord_rule": 0.598,
+    "chord_learned": 0.6379
+   }
+  },
+  {
+   "sid": 15,
+   "notes": 1576,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7727,
+    "mel_learned": 0.8649,
+    "chord_rule": 0.898,
+    "chord_learned": 0.9569
+   },
+   "outer": {
+    "kept": 0.824,
+    "mel_rule": 0.7647,
+    "mel_learned": 0.8799,
+    "chord_rule": 0.8471,
+    "chord_learned": 0.9569
+   },
+   "beg": {
+    "kept": 0.625,
+    "mel_rule": 0.7619,
+    "mel_learned": 0.75,
+    "chord_rule": 0.8706,
+    "chord_learned": 0.9176
+   },
+   "sparse": {
+    "kept": 0.341,
+    "mel_rule": 0.4704,
+    "mel_learned": 0.2288,
+    "chord_rule": 0.5294,
+    "chord_learned": 0.5647
+   }
+  },
+  {
+   "sid": 25,
+   "notes": 2065,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6482,
+    "mel_learned": 0.731,
+    "chord_rule": 0.933,
+    "chord_learned": 0.9749
+   },
+   "outer": {
+    "kept": 0.713,
+    "mel_rule": 0.6488,
+    "mel_learned": 0.6953,
+    "chord_rule": 0.8827,
+    "chord_learned": 0.9497
+   },
+   "beg": {
+    "kept": 0.586,
+    "mel_rule": 0.6494,
+    "mel_learned": 0.6266,
+    "chord_rule": 0.8268,
+    "chord_learned": 0.9274
+   },
+   "sparse": {
+    "kept": 0.421,
+    "mel_rule": 0.5845,
+    "mel_learned": 0.2752,
+    "chord_rule": 0.7067,
+    "chord_learned": 0.905
+   }
+  },
+  {
+   "sid": 35,
+   "notes": 1889,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7951,
+    "mel_learned": 0.8879,
+    "chord_rule": 0.784,
+    "chord_learned": 0.6975
+   },
+   "outer": {
+    "kept": 0.667,
+    "mel_rule": 0.7951,
+    "mel_learned": 0.8218,
+    "chord_rule": 0.6142,
+    "chord_learned": 0.5401
+   },
+   "beg": {
+    "kept": 0.557,
+    "mel_rule": 0.7959,
+    "mel_learned": 0.7853,
+    "chord_rule": 0.5309,
+    "chord_learned": 0.4846
+   },
+   "sparse": {
+    "kept": 0.409,
+    "mel_rule": 0.6969,
+    "mel_learned": 0.4257,
+    "chord_rule": 0.2037,
+    "chord_learned": 0.2377
+   }
+  },
+  {
+   "sid": 45,
+   "notes": 1306,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7877,
+    "mel_learned": 0.899,
+    "chord_rule": 0.8879,
+    "chord_learned": 0.9327
+   },
+   "outer": {
+    "kept": 0.708,
+    "mel_rule": 0.764,
+    "mel_learned": 0.6451,
+    "chord_rule": 0.6951,
+    "chord_learned": 0.8565
+   },
+   "beg": {
+    "kept": 0.604,
+    "mel_rule": 0.7658,
+    "mel_learned": 0.566,
+    "chord_rule": 0.6413,
+    "chord_learned": 0.7758
+   },
+   "sparse": {
+    "kept": 0.371,
+    "mel_rule": 0.5286,
+    "mel_learned": 0.5235,
+    "chord_rule": 0.2287,
+    "chord_learned": 0.4484
+   }
+  },
+  {
+   "sid": 55,
+   "notes": 1932,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5772,
+    "mel_learned": 0.8587,
+    "chord_rule": 0.9429,
+    "chord_learned": 0.9484
+   },
+   "outer": {
+    "kept": 0.659,
+    "mel_rule": 0.5704,
+    "mel_learned": 0.6724,
+    "chord_rule": 0.8207,
+    "chord_learned": 0.8913
+   },
+   "beg": {
+    "kept": 0.566,
+    "mel_rule": 0.5711,
+    "mel_learned": 0.6617,
+    "chord_rule": 0.7663,
+    "chord_learned": 0.8804
+   },
+   "sparse": {
+    "kept": 0.432,
+    "mel_rule": 0.5198,
+    "mel_learned": 0.3245,
+    "chord_rule": 0.5897,
+    "chord_learned": 0.7337
+   }
+  },
+  {
+   "sid": 65,
+   "notes": 2372,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.4252,
+    "mel_learned": 0.7163,
+    "chord_rule": 0.7557,
+    "chord_learned": 0.9165
+   },
+   "outer": {
+    "kept": 0.608,
+    "mel_rule": 0.4278,
+    "mel_learned": 0.5008,
+    "chord_rule": 0.547,
+    "chord_learned": 0.7641
+   },
+   "beg": {
+    "kept": 0.438,
+    "mel_rule": 0.4301,
+    "mel_learned": 0.4968,
+    "chord_rule": 0.524,
+    "chord_learned": 0.7265
+   },
+   "sparse": {
+    "kept": 0.367,
+    "mel_rule": 0.4284,
+    "mel_learned": 0.374,
+    "chord_rule": 0.3716,
+    "chord_learned": 0.5741
+   }
+  },
+  {
+   "sid": 75,
+   "notes": 1891,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.722,
+    "mel_learned": 0.8859,
+    "chord_rule": 0.9305,
+    "chord_learned": 0.9073
+   },
+   "outer": {
+    "kept": 0.675,
+    "mel_rule": 0.7201,
+    "mel_learned": 0.8304,
+    "chord_rule": 0.8224,
+    "chord_learned": 0.8958
+   },
+   "beg": {
+    "kept": 0.534,
+    "mel_rule": 0.7228,
+    "mel_learned": 0.7779,
+    "chord_rule": 0.7606,
+    "chord_learned": 0.8108
+   },
+   "sparse": {
+    "kept": 0.302,
+    "mel_rule": 0.4409,
+    "mel_learned": 0.3239,
+    "chord_rule": 0.3745,
+    "chord_learned": 0.4788
+   }
+  },
+  {
+   "sid": 85,
+   "notes": 1860,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6869,
+    "mel_learned": 0.7633,
+    "chord_rule": 0.8545,
+    "chord_learned": 0.9099
+   },
+   "outer": {
+    "kept": 0.749,
+    "mel_rule": 0.6755,
+    "mel_learned": 0.6965,
+    "chord_rule": 0.6374,
+    "chord_learned": 0.746
+   },
+   "beg": {
+    "kept": 0.596,
+    "mel_rule": 0.6763,
+    "mel_learned": 0.5444,
+    "chord_rule": 0.5704,
+    "chord_learned": 0.7621
+   },
+   "sparse": {
+    "kept": 0.508,
+    "mel_rule": 0.6732,
+    "mel_learned": 0.3567,
+    "chord_rule": 0.3811,
+    "chord_learned": 0.6351
+   }
+  },
+  {
+   "sid": 95,
+   "notes": 2186,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7054,
+    "mel_learned": 0.8639,
+    "chord_rule": 0.8567,
+    "chord_learned": 0.9339
+   },
+   "outer": {
+    "kept": 0.676,
+    "mel_rule": 0.7054,
+    "mel_learned": 0.7137,
+    "chord_rule": 0.6584,
+    "chord_learned": 0.8237
+   },
+   "beg": {
+    "kept": 0.536,
+    "mel_rule": 0.7078,
+    "mel_learned": 0.6777,
+    "chord_rule": 0.6309,
+    "chord_learned": 0.7658
+   },
+   "sparse": {
+    "kept": 0.369,
+    "mel_rule": 0.4922,
+    "mel_learned": 0.4037,
+    "chord_rule": 0.5592,
+    "chord_learned": 0.6997
+   }
+  },
+  {
+   "sid": 105,
+   "notes": 1846,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7755,
+    "mel_learned": 0.8971,
+    "chord_rule": 0.9679,
+    "chord_learned": 1.0
+   },
+   "outer": {
+    "kept": 0.839,
+    "mel_rule": 0.7755,
+    "mel_learned": 0.9071,
+    "chord_rule": 0.8932,
+    "chord_learned": 1.0
+   },
+   "beg": {
+    "kept": 0.697,
+    "mel_rule": 0.7766,
+    "mel_learned": 0.9076,
+    "chord_rule": 0.8953,
+    "chord_learned": 0.9915
+   },
+   "sparse": {
+    "kept": 0.576,
+    "mel_rule": 0.7841,
+    "mel_learned": 0.8975,
+    "chord_rule": 0.6944,
+    "chord_learned": 0.9808
+   }
+  },
+  {
+   "sid": 115,
+   "notes": 1787,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.347,
+    "mel_learned": 0.7779,
+    "chord_rule": 0.8167,
+    "chord_learned": 0.9667
+   },
+   "outer": {
+    "kept": 0.731,
+    "mel_rule": 0.3395,
+    "mel_learned": 0.5295,
+    "chord_rule": 0.7889,
+    "chord_learned": 0.8833
+   },
+   "beg": {
+    "kept": 0.565,
+    "mel_rule": 0.3434,
+    "mel_learned": 0.4094,
+    "chord_rule": 0.6667,
+    "chord_learned": 0.8528
+   },
+   "sparse": {
+    "kept": 0.423,
+    "mel_rule": 0.352,
+    "mel_learned": 0.2763,
+    "chord_rule": 0.5194,
+    "chord_learned": 0.8333
+   }
+  },
+  {
+   "sid": 125,
+   "notes": 2142,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5221,
+    "mel_learned": 0.6625,
+    "chord_rule": 0.8083,
+    "chord_learned": 0.9722
+   },
+   "outer": {
+    "kept": 0.659,
+    "mel_rule": 0.5221,
+    "mel_learned": 0.5314,
+    "chord_rule": 0.6194,
+    "chord_learned": 0.8472
+   },
+   "beg": {
+    "kept": 0.516,
+    "mel_rule": 0.5221,
+    "mel_learned": 0.5169,
+    "chord_rule": 0.4694,
+    "chord_learned": 0.8111
+   },
+   "sparse": {
+    "kept": 0.389,
+    "mel_rule": 0.5029,
+    "mel_learned": 0.4755,
+    "chord_rule": 0.3278,
+    "chord_learned": 0.6611
+   }
+  },
+  {
+   "sid": 135,
+   "notes": 3001,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.4151,
+    "mel_learned": 0.7081,
+    "chord_rule": 0.782,
+    "chord_learned": 0.8517
+   },
+   "outer": {
+    "kept": 0.535,
+    "mel_rule": 0.4091,
+    "mel_learned": 0.3836,
+    "chord_rule": 0.7006,
+    "chord_learned": 0.7674
+   },
+   "beg": {
+    "kept": 0.416,
+    "mel_rule": 0.4108,
+    "mel_learned": 0.3286,
+    "chord_rule": 0.6628,
+    "chord_learned": 0.7703
+   },
+   "sparse": {
+    "kept": 0.277,
+    "mel_rule": 0.2759,
+    "mel_learned": 0.2297,
+    "chord_rule": 0.6134,
+    "chord_learned": 0.6424
+   }
+  },
+  {
+   "sid": 145,
+   "notes": 1116,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5356,
+    "mel_learned": 0.8618,
+    "chord_rule": 0.7384,
+    "chord_learned": 0.8547
+   },
+   "outer": {
+    "kept": 0.673,
+    "mel_rule": 0.5143,
+    "mel_learned": 0.4926,
+    "chord_rule": 0.5814,
+    "chord_learned": 0.6744
+   },
+   "beg": {
+    "kept": 0.504,
+    "mel_rule": 0.5135,
+    "mel_learned": 0.4026,
+    "chord_rule": 0.5988,
+    "chord_learned": 0.593
+   },
+   "sparse": {
+    "kept": 0.334,
+    "mel_rule": 0.3502,
+    "mel_learned": 0.2038,
+    "chord_rule": 0.4244,
+    "chord_learned": 0.5698
+   }
+  },
+  {
+   "sid": 155,
+   "notes": 1318,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.8395,
+    "mel_learned": 0.8597,
+    "chord_rule": 0.7828,
+    "chord_learned": 0.7951
+   },
+   "outer": {
+    "kept": 0.756,
+    "mel_rule": 0.8427,
+    "mel_learned": 0.8254,
+    "chord_rule": 0.7295,
+    "chord_learned": 0.7992
+   },
+   "beg": {
+    "kept": 0.64,
+    "mel_rule": 0.8427,
+    "mel_learned": 0.7928,
+    "chord_rule": 0.6516,
+    "chord_learned": 0.7992
+   },
+   "sparse": {
+    "kept": 0.423,
+    "mel_rule": 0.5623,
+    "mel_learned": 0.4396,
+    "chord_rule": 0.541,
+    "chord_learned": 0.7418
+   }
+  },
+  {
+   "sid": 165,
+   "notes": 1527,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6333,
+    "mel_learned": 0.7982,
+    "chord_rule": 0.8467,
+    "chord_learned": 0.9119
+   },
+   "outer": {
+    "kept": 0.7,
+    "mel_rule": 0.6259,
+    "mel_learned": 0.728,
+    "chord_rule": 0.636,
+    "chord_learned": 0.8851
+   },
+   "beg": {
+    "kept": 0.58,
+    "mel_rule": 0.624,
+    "mel_learned": 0.6569,
+    "chord_rule": 0.5977,
+    "chord_learned": 0.7893
+   },
+   "sparse": {
+    "kept": 0.387,
+    "mel_rule": 0.5611,
+    "mel_learned": 0.4041,
+    "chord_rule": 0.4943,
+    "chord_learned": 0.7893
+   }
+  },
+  {
+   "sid": 175,
+   "notes": 1400,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6901,
+    "mel_learned": 0.8508,
+    "chord_rule": 0.75,
+    "chord_learned": 0.7895
+   },
+   "outer": {
+    "kept": 0.661,
+    "mel_rule": 0.6864,
+    "mel_learned": 0.8417,
+    "chord_rule": 0.5307,
+    "chord_learned": 0.5965
+   },
+   "beg": {
+    "kept": 0.559,
+    "mel_rule": 0.6914,
+    "mel_learned": 0.6441,
+    "chord_rule": 0.5044,
+    "chord_learned": 0.4956
+   },
+   "sparse": {
+    "kept": 0.349,
+    "mel_rule": 0.402,
+    "mel_learned": 0.3317,
+    "chord_rule": 0.2851,
+    "chord_learned": 0.3289
+   }
+  },
+  {
+   "sid": 185,
+   "notes": 1870,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6565,
+    "mel_learned": 0.8877,
+    "chord_rule": 0.5396,
+    "chord_learned": 0.6
+   },
+   "outer": {
+    "kept": 0.754,
+    "mel_rule": 0.6565,
+    "mel_learned": 0.713,
+    "chord_rule": 0.3542,
+    "chord_learned": 0.4667
+   },
+   "beg": {
+    "kept": 0.62,
+    "mel_rule": 0.6565,
+    "mel_learned": 0.7111,
+    "chord_rule": 0.2938,
+    "chord_learned": 0.4354
+   },
+   "sparse": {
+    "kept": 0.513,
+    "mel_rule": 0.6699,
+    "mel_learned": 0.6352,
+    "chord_rule": 0.3104,
+    "chord_learned": 0.4021
+   }
+  },
+  {
+   "sid": 195,
+   "notes": 1619,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5968,
+    "mel_learned": 0.7825,
+    "chord_rule": 0.5052,
+    "chord_learned": 0.6778
+   },
+   "outer": {
+    "kept": 0.775,
+    "mel_rule": 0.5833,
+    "mel_learned": 0.7035,
+    "chord_rule": 0.3892,
+    "chord_learned": 0.6108
+   },
+   "beg": {
+    "kept": 0.65,
+    "mel_rule": 0.5833,
+    "mel_learned": 0.6259,
+    "chord_rule": 0.4098,
+    "chord_learned": 0.5851
+   },
+   "sparse": {
+    "kept": 0.56,
+    "mel_rule": 0.5881,
+    "mel_learned": 0.5775,
+    "chord_rule": 0.3995,
+    "chord_learned": 0.5773
+   }
+  },
+  {
+   "sid": 205,
+   "notes": 1621,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.4781,
+    "mel_learned": 0.8134,
+    "chord_rule": 0.6899,
+    "chord_learned": 0.7957
+   },
+   "outer": {
+    "kept": 0.703,
+    "mel_rule": 0.4792,
+    "mel_learned": 0.6981,
+    "chord_rule": 0.4904,
+    "chord_learned": 0.5553
+   },
+   "beg": {
+    "kept": 0.62,
+    "mel_rule": 0.4792,
+    "mel_learned": 0.6414,
+    "chord_rule": 0.512,
+    "chord_learned": 0.5481
+   },
+   "sparse": {
+    "kept": 0.526,
+    "mel_rule": 0.4256,
+    "mel_learned": 0.5919,
+    "chord_rule": 0.4255,
+    "chord_learned": 0.5337
+   }
+  },
+  {
+   "sid": 215,
+   "notes": 1796,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7273,
+    "mel_learned": 0.8918,
+    "chord_rule": 0.7202,
+    "chord_learned": 0.6905
+   },
+   "outer": {
+    "kept": 0.84,
+    "mel_rule": 0.7168,
+    "mel_learned": 0.8682,
+    "chord_rule": 0.5595,
+    "chord_learned": 0.5595
+   },
+   "beg": {
+    "kept": 0.611,
+    "mel_rule": 0.7201,
+    "mel_learned": 0.8087,
+    "chord_rule": 0.5298,
+    "chord_learned": 0.6548
+   },
+   "sparse": {
+    "kept": 0.331,
+    "mel_rule": 0.5993,
+    "mel_learned": 0.6328,
+    "chord_rule": 0.4524,
+    "chord_learned": 0.6012
+   }
+  },
+  {
+   "sid": 225,
+   "notes": 1839,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6833,
+    "mel_learned": 0.8592,
+    "chord_rule": 0.624,
+    "chord_learned": 0.711
+   },
+   "outer": {
+    "kept": 0.697,
+    "mel_rule": 0.6787,
+    "mel_learned": 0.7414,
+    "chord_rule": 0.4629,
+    "chord_learned": 0.6164
+   },
+   "beg": {
+    "kept": 0.579,
+    "mel_rule": 0.6787,
+    "mel_learned": 0.7258,
+    "chord_rule": 0.4604,
+    "chord_learned": 0.5524
+   },
+   "sparse": {
+    "kept": 0.459,
+    "mel_rule": 0.7031,
+    "mel_learned": 0.7145,
+    "chord_rule": 0.4476,
+    "chord_learned": 0.5422
+   }
+  },
+  {
+   "sid": 235,
+   "notes": 764,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5752,
+    "mel_learned": 0.9163,
+    "chord_rule": 0.4698,
+    "chord_learned": 0.5603
+   },
+   "outer": {
+    "kept": 0.952,
+    "mel_rule": 0.5629,
+    "mel_learned": 0.8863,
+    "chord_rule": 0.4914,
+    "chord_learned": 0.5603
+   },
+   "beg": {
+    "kept": 0.812,
+    "mel_rule": 0.5638,
+    "mel_learned": 0.8632,
+    "chord_rule": 0.4828,
+    "chord_learned": 0.5603
+   },
+   "sparse": {
+    "kept": 0.597,
+    "mel_rule": 0.362,
+    "mel_learned": 0.4984,
+    "chord_rule": 0.5603,
+    "chord_learned": 0.556
+   }
+  },
+  {
+   "sid": 245,
+   "notes": 1512,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7669,
+    "mel_learned": 0.9085,
+    "chord_rule": 0.4759,
+    "chord_learned": 0.6325
+   },
+   "outer": {
+    "kept": 0.722,
+    "mel_rule": 0.7631,
+    "mel_learned": 0.8682,
+    "chord_rule": 0.3675,
+    "chord_learned": 0.5723
+   },
+   "beg": {
+    "kept": 0.584,
+    "mel_rule": 0.7641,
+    "mel_learned": 0.8671,
+    "chord_rule": 0.3765,
+    "chord_learned": 0.4789
+   },
+   "sparse": {
+    "kept": 0.483,
+    "mel_rule": 0.7059,
+    "mel_learned": 0.8081,
+    "chord_rule": 0.3223,
+    "chord_learned": 0.4729
+   }
+  },
+  {
+   "sid": 255,
+   "notes": 1847,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5941,
+    "mel_learned": 0.6946,
+    "chord_rule": 0.5964,
+    "chord_learned": 0.6884
+   },
+   "outer": {
+    "kept": 0.71,
+    "mel_rule": 0.5928,
+    "mel_learned": 0.4594,
+    "chord_rule": 0.5074,
+    "chord_learned": 0.6142
+   },
+   "beg": {
+    "kept": 0.575,
+    "mel_rule": 0.5941,
+    "mel_learned": 0.4499,
+    "chord_rule": 0.4985,
+    "chord_learned": 0.5519
+   },
+   "sparse": {
+    "kept": 0.436,
+    "mel_rule": 0.6474,
+    "mel_learned": 0.3977,
+    "chord_rule": 0.4481,
+    "chord_learned": 0.4451
+   }
+  },
+  {
+   "sid": 265,
+   "notes": 2082,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6841,
+    "mel_learned": 0.8454,
+    "chord_rule": 0.765,
+    "chord_learned": 0.7521
+   },
+   "outer": {
+    "kept": 0.666,
+    "mel_rule": 0.6778,
+    "mel_learned": 0.7931,
+    "chord_rule": 0.5342,
+    "chord_learned": 0.7201
+   },
+   "beg": {
+    "kept": 0.512,
+    "mel_rule": 0.6821,
+    "mel_learned": 0.7236,
+    "chord_rule": 0.5043,
+    "chord_learned": 0.6581
+   },
+   "sparse": {
+    "kept": 0.438,
+    "mel_rule": 0.6937,
+    "mel_learned": 0.7126,
+    "chord_rule": 0.5214,
+    "chord_learned": 0.6026
+   }
+  },
+  {
+   "sid": 275,
+   "notes": 1261,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6057,
+    "mel_learned": 0.7713,
+    "chord_rule": 0.8915,
+    "chord_learned": 0.8585
+   },
+   "outer": {
+    "kept": 0.833,
+    "mel_rule": 0.6002,
+    "mel_learned": 0.5286,
+    "chord_rule": 0.7925,
+    "chord_learned": 0.8585
+   },
+   "beg": {
+    "kept": 0.663,
+    "mel_rule": 0.5968,
+    "mel_learned": 0.3227,
+    "chord_rule": 0.7594,
+    "chord_learned": 0.8491
+   },
+   "sparse": {
+    "kept": 0.383,
+    "mel_rule": 0.4375,
+    "mel_learned": 0.3165,
+    "chord_rule": 0.5849,
+    "chord_learned": 0.7594
+   }
+  },
+  {
+   "sid": 285,
+   "notes": 1754,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7771,
+    "mel_learned": 0.9052,
+    "chord_rule": 0.7483,
+    "chord_learned": 0.7651
+   },
+   "outer": {
+    "kept": 0.702,
+    "mel_rule": 0.7822,
+    "mel_learned": 0.8162,
+    "chord_rule": 0.5772,
+    "chord_learned": 0.6443
+   },
+   "beg": {
+    "kept": 0.586,
+    "mel_rule": 0.7854,
+    "mel_learned": 0.8094,
+    "chord_rule": 0.5403,
+    "chord_learned": 0.6208
+   },
+   "sparse": {
+    "kept": 0.367,
+    "mel_rule": 0.6731,
+    "mel_learned": 0.4201,
+    "chord_rule": 0.4295,
+    "chord_learned": 0.5268
+   }
+  },
+  {
+   "sid": 295,
+   "notes": 2098,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7245,
+    "mel_learned": 0.9282,
+    "chord_rule": 0.8459,
+    "chord_learned": 0.9157
+   },
+   "outer": {
+    "kept": 0.75,
+    "mel_rule": 0.7153,
+    "mel_learned": 0.8148,
+    "chord_rule": 0.8023,
+    "chord_learned": 0.9012
+   },
+   "beg": {
+    "kept": 0.591,
+    "mel_rule": 0.7168,
+    "mel_learned": 0.8248,
+    "chord_rule": 0.811,
+    "chord_learned": 0.8866
+   },
+   "sparse": {
+    "kept": 0.375,
+    "mel_rule": 0.5179,
+    "mel_learned": 0.5643,
+    "chord_rule": 0.7384,
+    "chord_learned": 0.8401
+   }
+  },
+  {
+   "sid": 305,
+   "notes": 1331,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.8117,
+    "mel_learned": 0.956,
+    "chord_rule": 0.8892,
+    "chord_learned": 0.8863
+   },
+   "outer": {
+    "kept": 0.736,
+    "mel_rule": 0.8117,
+    "mel_learned": 0.9252,
+    "chord_rule": 0.6939,
+    "chord_learned": 0.7872
+   },
+   "beg": {
+    "kept": 0.607,
+    "mel_rule": 0.8117,
+    "mel_learned": 0.9343,
+    "chord_rule": 0.6093,
+    "chord_learned": 0.7726
+   },
+   "sparse": {
+    "kept": 0.512,
+    "mel_rule": 0.778,
+    "mel_learned": 0.7278,
+    "chord_rule": 0.4985,
+    "chord_learned": 0.7609
+   }
+  },
+  {
+   "sid": 315,
+   "notes": 1352,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6084,
+    "mel_learned": 0.865,
+    "chord_rule": 0.8319,
+    "chord_learned": 0.8362
+   },
+   "outer": {
+    "kept": 0.833,
+    "mel_rule": 0.6068,
+    "mel_learned": 0.7287,
+    "chord_rule": 0.7845,
+    "chord_learned": 0.7759
+   },
+   "beg": {
+    "kept": 0.653,
+    "mel_rule": 0.6068,
+    "mel_learned": 0.6871,
+    "chord_rule": 0.6638,
+    "chord_learned": 0.7716
+   },
+   "sparse": {
+    "kept": 0.375,
+    "mel_rule": 0.4561,
+    "mel_learned": 0.3735,
+    "chord_rule": 0.5431,
+    "chord_learned": 0.6293
+   }
+  },
+  {
+   "sid": 325,
+   "notes": 1391,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6047,
+    "mel_learned": 0.8361,
+    "chord_rule": 0.8162,
+    "chord_learned": 0.7978
+   },
+   "outer": {
+    "kept": 0.753,
+    "mel_rule": 0.6116,
+    "mel_learned": 0.7924,
+    "chord_rule": 0.6765,
+    "chord_learned": 0.739
+   },
+   "beg": {
+    "kept": 0.639,
+    "mel_rule": 0.6124,
+    "mel_learned": 0.793,
+    "chord_rule": 0.5772,
+    "chord_learned": 0.6581
+   },
+   "sparse": {
+    "kept": 0.437,
+    "mel_rule": 0.5427,
+    "mel_learned": 0.4659,
+    "chord_rule": 0.5074,
+    "chord_learned": 0.6066
+   }
+  },
+  {
+   "sid": 335,
+   "notes": 1781,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6152,
+    "mel_learned": 0.8776,
+    "chord_rule": 0.8231,
+    "chord_learned": 0.8769
+   },
+   "outer": {
+    "kept": 0.838,
+    "mel_rule": 0.6152,
+    "mel_learned": 0.8757,
+    "chord_rule": 0.6923,
+    "chord_learned": 0.8
+   },
+   "beg": {
+    "kept": 0.519,
+    "mel_rule": 0.6083,
+    "mel_learned": 0.8019,
+    "chord_rule": 0.6038,
+    "chord_learned": 0.7577
+   },
+   "sparse": {
+    "kept": 0.31,
+    "mel_rule": 0.4738,
+    "mel_learned": 0.4786,
+    "chord_rule": 0.4308,
+    "chord_learned": 0.6885
+   }
+  },
+  {
+   "sid": 345,
+   "notes": 1785,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7312,
+    "mel_learned": 0.8005,
+    "chord_rule": 0.8958,
+    "chord_learned": 0.9315
+   },
+   "outer": {
+    "kept": 0.735,
+    "mel_rule": 0.7317,
+    "mel_learned": 0.8072,
+    "chord_rule": 0.7351,
+    "chord_learned": 0.7946
+   },
+   "beg": {
+    "kept": 0.574,
+    "mel_rule": 0.7317,
+    "mel_learned": 0.8242,
+    "chord_rule": 0.7351,
+    "chord_learned": 0.8095
+   },
+   "sparse": {
+    "kept": 0.424,
+    "mel_rule": 0.7285,
+    "mel_learned": 0.7152,
+    "chord_rule": 0.5476,
+    "chord_learned": 0.7976
+   }
+  },
+  {
+   "sid": 355,
+   "notes": 3162,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.3807,
+    "mel_learned": 0.6651,
+    "chord_rule": 0.6069,
+    "chord_learned": 0.746
+   },
+   "outer": {
+    "kept": 0.682,
+    "mel_rule": 0.3703,
+    "mel_learned": 0.3716,
+    "chord_rule": 0.6149,
+    "chord_learned": 0.752
+   },
+   "beg": {
+    "kept": 0.443,
+    "mel_rule": 0.374,
+    "mel_learned": 0.2758,
+    "chord_rule": 0.5524,
+    "chord_learned": 0.6734
+   },
+   "sparse": {
+    "kept": 0.346,
+    "mel_rule": 0.4143,
+    "mel_learned": 0.2987,
+    "chord_rule": 0.5323,
+    "chord_learned": 0.5423
+   }
+  },
+  {
+   "sid": 365,
+   "notes": 1594,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7056,
+    "mel_learned": 0.9199,
+    "chord_rule": 0.958,
+    "chord_learned": 0.9622
+   },
+   "outer": {
+    "kept": 0.949,
+    "mel_rule": 0.7092,
+    "mel_learned": 0.8863,
+    "chord_rule": 0.9244,
+    "chord_learned": 0.9622
+   },
+   "beg": {
+    "kept": 0.64,
+    "mel_rule": 0.7087,
+    "mel_learned": 0.7415,
+    "chord_rule": 0.6345,
+    "chord_learned": 0.9244
+   },
+   "sparse": {
+    "kept": 0.346,
+    "mel_rule": 0.5034,
+    "mel_learned": 0.4923,
+    "chord_rule": 0.6176,
+    "chord_learned": 0.8866
+   }
+  },
+  {
+   "sid": 375,
+   "notes": 1636,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6581,
+    "mel_learned": 0.94,
+    "chord_rule": 0.8194,
+    "chord_learned": 0.9132
+   },
+   "outer": {
+    "kept": 0.923,
+    "mel_rule": 0.6541,
+    "mel_learned": 0.9244,
+    "chord_rule": 0.7778,
+    "chord_learned": 0.8993
+   },
+   "beg": {
+    "kept": 0.711,
+    "mel_rule": 0.6461,
+    "mel_learned": 0.8557,
+    "chord_rule": 0.6146,
+    "chord_learned": 0.8576
+   },
+   "sparse": {
+    "kept": 0.413,
+    "mel_rule": 0.5065,
+    "mel_learned": 0.5815,
+    "chord_rule": 0.6146,
+    "chord_learned": 0.7708
+   }
+  },
+  {
+   "sid": 385,
+   "notes": 1874,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6497,
+    "mel_learned": 0.6701,
+    "chord_rule": 0.924,
+    "chord_learned": 1.0
+   },
+   "outer": {
+    "kept": 0.861,
+    "mel_rule": 0.6425,
+    "mel_learned": 0.6733,
+    "chord_rule": 0.9172,
+    "chord_learned": 1.0
+   },
+   "beg": {
+    "kept": 0.75,
+    "mel_rule": 0.6425,
+    "mel_learned": 0.6737,
+    "chord_rule": 0.7855,
+    "chord_learned": 0.9899
+   },
+   "sparse": {
+    "kept": 0.659,
+    "mel_rule": 0.6439,
+    "mel_learned": 0.5535,
+    "chord_rule": 0.7297,
+    "chord_learned": 0.9764
+   }
+  },
+  {
+   "sid": 395,
+   "notes": 2097,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.493,
+    "mel_learned": 0.8972,
+    "chord_rule": 0.7973,
+    "chord_learned": 0.8919
+   },
+   "outer": {
+    "kept": 0.737,
+    "mel_rule": 0.4925,
+    "mel_learned": 0.6372,
+    "chord_rule": 0.7331,
+    "chord_learned": 0.8784
+   },
+   "beg": {
+    "kept": 0.507,
+    "mel_rule": 0.4925,
+    "mel_learned": 0.2869,
+    "chord_rule": 0.6723,
+    "chord_learned": 0.8378
+   },
+   "sparse": {
+    "kept": 0.326,
+    "mel_rule": 0.4225,
+    "mel_learned": 0.2868,
+    "chord_rule": 0.4764,
+    "chord_learned": 0.7128
+   }
+  },
+  {
+   "sid": 405,
+   "notes": 1755,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5583,
+    "mel_learned": 0.761,
+    "chord_rule": 0.5825,
+    "chord_learned": 0.6599
+   },
+   "outer": {
+    "kept": 0.692,
+    "mel_rule": 0.5611,
+    "mel_learned": 0.487,
+    "chord_rule": 0.532,
+    "chord_learned": 0.7306
+   },
+   "beg": {
+    "kept": 0.562,
+    "mel_rule": 0.5631,
+    "mel_learned": 0.4467,
+    "chord_rule": 0.4848,
+    "chord_learned": 0.6465
+   },
+   "sparse": {
+    "kept": 0.381,
+    "mel_rule": 0.4802,
+    "mel_learned": 0.1183,
+    "chord_rule": 0.3603,
+    "chord_learned": 0.5084
+   }
+  },
+  {
+   "sid": 415,
+   "notes": 2006,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5969,
+    "mel_learned": 0.8548,
+    "chord_rule": 0.8849,
+    "chord_learned": 0.9408
+   },
+   "outer": {
+    "kept": 0.804,
+    "mel_rule": 0.5871,
+    "mel_learned": 0.7493,
+    "chord_rule": 0.7928,
+    "chord_learned": 0.9539
+   },
+   "beg": {
+    "kept": 0.558,
+    "mel_rule": 0.5784,
+    "mel_learned": 0.6377,
+    "chord_rule": 0.727,
+    "chord_learned": 0.9243
+   },
+   "sparse": {
+    "kept": 0.341,
+    "mel_rule": 0.4062,
+    "mel_learned": 0.3689,
+    "chord_rule": 0.5888,
+    "chord_learned": 0.8257
+   }
+  },
+  {
+   "sid": 425,
+   "notes": 1745,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5994,
+    "mel_learned": 0.8621,
+    "chord_rule": 0.8769,
+    "chord_learned": 0.944
+   },
+   "outer": {
+    "kept": 0.783,
+    "mel_rule": 0.5586,
+    "mel_learned": 0.7993,
+    "chord_rule": 0.7127,
+    "chord_learned": 0.903
+   },
+   "beg": {
+    "kept": 0.516,
+    "mel_rule": 0.5544,
+    "mel_learned": 0.8213,
+    "chord_rule": 0.6269,
+    "chord_learned": 0.8246
+   },
+   "sparse": {
+    "kept": 0.326,
+    "mel_rule": 0.4212,
+    "mel_learned": 0.4831,
+    "chord_rule": 0.4813,
+    "chord_learned": 0.7985
+   }
+  },
+  {
+   "sid": 435,
+   "notes": 1723,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5104,
+    "mel_learned": 0.8791,
+    "chord_rule": 0.8489,
+    "chord_learned": 0.9258
+   },
+   "outer": {
+    "kept": 0.745,
+    "mel_rule": 0.5104,
+    "mel_learned": 0.6541,
+    "chord_rule": 0.7665,
+    "chord_learned": 0.8516
+   },
+   "beg": {
+    "kept": 0.582,
+    "mel_rule": 0.5117,
+    "mel_learned": 0.6579,
+    "chord_rule": 0.783,
+    "chord_learned": 0.8077
+   },
+   "sparse": {
+    "kept": 0.49,
+    "mel_rule": 0.5006,
+    "mel_learned": 0.6487,
+    "chord_rule": 0.7088,
+    "chord_learned": 0.8132
+   }
+  },
+  {
+   "sid": 445,
+   "notes": 1600,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5061,
+    "mel_learned": 0.9449,
+    "chord_rule": 0.9775,
+    "chord_learned": 1.0
+   },
+   "outer": {
+    "kept": 0.988,
+    "mel_rule": 0.5061,
+    "mel_learned": 0.9184,
+    "chord_rule": 0.9831,
+    "chord_learned": 1.0
+   },
+   "beg": {
+    "kept": 0.837,
+    "mel_rule": 0.5061,
+    "mel_learned": 0.7903,
+    "chord_rule": 0.8933,
+    "chord_learned": 0.9888
+   },
+   "sparse": {
+    "kept": 0.536,
+    "mel_rule": 0.5606,
+    "mel_learned": 0.6453,
+    "chord_rule": 0.7079,
+    "chord_learned": 0.9213
+   }
+  },
+  {
+   "sid": 455,
+   "notes": 1025,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.3522,
+    "mel_learned": 0.7785,
+    "chord_rule": 0.6208,
+    "chord_learned": 0.9542
+   },
+   "outer": {
+    "kept": 0.98,
+    "mel_rule": 0.3522,
+    "mel_learned": 0.7699,
+    "chord_rule": 0.6292,
+    "chord_learned": 0.9542
+   },
+   "beg": {
+    "kept": 0.82,
+    "mel_rule": 0.3522,
+    "mel_learned": 0.6226,
+    "chord_rule": 0.6542,
+    "chord_learned": 0.9542
+   },
+   "sparse": {
+    "kept": 0.517,
+    "mel_rule": 0.3523,
+    "mel_learned": 0.4582,
+    "chord_rule": 0.7417,
+    "chord_learned": 0.9375
+   }
+  },
+  {
+   "sid": 465,
+   "notes": 1624,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6765,
+    "mel_learned": 0.8681,
+    "chord_rule": 0.7724,
+    "chord_learned": 0.8241
+   },
+   "outer": {
+    "kept": 0.741,
+    "mel_rule": 0.6781,
+    "mel_learned": 0.7923,
+    "chord_rule": 0.7,
+    "chord_learned": 0.7793
+   },
+   "beg": {
+    "kept": 0.607,
+    "mel_rule": 0.6805,
+    "mel_learned": 0.7554,
+    "chord_rule": 0.6138,
+    "chord_learned": 0.7655
+   },
+   "sparse": {
+    "kept": 0.393,
+    "mel_rule": 0.5744,
+    "mel_learned": 0.5819,
+    "chord_rule": 0.4172,
+    "chord_learned": 0.531
+   }
+  },
+  {
+   "sid": 475,
+   "notes": 1505,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7589,
+    "mel_learned": 0.9005,
+    "chord_rule": 0.7676,
+    "chord_learned": 0.838
+   },
+   "outer": {
+    "kept": 0.906,
+    "mel_rule": 0.7592,
+    "mel_learned": 0.887,
+    "chord_rule": 0.7923,
+    "chord_learned": 0.8275
+   },
+   "beg": {
+    "kept": 0.712,
+    "mel_rule": 0.7592,
+    "mel_learned": 0.8682,
+    "chord_rule": 0.7148,
+    "chord_learned": 0.831
+   },
+   "sparse": {
+    "kept": 0.432,
+    "mel_rule": 0.6112,
+    "mel_learned": 0.6172,
+    "chord_rule": 0.4718,
+    "chord_learned": 0.7183
+   }
+  },
+  {
+   "sid": 485,
+   "notes": 1393,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6416,
+    "mel_learned": 0.7264,
+    "chord_rule": 0.8571,
+    "chord_learned": 0.9231
+   },
+   "outer": {
+    "kept": 0.879,
+    "mel_rule": 0.6399,
+    "mel_learned": 0.6824,
+    "chord_rule": 0.8315,
+    "chord_learned": 0.9084
+   },
+   "beg": {
+    "kept": 0.742,
+    "mel_rule": 0.6423,
+    "mel_learned": 0.5924,
+    "chord_rule": 0.7839,
+    "chord_learned": 0.8498
+   },
+   "sparse": {
+    "kept": 0.405,
+    "mel_rule": 0.4091,
+    "mel_learned": 0.2797,
+    "chord_rule": 0.4615,
+    "chord_learned": 0.6593
+   }
+  },
+  {
+   "sid": 495,
+   "notes": 2506,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7168,
+    "mel_learned": 0.8638,
+    "chord_rule": 0.6726,
+    "chord_learned": 0.7412
+   },
+   "outer": {
+    "kept": 0.617,
+    "mel_rule": 0.6957,
+    "mel_learned": 0.8551,
+    "chord_rule": 0.4558,
+    "chord_learned": 0.7168
+   },
+   "beg": {
+    "kept": 0.484,
+    "mel_rule": 0.697,
+    "mel_learned": 0.7905,
+    "chord_rule": 0.3783,
+    "chord_learned": 0.5752
+   },
+   "sparse": {
+    "kept": 0.401,
+    "mel_rule": 0.7019,
+    "mel_learned": 0.7099,
+    "chord_rule": 0.281,
+    "chord_learned": 0.3982
+   }
+  },
+  {
+   "sid": 505,
+   "notes": 1731,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5215,
+    "mel_learned": 0.8837,
+    "chord_rule": 0.7901,
+    "chord_learned": 0.9504
+   },
+   "outer": {
+    "kept": 0.681,
+    "mel_rule": 0.5167,
+    "mel_learned": 0.4729,
+    "chord_rule": 0.688,
+    "chord_learned": 0.9067
+   },
+   "beg": {
+    "kept": 0.589,
+    "mel_rule": 0.5167,
+    "mel_learned": 0.3988,
+    "chord_rule": 0.6764,
+    "chord_learned": 0.8921
+   },
+   "sparse": {
+    "kept": 0.456,
+    "mel_rule": 0.5537,
+    "mel_learned": 0.1423,
+    "chord_rule": 0.6297,
+    "chord_learned": 0.8805
+   }
+  },
+  {
+   "sid": 515,
+   "notes": 1308,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.407,
+    "mel_learned": 0.8167,
+    "chord_rule": 0.8732,
+    "chord_learned": 0.912
+   },
+   "outer": {
+    "kept": 0.785,
+    "mel_rule": 0.4019,
+    "mel_learned": 0.7017,
+    "chord_rule": 0.7923,
+    "chord_learned": 0.8908
+   },
+   "beg": {
+    "kept": 0.636,
+    "mel_rule": 0.3866,
+    "mel_learned": 0.5907,
+    "chord_rule": 0.6866,
+    "chord_learned": 0.8592
+   },
+   "sparse": {
+    "kept": 0.501,
+    "mel_rule": 0.4321,
+    "mel_learned": 0.4181,
+    "chord_rule": 0.6127,
+    "chord_learned": 0.8592
+   }
+  },
+  {
+   "sid": 525,
+   "notes": 2719,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7246,
+    "mel_learned": 0.724,
+    "chord_rule": 0.9632,
+    "chord_learned": 0.951
+   },
+   "outer": {
+    "kept": 0.615,
+    "mel_rule": 0.7165,
+    "mel_learned": 0.6379,
+    "chord_rule": 0.7549,
+    "chord_learned": 0.9559
+   },
+   "beg": {
+    "kept": 0.459,
+    "mel_rule": 0.7185,
+    "mel_learned": 0.4437,
+    "chord_rule": 0.6642,
+    "chord_learned": 0.9363
+   },
+   "sparse": {
+    "kept": 0.355,
+    "mel_rule": 0.7205,
+    "mel_learned": 0.5309,
+    "chord_rule": 0.4975,
+    "chord_learned": 0.9044
+   }
+  },
+  {
+   "sid": 535,
+   "notes": 2184,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.4129,
+    "mel_learned": 0.823,
+    "chord_rule": 0.9298,
+    "chord_learned": 0.9466
+   },
+   "outer": {
+    "kept": 0.737,
+    "mel_rule": 0.3801,
+    "mel_learned": 0.557,
+    "chord_rule": 0.8764,
+    "chord_learned": 0.941
+   },
+   "beg": {
+    "kept": 0.596,
+    "mel_rule": 0.3799,
+    "mel_learned": 0.5344,
+    "chord_rule": 0.8062,
+    "chord_learned": 0.8961
+   },
+   "sparse": {
+    "kept": 0.385,
+    "mel_rule": 0.2075,
+    "mel_learned": 0.25,
+    "chord_rule": 0.7528,
+    "chord_learned": 0.8202
+   }
+  },
+  {
+   "sid": 545,
+   "notes": 2419,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.4648,
+    "mel_learned": 0.6765,
+    "chord_rule": 0.9525,
+    "chord_learned": 0.9897
+   },
+   "outer": {
+    "kept": 0.642,
+    "mel_rule": 0.4615,
+    "mel_learned": 0.424,
+    "chord_rule": 0.8595,
+    "chord_learned": 0.9649
+   },
+   "beg": {
+    "kept": 0.512,
+    "mel_rule": 0.465,
+    "mel_learned": 0.2817,
+    "chord_rule": 0.843,
+    "chord_learned": 0.9649
+   },
+   "sparse": {
+    "kept": 0.412,
+    "mel_rule": 0.47,
+    "mel_learned": 0.2595,
+    "chord_rule": 0.7231,
+    "chord_learned": 0.9483
+   }
+  },
+  {
+   "sid": 555,
+   "notes": 1501,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6468,
+    "mel_learned": 0.8354,
+    "chord_rule": 0.8806,
+    "chord_learned": 0.8881
+   },
+   "outer": {
+    "kept": 0.733,
+    "mel_rule": 0.6515,
+    "mel_learned": 0.8327,
+    "chord_rule": 0.7313,
+    "chord_learned": 0.8545
+   },
+   "beg": {
+    "kept": 0.616,
+    "mel_rule": 0.6493,
+    "mel_learned": 0.8071,
+    "chord_rule": 0.6157,
+    "chord_learned": 0.7425
+   },
+   "sparse": {
+    "kept": 0.412,
+    "mel_rule": 0.5524,
+    "mel_learned": 0.6164,
+    "chord_rule": 0.4328,
+    "chord_learned": 0.6045
+   }
+  },
+  {
+   "sid": 565,
+   "notes": 1945,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6715,
+    "mel_learned": 0.791,
+    "chord_rule": 0.9116,
+    "chord_learned": 0.9032
+   },
+   "outer": {
+    "kept": 0.682,
+    "mel_rule": 0.6715,
+    "mel_learned": 0.7185,
+    "chord_rule": 0.6379,
+    "chord_learned": 0.7621
+   },
+   "beg": {
+    "kept": 0.58,
+    "mel_rule": 0.6715,
+    "mel_learned": 0.7066,
+    "chord_rule": 0.5621,
+    "chord_learned": 0.7579
+   },
+   "sparse": {
+    "kept": 0.497,
+    "mel_rule": 0.6479,
+    "mel_learned": 0.623,
+    "chord_rule": 0.4737,
+    "chord_learned": 0.7032
+   }
+  },
+  {
+   "sid": 575,
+   "notes": 1847,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7029,
+    "mel_learned": 0.8235,
+    "chord_rule": 0.8158,
+    "chord_learned": 0.8914
+   },
+   "outer": {
+    "kept": 0.71,
+    "mel_rule": 0.7013,
+    "mel_learned": 0.7801,
+    "chord_rule": 0.6842,
+    "chord_learned": 0.8882
+   },
+   "beg": {
+    "kept": 0.531,
+    "mel_rule": 0.7029,
+    "mel_learned": 0.7862,
+    "chord_rule": 0.6184,
+    "chord_learned": 0.8717
+   },
+   "sparse": {
+    "kept": 0.377,
+    "mel_rule": 0.3022,
+    "mel_learned": 0.3184,
+    "chord_rule": 0.4671,
+    "chord_learned": 0.8421
+   }
+  },
+  {
+   "sid": 585,
+   "notes": 1156,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.4654,
+    "mel_learned": 0.753,
+    "chord_rule": 0.9548,
+    "chord_learned": 1.0
+   },
+   "outer": {
+    "kept": 0.858,
+    "mel_rule": 0.4636,
+    "mel_learned": 0.6653,
+    "chord_rule": 0.9387,
+    "chord_learned": 1.0
+   },
+   "beg": {
+    "kept": 0.708,
+    "mel_rule": 0.4636,
+    "mel_learned": 0.6889,
+    "chord_rule": 0.8323,
+    "chord_learned": 1.0
+   },
+   "sparse": {
+    "kept": 0.59,
+    "mel_rule": 0.4715,
+    "mel_learned": 0.6393,
+    "chord_rule": 0.8419,
+    "chord_learned": 0.9677
+   }
+  },
+  {
+   "sid": 595,
+   "notes": 1374,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6289,
+    "mel_learned": 0.9231,
+    "chord_rule": 0.8322,
+    "chord_learned": 0.8624
+   },
+   "outer": {
+    "kept": 0.809,
+    "mel_rule": 0.6226,
+    "mel_learned": 0.7945,
+    "chord_rule": 0.8221,
+    "chord_learned": 0.849
+   },
+   "beg": {
+    "kept": 0.667,
+    "mel_rule": 0.6252,
+    "mel_learned": 0.8235,
+    "chord_rule": 0.755,
+    "chord_learned": 0.8356
+   },
+   "sparse": {
+    "kept": 0.495,
+    "mel_rule": 0.5423,
+    "mel_learned": 0.3627,
+    "chord_rule": 0.6342,
+    "chord_learned": 0.8188
+   }
+  },
+  {
+   "sid": 605,
+   "notes": 1655,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.8408,
+    "mel_learned": 0.9663,
+    "chord_rule": 0.3542,
+    "chord_learned": 0.7042
+   },
+   "outer": {
+    "kept": 0.925,
+    "mel_rule": 0.8414,
+    "mel_learned": 0.8216,
+    "chord_rule": 0.3208,
+    "chord_learned": 0.6292
+   },
+   "beg": {
+    "kept": 0.631,
+    "mel_rule": 0.8414,
+    "mel_learned": 0.6548,
+    "chord_rule": 0.4,
+    "chord_learned": 0.5708
+   },
+   "sparse": {
+    "kept": 0.333,
+    "mel_rule": 0.5942,
+    "mel_learned": 0.47,
+    "chord_rule": 0.375,
+    "chord_learned": 0.6208
+   }
+  },
+  {
+   "sid": 615,
+   "notes": 1690,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.4801,
+    "mel_learned": 0.7161,
+    "chord_rule": 0.8413,
+    "chord_learned": 0.8856
+   },
+   "outer": {
+    "kept": 0.917,
+    "mel_rule": 0.4717,
+    "mel_learned": 0.7367,
+    "chord_rule": 0.8044,
+    "chord_learned": 0.8635
+   },
+   "beg": {
+    "kept": 0.656,
+    "mel_rule": 0.4695,
+    "mel_learned": 0.6079,
+    "chord_rule": 0.69,
+    "chord_learned": 0.8303
+   },
+   "sparse": {
+    "kept": 0.372,
+    "mel_rule": 0.3485,
+    "mel_learned": 0.434,
+    "chord_rule": 0.5129,
+    "chord_learned": 0.7159
+   }
+  },
+  {
+   "sid": 625,
+   "notes": 2768,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.3224,
+    "mel_learned": 0.6027,
+    "chord_rule": 0.8167,
+    "chord_learned": 0.9596
+   },
+   "outer": {
+    "kept": 0.569,
+    "mel_rule": 0.3218,
+    "mel_learned": 0.4772,
+    "chord_rule": 0.8167,
+    "chord_learned": 0.9218
+   },
+   "beg": {
+    "kept": 0.438,
+    "mel_rule": 0.3226,
+    "mel_learned": 0.4174,
+    "chord_rule": 0.7332,
+    "chord_learned": 0.938
+   },
+   "sparse": {
+    "kept": 0.307,
+    "mel_rule": 0.2719,
+    "mel_learned": 0.2808,
+    "chord_rule": 0.7736,
+    "chord_learned": 0.8598
+   }
+  },
+  {
+   "sid": 635,
+   "notes": 2218,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5837,
+    "mel_learned": 0.709,
+    "chord_rule": 0.7472,
+    "chord_learned": 0.7942
+   },
+   "outer": {
+    "kept": 0.637,
+    "mel_rule": 0.5611,
+    "mel_learned": 0.599,
+    "chord_rule": 0.4944,
+    "chord_learned": 0.6734
+   },
+   "beg": {
+    "kept": 0.501,
+    "mel_rule": 0.5611,
+    "mel_learned": 0.5144,
+    "chord_rule": 0.5168,
+    "chord_learned": 0.6353
+   },
+   "sparse": {
+    "kept": 0.436,
+    "mel_rule": 0.5611,
+    "mel_learned": 0.2652,
+    "chord_rule": 0.4609,
+    "chord_learned": 0.6063
+   }
+  },
+  {
+   "sid": 645,
+   "notes": 1810,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5817,
+    "mel_learned": 0.6811,
+    "chord_rule": 0.9065,
+    "chord_learned": 0.9568
+   },
+   "outer": {
+    "kept": 0.774,
+    "mel_rule": 0.5817,
+    "mel_learned": 0.6751,
+    "chord_rule": 0.7986,
+    "chord_learned": 0.9712
+   },
+   "beg": {
+    "kept": 0.556,
+    "mel_rule": 0.5846,
+    "mel_learned": 0.585,
+    "chord_rule": 0.7878,
+    "chord_learned": 0.9496
+   },
+   "sparse": {
+    "kept": 0.355,
+    "mel_rule": 0.504,
+    "mel_learned": 0.2011,
+    "chord_rule": 0.5576,
+    "chord_learned": 0.9101
+   }
+  },
+  {
+   "sid": 655,
+   "notes": 1596,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.495,
+    "mel_learned": 0.7812,
+    "chord_rule": 0.8529,
+    "chord_learned": 0.9216
+   },
+   "outer": {
+    "kept": 0.424,
+    "mel_rule": 0.495,
+    "mel_learned": 0.5196,
+    "chord_rule": 0.6225,
+    "chord_learned": 0.8529
+   },
+   "beg": {
+    "kept": 0.333,
+    "mel_rule": 0.495,
+    "mel_learned": 0.3732,
+    "chord_rule": 0.4755,
+    "chord_learned": 0.7402
+   },
+   "sparse": {
+    "kept": 0.273,
+    "mel_rule": 0.492,
+    "mel_learned": 0.4407,
+    "chord_rule": 0.4265,
+    "chord_learned": 0.7059
+   }
+  },
+  {
+   "sid": 665,
+   "notes": 1542,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6005,
+    "mel_learned": 0.8146,
+    "chord_rule": 0.799,
+    "chord_learned": 0.8186
+   },
+   "outer": {
+    "kept": 0.719,
+    "mel_rule": 0.5998,
+    "mel_learned": 0.5557,
+    "chord_rule": 0.6471,
+    "chord_learned": 0.7941
+   },
+   "beg": {
+    "kept": 0.474,
+    "mel_rule": 0.6038,
+    "mel_learned": 0.275,
+    "chord_rule": 0.5196,
+    "chord_learned": 0.75
+   },
+   "sparse": {
+    "kept": 0.272,
+    "mel_rule": 0.4572,
+    "mel_learned": 0.3493,
+    "chord_rule": 0.201,
+    "chord_learned": 0.3039
+   }
+  },
+  {
+   "sid": 675,
+   "notes": 2149,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6584,
+    "mel_learned": 0.8623,
+    "chord_rule": 0.8638,
+    "chord_learned": 0.9768
+   },
+   "outer": {
+    "kept": 0.772,
+    "mel_rule": 0.6545,
+    "mel_learned": 0.2465,
+    "chord_rule": 0.7855,
+    "chord_learned": 0.9188
+   },
+   "beg": {
+    "kept": 0.643,
+    "mel_rule": 0.655,
+    "mel_learned": 0.145,
+    "chord_rule": 0.6928,
+    "chord_learned": 0.8899
+   },
+   "sparse": {
+    "kept": 0.372,
+    "mel_rule": 0.5298,
+    "mel_learned": 0.1953,
+    "chord_rule": 0.5101,
+    "chord_learned": 0.7971
+   }
+  },
+  {
+   "sid": 685,
+   "notes": 2960,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.3366,
+    "mel_learned": 0.5968,
+    "chord_rule": 0.64,
+    "chord_learned": 0.7444
+   },
+   "outer": {
+    "kept": 0.692,
+    "mel_rule": 0.3169,
+    "mel_learned": 0.4172,
+    "chord_rule": 0.4622,
+    "chord_learned": 0.6289
+   },
+   "beg": {
+    "kept": 0.503,
+    "mel_rule": 0.3178,
+    "mel_learned": 0.4494,
+    "chord_rule": 0.3244,
+    "chord_learned": 0.5067
+   },
+   "sparse": {
+    "kept": 0.355,
+    "mel_rule": 0.3693,
+    "mel_learned": 0.3474,
+    "chord_rule": 0.2889,
+    "chord_learned": 0.5089
+   }
+  },
+  {
+   "sid": 695,
+   "notes": 1945,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.2005,
+    "mel_learned": 0.9268,
+    "chord_rule": 0.9202,
+    "chord_learned": 0.9202
+   },
+   "outer": {
+    "kept": 0.666,
+    "mel_rule": 0.2005,
+    "mel_learned": 0.4341,
+    "chord_rule": 0.8376,
+    "chord_learned": 0.9259
+   },
+   "beg": {
+    "kept": 0.528,
+    "mel_rule": 0.2005,
+    "mel_learned": 0.2454,
+    "chord_rule": 0.7749,
+    "chord_learned": 0.9031
+   },
+   "sparse": {
+    "kept": 0.444,
+    "mel_rule": 0.1934,
+    "mel_learned": 0.125,
+    "chord_rule": 0.755,
+    "chord_learned": 0.8832
+   }
+  },
+  {
+   "sid": 705,
+   "notes": 1680,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.3429,
+    "mel_learned": 0.5498,
+    "chord_rule": 0.7724,
+    "chord_learned": 0.8284
+   },
+   "outer": {
+    "kept": 0.771,
+    "mel_rule": 0.339,
+    "mel_learned": 0.3851,
+    "chord_rule": 0.7052,
+    "chord_learned": 0.8321
+   },
+   "beg": {
+    "kept": 0.633,
+    "mel_rule": 0.3338,
+    "mel_learned": 0.3032,
+    "chord_rule": 0.6007,
+    "chord_learned": 0.8134
+   },
+   "sparse": {
+    "kept": 0.388,
+    "mel_rule": 0.2542,
+    "mel_learned": 0.2135,
+    "chord_rule": 0.6045,
+    "chord_learned": 0.7537
+   }
+  },
+  {
+   "sid": 715,
+   "notes": 1699,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.3423,
+    "mel_learned": 0.7089,
+    "chord_rule": 0.7158,
+    "chord_learned": 0.8142
+   },
+   "outer": {
+    "kept": 0.719,
+    "mel_rule": 0.3126,
+    "mel_learned": 0.4555,
+    "chord_rule": 0.6257,
+    "chord_learned": 0.806
+   },
+   "beg": {
+    "kept": 0.613,
+    "mel_rule": 0.3149,
+    "mel_learned": 0.3375,
+    "chord_rule": 0.6803,
+    "chord_learned": 0.7951
+   },
+   "sparse": {
+    "kept": 0.497,
+    "mel_rule": 0.3183,
+    "mel_learned": 0.2278,
+    "chord_rule": 0.6093,
+    "chord_learned": 0.7896
+   }
+  },
+  {
+   "sid": 725,
+   "notes": 1872,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6371,
+    "mel_learned": 0.9462,
+    "chord_rule": 0.8904,
+    "chord_learned": 0.9225
+   },
+   "outer": {
+    "kept": 0.944,
+    "mel_rule": 0.6364,
+    "mel_learned": 0.8953,
+    "chord_rule": 0.8396,
+    "chord_learned": 0.8583
+   },
+   "beg": {
+    "kept": 0.78,
+    "mel_rule": 0.6389,
+    "mel_learned": 0.8987,
+    "chord_rule": 0.7781,
+    "chord_learned": 0.8209
+   },
+   "sparse": {
+    "kept": 0.489,
+    "mel_rule": 0.6567,
+    "mel_learned": 0.7974,
+    "chord_rule": 0.4652,
+    "chord_learned": 0.6898
+   }
+  },
+  {
+   "sid": 735,
+   "notes": 1938,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7399,
+    "mel_learned": 0.9528,
+    "chord_rule": 0.9205,
+    "chord_learned": 0.9375
+   },
+   "outer": {
+    "kept": 0.92,
+    "mel_rule": 0.7405,
+    "mel_learned": 0.9539,
+    "chord_rule": 0.8636,
+    "chord_learned": 0.9205
+   },
+   "beg": {
+    "kept": 0.709,
+    "mel_rule": 0.7492,
+    "mel_learned": 0.9375,
+    "chord_rule": 0.7216,
+    "chord_learned": 0.9176
+   },
+   "sparse": {
+    "kept": 0.422,
+    "mel_rule": 0.631,
+    "mel_learned": 0.639,
+    "chord_rule": 0.571,
+    "chord_learned": 0.7358
+   }
+  },
+  {
+   "sid": 745,
+   "notes": 2169,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5217,
+    "mel_learned": 0.6585,
+    "chord_rule": 0.8045,
+    "chord_learned": 0.8158
+   },
+   "outer": {
+    "kept": 0.848,
+    "mel_rule": 0.5141,
+    "mel_learned": 0.5516,
+    "chord_rule": 0.7932,
+    "chord_learned": 0.8139
+   },
+   "beg": {
+    "kept": 0.732,
+    "mel_rule": 0.5141,
+    "mel_learned": 0.5439,
+    "chord_rule": 0.7782,
+    "chord_learned": 0.8026
+   },
+   "sparse": {
+    "kept": 0.6,
+    "mel_rule": 0.5214,
+    "mel_learned": 0.443,
+    "chord_rule": 0.5357,
+    "chord_learned": 0.782
+   }
+  },
+  {
+   "sid": 755,
+   "notes": 851,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6303,
+    "mel_learned": 0.7289,
+    "chord_rule": 0.896,
+    "chord_learned": 0.901
+   },
+   "outer": {
+    "kept": 0.925,
+    "mel_rule": 0.6274,
+    "mel_learned": 0.6556,
+    "chord_rule": 0.8366,
+    "chord_learned": 0.896
+   },
+   "beg": {
+    "kept": 0.801,
+    "mel_rule": 0.63,
+    "mel_learned": 0.5597,
+    "chord_rule": 0.7178,
+    "chord_learned": 0.896
+   },
+   "sparse": {
+    "kept": 0.576,
+    "mel_rule": 0.6224,
+    "mel_learned": 0.4037,
+    "chord_rule": 0.6485,
+    "chord_learned": 0.8564
+   }
+  },
+  {
+   "sid": 765,
+   "notes": 1321,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5525,
+    "mel_learned": 0.875,
+    "chord_rule": 0.8152,
+    "chord_learned": 0.8696
+   },
+   "outer": {
+    "kept": 0.815,
+    "mel_rule": 0.5543,
+    "mel_learned": 0.8122,
+    "chord_rule": 0.7464,
+    "chord_learned": 0.8478
+   },
+   "beg": {
+    "kept": 0.692,
+    "mel_rule": 0.5552,
+    "mel_learned": 0.809,
+    "chord_rule": 0.6812,
+    "chord_learned": 0.8442
+   },
+   "sparse": {
+    "kept": 0.483,
+    "mel_rule": 0.5739,
+    "mel_learned": 0.7598,
+    "chord_rule": 0.5688,
+    "chord_learned": 0.7609
+   }
+  },
+  {
+   "sid": 775,
+   "notes": 1643,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5024,
+    "mel_learned": 0.7977,
+    "chord_rule": 0.8468,
+    "chord_learned": 0.8911
+   },
+   "outer": {
+    "kept": 0.89,
+    "mel_rule": 0.4876,
+    "mel_learned": 0.7284,
+    "chord_rule": 0.8306,
+    "chord_learned": 0.8871
+   },
+   "beg": {
+    "kept": 0.62,
+    "mel_rule": 0.4824,
+    "mel_learned": 0.5443,
+    "chord_rule": 0.7177,
+    "chord_learned": 0.8831
+   },
+   "sparse": {
+    "kept": 0.348,
+    "mel_rule": 0.2824,
+    "mel_learned": 0.2581,
+    "chord_rule": 0.5282,
+    "chord_learned": 0.8105
+   }
+  },
+  {
+   "sid": 785,
+   "notes": 2420,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.4779,
+    "mel_learned": 0.8303,
+    "chord_rule": 0.8341,
+    "chord_learned": 0.9309
+   },
+   "outer": {
+    "kept": 0.683,
+    "mel_rule": 0.4701,
+    "mel_learned": 0.1439,
+    "chord_rule": 0.7581,
+    "chord_learned": 0.9355
+   },
+   "beg": {
+    "kept": 0.569,
+    "mel_rule": 0.4727,
+    "mel_learned": 0.0566,
+    "chord_rule": 0.6912,
+    "chord_learned": 0.924
+   },
+   "sparse": {
+    "kept": 0.43,
+    "mel_rule": 0.5006,
+    "mel_learned": 0.1042,
+    "chord_rule": 0.576,
+    "chord_learned": 0.8894
+   }
+  },
+  {
+   "sid": 795,
+   "notes": 1550,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6453,
+    "mel_learned": 0.8485,
+    "chord_rule": 0.7847,
+    "chord_learned": 0.8264
+   },
+   "outer": {
+    "kept": 0.678,
+    "mel_rule": 0.6446,
+    "mel_learned": 0.7636,
+    "chord_rule": 0.7604,
+    "chord_learned": 0.7986
+   },
+   "beg": {
+    "kept": 0.481,
+    "mel_rule": 0.6381,
+    "mel_learned": 0.6324,
+    "chord_rule": 0.7257,
+    "chord_learned": 0.7708
+   },
+   "sparse": {
+    "kept": 0.364,
+    "mel_rule": 0.4908,
+    "mel_learned": 0.3811,
+    "chord_rule": 0.6042,
+    "chord_learned": 0.7118
+   }
+  },
+  {
+   "sid": 805,
+   "notes": 1302,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6628,
+    "mel_learned": 0.8123,
+    "chord_rule": 0.6553,
+    "chord_learned": 0.7316
+   },
+   "outer": {
+    "kept": 0.965,
+    "mel_rule": 0.6647,
+    "mel_learned": 0.8109,
+    "chord_rule": 0.6342,
+    "chord_learned": 0.6974
+   },
+   "beg": {
+    "kept": 0.841,
+    "mel_rule": 0.6647,
+    "mel_learned": 0.8042,
+    "chord_rule": 0.6158,
+    "chord_learned": 0.6947
+   },
+   "sparse": {
+    "kept": 0.662,
+    "mel_rule": 0.7042,
+    "mel_learned": 0.6694,
+    "chord_rule": 0.55,
+    "chord_learned": 0.6711
+   }
+  },
+  {
+   "sid": 815,
+   "notes": 2520,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.4598,
+    "mel_learned": 0.7542,
+    "chord_rule": 0.6429,
+    "chord_learned": 0.8132
+   },
+   "outer": {
+    "kept": 0.68,
+    "mel_rule": 0.461,
+    "mel_learned": 0.5224,
+    "chord_rule": 0.6621,
+    "chord_learned": 0.717
+   },
+   "beg": {
+    "kept": 0.536,
+    "mel_rule": 0.461,
+    "mel_learned": 0.4039,
+    "chord_rule": 0.5742,
+    "chord_learned": 0.6923
+   },
+   "sparse": {
+    "kept": 0.352,
+    "mel_rule": 0.5241,
+    "mel_learned": 0.5533,
+    "chord_rule": 0.4643,
+    "chord_learned": 0.6319
+   }
+  },
+  {
+   "sid": 825,
+   "notes": 1564,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7103,
+    "mel_learned": 0.8866,
+    "chord_rule": 0.7974,
+    "chord_learned": 0.8897
+   },
+   "outer": {
+    "kept": 0.76,
+    "mel_rule": 0.6969,
+    "mel_learned": 0.7789,
+    "chord_rule": 0.7897,
+    "chord_learned": 0.8769
+   },
+   "beg": {
+    "kept": 0.626,
+    "mel_rule": 0.7023,
+    "mel_learned": 0.7307,
+    "chord_rule": 0.7487,
+    "chord_learned": 0.8846
+   },
+   "sparse": {
+    "kept": 0.534,
+    "mel_rule": 0.7149,
+    "mel_learned": 0.4237,
+    "chord_rule": 0.7359,
+    "chord_learned": 0.8641
+   }
+  },
+  {
+   "sid": 835,
+   "notes": 1609,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.5377,
+    "mel_learned": 0.8415,
+    "chord_rule": 0.8793,
+    "chord_learned": 0.9181
+   },
+   "outer": {
+    "kept": 0.705,
+    "mel_rule": 0.4839,
+    "mel_learned": 0.6604,
+    "chord_rule": 0.7457,
+    "chord_learned": 0.8405
+   },
+   "beg": {
+    "kept": 0.504,
+    "mel_rule": 0.4839,
+    "mel_learned": 0.5303,
+    "chord_rule": 0.6595,
+    "chord_learned": 0.806
+   },
+   "sparse": {
+    "kept": 0.334,
+    "mel_rule": 0.3857,
+    "mel_learned": 0.4122,
+    "chord_rule": 0.5862,
+    "chord_learned": 0.7414
+   }
+  },
+  {
+   "sid": 845,
+   "notes": 2201,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.3906,
+    "mel_learned": 0.8424,
+    "chord_rule": 0.5702,
+    "chord_learned": 0.7649
+   },
+   "outer": {
+    "kept": 0.884,
+    "mel_rule": 0.3869,
+    "mel_learned": 0.6667,
+    "chord_rule": 0.5807,
+    "chord_learned": 0.7228
+   },
+   "beg": {
+    "kept": 0.71,
+    "mel_rule": 0.3794,
+    "mel_learned": 0.5117,
+    "chord_rule": 0.5246,
+    "chord_learned": 0.6877
+   },
+   "sparse": {
+    "kept": 0.572,
+    "mel_rule": 0.3807,
+    "mel_learned": 0.3744,
+    "chord_rule": 0.4158,
+    "chord_learned": 0.6246
+   }
+  },
+  {
+   "sid": 855,
+   "notes": 2163,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.6224,
+    "mel_learned": 0.8556,
+    "chord_rule": 0.801,
+    "chord_learned": 0.8395
+   },
+   "outer": {
+    "kept": 0.806,
+    "mel_rule": 0.6122,
+    "mel_learned": 0.674,
+    "chord_rule": 0.7785,
+    "chord_learned": 0.8315
+   },
+   "beg": {
+    "kept": 0.712,
+    "mel_rule": 0.6128,
+    "mel_learned": 0.6952,
+    "chord_rule": 0.7159,
+    "chord_learned": 0.8026
+   },
+   "sparse": {
+    "kept": 0.614,
+    "mel_rule": 0.6071,
+    "mel_learned": 0.6147,
+    "chord_rule": 0.5249,
+    "chord_learned": 0.8026
+   }
+  },
+  {
+   "sid": 865,
+   "notes": 1891,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7477,
+    "mel_learned": 0.9544,
+    "chord_rule": 0.6985,
+    "chord_learned": 0.7732
+   },
+   "outer": {
+    "kept": 0.712,
+    "mel_rule": 0.7277,
+    "mel_learned": 0.9328,
+    "chord_rule": 0.5928,
+    "chord_learned": 0.7113
+   },
+   "beg": {
+    "kept": 0.565,
+    "mel_rule": 0.7277,
+    "mel_learned": 0.9131,
+    "chord_rule": 0.5825,
+    "chord_learned": 0.6701
+   },
+   "sparse": {
+    "kept": 0.474,
+    "mel_rule": 0.7336,
+    "mel_learned": 0.7876,
+    "chord_rule": 0.4665,
+    "chord_learned": 0.6289
+   }
+  },
+  {
+   "sid": 875,
+   "notes": 1955,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.3669,
+    "mel_learned": 0.858,
+    "chord_rule": 0.8513,
+    "chord_learned": 0.9335
+   },
+   "outer": {
+    "kept": 0.716,
+    "mel_rule": 0.3648,
+    "mel_learned": 0.6604,
+    "chord_rule": 0.8101,
+    "chord_learned": 0.8797
+   },
+   "beg": {
+    "kept": 0.535,
+    "mel_rule": 0.3681,
+    "mel_learned": 0.5641,
+    "chord_rule": 0.7468,
+    "chord_learned": 0.8797
+   },
+   "sparse": {
+    "kept": 0.369,
+    "mel_rule": 0.338,
+    "mel_learned": 0.4416,
+    "chord_rule": 0.6835,
+    "chord_learned": 0.8291
+   }
+  },
+  {
+   "sid": 885,
+   "notes": 1235,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.502,
+    "mel_learned": 0.7758,
+    "chord_rule": 0.822,
+    "chord_learned": 0.8898
+   },
+   "outer": {
+    "kept": 0.77,
+    "mel_rule": 0.4826,
+    "mel_learned": 0.2043,
+    "chord_rule": 0.7161,
+    "chord_learned": 0.8814
+   },
+   "beg": {
+    "kept": 0.592,
+    "mel_rule": 0.4826,
+    "mel_learned": 0.2049,
+    "chord_rule": 0.6271,
+    "chord_learned": 0.8051
+   },
+   "sparse": {
+    "kept": 0.419,
+    "mel_rule": 0.4726,
+    "mel_learned": 0.1397,
+    "chord_rule": 0.5678,
+    "chord_learned": 0.7373
+   }
+  },
+  {
+   "sid": 895,
+   "notes": 1738,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.7423,
+    "mel_learned": 0.9105,
+    "chord_rule": 0.6157,
+    "chord_learned": 0.8067
+   },
+   "outer": {
+    "kept": 0.808,
+    "mel_rule": 0.7284,
+    "mel_learned": 0.8977,
+    "chord_rule": 0.6,
+    "chord_learned": 0.7573
+   },
+   "beg": {
+    "kept": 0.65,
+    "mel_rule": 0.7305,
+    "mel_learned": 0.8925,
+    "chord_rule": 0.5483,
+    "chord_learned": 0.6629
+   },
+   "sparse": {
+    "kept": 0.552,
+    "mel_rule": 0.6951,
+    "mel_learned": 0.7674,
+    "chord_rule": 0.5034,
+    "chord_learned": 0.6607
+   }
+  },
+  {
+   "sid": 905,
+   "notes": 997,
+   "none": {
+    "kept": 1.0,
+    "mel_rule": 0.4321,
+    "mel_learned": 0.713,
+    "chord_rule": 0.9286,
+    "chord_learned": 0.8878
+   },
+   "outer": {
+    "kept": 0.669,
+    "mel_rule": 0.4152,
+    "mel_learned": 0.5819,
+    "chord_rule": 0.8061,
+    "chord_learned": 0.8724
+   },
+   "beg": {
+    "kept": 0.583,
+    "mel_rule": 0.417,
+    "mel_learned": 0.5321,
+    "chord_rule": 0.7602,
+    "chord_learned": 0.8724
+   },
+   "sparse": {
+    "kept": 0.466,
+    "mel_rule": 0.4477,
+    "mel_learned": 0.5493,
+    "chord_rule": 0.6531,
+    "chord_learned": 0.8418
+   }
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "W": {
+  "top": 3,
+  "sync": 3,
+  "npq": 1.2
+ },
+ "protocol": "round-2 listening test",
+ "songs": [
+  {
+   "sid": 330,
+   "chorus_bar": 37,
+   "bars": 8,
+   "tempo": 100.0,
+   "song_start_sec": 88.8,
+   "clip_sec": 19.2,
+   "systems": {
+    "lis3": {
+     "notes": 133,
+     "top_f1": 0.923,
+     "sync": 0.95,
+     "dbl": 0.104
+    },
+    "llc": {
+     "notes": 203,
+     "top_f1": 0.901,
+     "sync": 0.932,
+     "dbl": 0.229
+    }
+   }
+  },
+  {
+   "sid": 210,
+   "chorus_bar": 66,
+   "bars": 8,
+   "tempo": 100.0,
+   "song_start_sec": 158.4,
+   "clip_sec": 19.2,
+   "systems": {
+    "lis3": {
+     "notes": 101,
+     "top_f1": 0.807,
+     "sync": 0.934,
+     "dbl": 0.0
+    },
+    "llc": {
+     "notes": 129,
+     "top_f1": 0.726,
+     "sync": 0.838,
+     "dbl": 0.083
+    }
+   }
+  },
+  {
+   "sid": 220,
+   "chorus_bar": 24,
+   "bars": 8,
+   "tempo": 100.0,
+   "song_start_sec": 57.6,
+   "clip_sec": 19.2,
+   "systems": {
+    "lis3": {
+     "notes": 71,
+     "top_f1": 0.861,
+     "sync": 0.94,
+     "dbl": 0.125
+    },
+    "llc": {
+     "notes": 80,
+     "top_f1": 0.801,
+     "sync": 0.931,
+     "dbl": 0.188
+    }
+   }
+  },
+  {
+   "sid": 520,
+   "chorus_bar": 16,
+   "bars": 8,
+   "tempo": 100.0,
+   "song_start_sec": 38.4,
+   "clip_sec": 19.2,
+   "systems": {
+    "lis3": {
+     "notes": 102,
+     "top_f1": 0.902,
+     "sync": 0.856,
+     "dbl": 0.125
+    },
+    "llc": {
+     "notes": 142,
+     "top_f1": 0.879,
+     "sync": 0.863,
+     "dbl": 0.344
+    }
+   }
+  },
+  {
+   "sid": 640,
+   "chorus_bar": 33,
+   "bars": 8,
+   "tempo": 100.0,
+   "song_start_sec": 79.2,
+   "clip_sec": 19.2,
+   "systems": {
+    "lis3": {
+     "notes": 127,
+     "top_f1": 0.867,
+     "sync": 0.837,
+     "dbl": 0.229
+    },
+    "llc": {
+     "notes": 157,
+     "top_f1": 0.745,
+     "sync": 0.713,
+     "dbl": 0.333
+    }
+   }
+  },
+  {
+   "sid": 170,
+   "chorus_bar": 13,
+   "bars": 8,
+   "tempo": 100.0,
+   "song_start_sec": 31.2,
+   "clip_sec": 19.2,
+   "systems": {
+    "lis3": {
+     "notes": 121,
+     "top_f1": 0.962,
+     "sync": 0.989,
+     "dbl": 0.042
+    },
+    "llc": {
+     "notes": 155,
+     "top_f1": 0.94,
+     "sync": 0.99,
+     "dbl": 0.188
+    }
+   }
+  }
+ ]
+}

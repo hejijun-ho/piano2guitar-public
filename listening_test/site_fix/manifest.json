@@ -1,0 +1,54 @@
+{
+ "songs": [
+  {
+   "song": "03604e21f04f",
+   "role": "mos",
+   "clips": [
+    "ae5fad96d80f",
+    "18b064a29320",
+    "df210d1c4d77"
+   ],
+   "reference": "2bfcc8d86ddd"
+  },
+  {
+   "song": "b6479048a5f4",
+   "role": "mos",
+   "clips": [
+    "41acfd9a002d",
+    "a8a3045c219a",
+    "0d208f956998"
+   ],
+   "reference": "13bf9fbd2919"
+  },
+  {
+   "song": "6963f5f08b5b",
+   "role": "mos",
+   "clips": [
+    "151109c2a3d9",
+    "d52dd859a689",
+    "046ea59764fc"
+   ],
+   "reference": "647c5954fa48"
+  },
+  {
+   "song": "e74a9b511a9a",
+   "role": "mos",
+   "clips": [
+    "15fac2f28fb6",
+    "27e9b8ae1cd5",
+    "041aa13298ca"
+   ],
+   "reference": "1b4a3a1e2cf1"
+  },
+  {
+   "song": "f3ddecb430e1",
+   "role": "mos",
+   "clips": [
+    "40f920e04a4c",
+    "d13a2f8728ea",
+    "580dbb8dd593"
+   ],
+   "reference": "e862b970b489"
+  }
+ ]
+}

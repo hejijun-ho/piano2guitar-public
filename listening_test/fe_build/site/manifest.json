@@ -1,0 +1,124 @@
+{
+ "songs": [
+  {
+   "sid": 640,
+   "title": "甜蜜蜜",
+   "steady": "2102c53e2083",
+   "beg": "7918cbc5662c",
+   "pairs": [
+    {
+     "pid": "640_midi",
+     "label": "輸入是 MIDI 檔",
+     "A": "6269390ca256",
+     "B": "c6cfcb7297a5"
+    },
+    {
+     "pid": "640_audio",
+     "label": "輸入是錄音",
+     "A": "9aea351dcbfc",
+     "B": "a1dc9490b1a4"
+    }
+   ]
+  },
+  {
+   "sid": 330,
+   "title": "小幸運",
+   "steady": "17cfb09ec66b",
+   "beg": "2e2270c87123",
+   "pairs": [
+    {
+     "pid": "330_midi",
+     "label": "輸入是 MIDI 檔",
+     "A": "c8f4e0bef1ab",
+     "B": "7cdd4f057005"
+    },
+    {
+     "pid": "330_audio",
+     "label": "輸入是錄音",
+     "A": "864aff5f37e5",
+     "B": "4eab0958e9e8"
+    }
+   ]
+  },
+  {
+   "sid": 210,
+   "title": "勇氣",
+   "steady": "607a83a343a9",
+   "beg": "2e9de4346232",
+   "pairs": [
+    {
+     "pid": "210_midi",
+     "label": "輸入是 MIDI 檔",
+     "A": "b3f788e640d1",
+     "B": "c785fb544797"
+    },
+    {
+     "pid": "210_audio",
+     "label": "輸入是錄音",
+     "A": "c61f532aacb7",
+     "B": "97f92c985ecf"
+    }
+   ]
+  },
+  {
+   "sid": 170,
+   "title": "光年之外",
+   "steady": "6aa4254920c6",
+   "beg": "440f5216b722",
+   "pairs": [
+    {
+     "pid": "170_midi",
+     "label": "輸入是 MIDI 檔",
+     "A": "65ca7cfae7f9",
+     "B": "a171a9f008f9"
+    },
+    {
+     "pid": "170_audio",
+     "label": "輸入是錄音",
+     "A": "108d4ba67cb8",
+     "B": "1fcd094c9d3d"
+    }
+   ]
+  },
+  {
+   "sid": 220,
+   "title": "十年",
+   "steady": "ebc7442c00ee",
+   "beg": "e2e91a39f935",
+   "pairs": [
+    {
+     "pid": "220_midi",
+     "label": "輸入是 MIDI 檔",
+     "A": "0bc2c2751252",
+     "B": "cce308adfccf"
+    },
+    {
+     "pid": "220_audio",
+     "label": "輸入是錄音",
+     "A": "74e1f0c8ae17",
+     "B": "89c4c0826182"
+    }
+   ]
+  },
+  {
+   "sid": 520,
+   "title": "曹操",
+   "steady": "0f9f71f95266",
+   "beg": "165a2405560d",
+   "pairs": [
+    {
+     "pid": "520_midi",
+     "label": "輸入是 MIDI 檔",
+     "A": "358dfaa5a40d",
+     "B": "d16606ac719a"
+    },
+    {
+     "pid": "520_audio",
+     "label": "輸入是錄音",
+     "A": "36cbdf14ad96",
+     "B": "b80b6a0578f7"
+    }
+   ]
+  }
+ ]
+}

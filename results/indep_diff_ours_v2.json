@@ -1,0 +1,43 @@
+{
+ "name": "ours_v2",
+ "D": {
+  "means": {
+   "beg": 0.369,
+   "int": 0.647,
+   "adv": 0.996
+  },
+  "pair_order": 0.987
+ },
+ "a_move": {
+  "means": {
+   "beg": 1.02,
+   "int": 1.319,
+   "adv": 1.53
+  },
+  "pair_order": 0.794
+ },
+ "a_string": {
+  "means": {
+   "beg": 0.838,
+   "int": 0.937,
+   "adv": 1.02
+  },
+  "pair_order": 0.841
+ },
+ "ft_diff": {
+  "means": {
+   "beg": 2.132,
+   "int": 3.374,
+   "adv": 5.618
+  },
+  "pair_order": 0.992
+ },
+ "density": {
+  "means": {
+   "beg": 2.709,
+   "int": 2.841,
+   "adv": 2.819
+  },
+  "pair_order": 0.589
+ }
+}

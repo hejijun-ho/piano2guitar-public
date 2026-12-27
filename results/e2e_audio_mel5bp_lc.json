@@ -1,0 +1,465 @@
+{
+ "args": {
+  "ckpt": "runs/mlp8k8/best.pt",
+  "chord_ckpt": "runs/chord_e200_d384_c256/best.pt",
+  "melody_ckpt": "runs/melody_ext5bp/best.pt",
+  "n": 12,
+  "bars": 32,
+  "G": 4,
+  "modes": "audio_refine",
+  "work": "out/e2e_audio",
+  "out": "results/e2e_audio_mel5bp_lc.json",
+  "seed": 3
+ },
+ "summary": {
+  "audio_refine": {
+   "MA_h": 0.5508,
+   "CA_h": 0.7077,
+   "MA_E": 0.4957,
+   "CA_E": 0.6862,
+   "playable_share": 1.0,
+   "D": 0.5817,
+   "notes_per_quarter": 2.4254,
+   "chroma_cos": 0.7405,
+   "chroma_cos_shifted4s": 0.5274,
+   "tune_heard_F1": 0.3654,
+   "pitch_classes_heard_F1": 0.4624
+  },
+  "transcription_note_F1": 0.6888,
+  "transcription_pc_F1": 0.7485
+ },
+ "rows": [
+  {
+   "sid": 550,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.752,
+   "transcription_pc_F1": 0.792,
+   "refine": {
+    "shift_ms": -52.7,
+    "bar_phase": 1,
+    "phase_scores": [
+     0.367,
+     0.836,
+     0.281,
+     0.515
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.5895,
+    "CA_h": 0.7448,
+    "MA_E": 0.5614,
+    "CA_E": 0.625,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.792,
+    "level_by_D": "int",
+    "notes_per_quarter": 1.848,
+    "p95_stretch_mm": 56.3,
+    "mean_fret": 4.65,
+    "chroma_cos": 0.783,
+    "chroma_cos_shifted4s": 0.439,
+    "tune_heard_F1": 0.45,
+    "pitch_classes_heard_F1": 0.466,
+    "seconds": 27.1
+   }
+  },
+  {
+   "sid": 230,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.727,
+   "transcription_pc_F1": 0.793,
+   "refine": {
+    "shift_ms": -38.2,
+    "bar_phase": 1,
+    "phase_scores": [
+     0.574,
+     0.584,
+     0.408,
+     0.434
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.6049,
+    "CA_h": 0.6328,
+    "MA_E": 0.5499,
+    "CA_E": 0.5703,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.699,
+    "level_by_D": "int",
+    "notes_per_quarter": 2.773,
+    "p95_stretch_mm": 66.9,
+    "mean_fret": 3.27,
+    "chroma_cos": 0.758,
+    "chroma_cos_shifted4s": 0.563,
+    "tune_heard_F1": 0.439,
+    "pitch_classes_heard_F1": 0.489,
+    "seconds": 29.0
+   }
+  },
+  {
+   "sid": 220,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.677,
+   "transcription_pc_F1": 0.73,
+   "refine": {
+    "shift_ms": -36.0,
+    "bar_phase": 1,
+    "phase_scores": [
+     0.444,
+     0.724,
+     0.406,
+     0.425
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.2437,
+    "CA_h": 0.5469,
+    "MA_E": 0.255,
+    "CA_E": 0.5781,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.507,
+    "level_by_D": "beg",
+    "notes_per_quarter": 1.371,
+    "p95_stretch_mm": 39.9,
+    "mean_fret": 2.8,
+    "chroma_cos": 0.716,
+    "chroma_cos_shifted4s": 0.501,
+    "tune_heard_F1": 0.247,
+    "pitch_classes_heard_F1": 0.371,
+    "seconds": 19.8
+   }
+  },
+  {
+   "sid": 400,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.688,
+   "transcription_pc_F1": 0.748,
+   "refine": {
+    "shift_ms": -45.3,
+    "bar_phase": 1,
+    "phase_scores": [
+     0.471,
+     0.724,
+     0.32,
+     0.485
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.4049,
+    "CA_h": 0.7634,
+    "MA_E": 0.4058,
+    "CA_E": 0.7109,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.54,
+    "level_by_D": "beg",
+    "notes_per_quarter": 2.953,
+    "p95_stretch_mm": 40.0,
+    "mean_fret": 3.05,
+    "chroma_cos": 0.737,
+    "chroma_cos_shifted4s": 0.522,
+    "tune_heard_F1": 0.352,
+    "pitch_classes_heard_F1": 0.441,
+    "seconds": 41.5
+   }
+  },
+  {
+   "sid": 450,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.699,
+   "transcription_pc_F1": 0.737,
+   "refine": {
+    "shift_ms": -28.1,
+    "bar_phase": 0,
+    "phase_scores": [
+     0.568,
+     0.547,
+     0.444,
+     0.441
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.6598,
+    "CA_h": 0.8359,
+    "MA_E": 0.6122,
+    "CA_E": 0.8125,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.433,
+    "level_by_D": "beg",
+    "notes_per_quarter": 2.971,
+    "p95_stretch_mm": 32.5,
+    "mean_fret": 2.73,
+    "chroma_cos": 0.785,
+    "chroma_cos_shifted4s": 0.465,
+    "tune_heard_F1": 0.415,
+    "pitch_classes_heard_F1": 0.538,
+    "seconds": 31.4
+   }
+  },
+  {
+   "sid": 630,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.723,
+   "transcription_pc_F1": 0.813,
+   "refine": {
+    "shift_ms": -38.8,
+    "bar_phase": 1,
+    "phase_scores": [
+     0.414,
+     0.692,
+     0.406,
+     0.488
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.3119,
+    "CA_h": 0.6927,
+    "MA_E": 0.4222,
+    "CA_E": 0.6641,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.713,
+    "level_by_D": "int",
+    "notes_per_quarter": 3.22,
+    "p95_stretch_mm": 59.6,
+    "mean_fret": 2.87,
+    "chroma_cos": 0.76,
+    "chroma_cos_shifted4s": 0.56,
+    "tune_heard_F1": 0.406,
+    "pitch_classes_heard_F1": 0.457,
+    "seconds": 35.0
+   }
+  },
+  {
+   "sid": 330,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.661,
+   "transcription_pc_F1": 0.712,
+   "refine": {
+    "shift_ms": -40.3,
+    "bar_phase": 1,
+    "phase_scores": [
+     0.537,
+     0.772,
+     0.413,
+     0.278
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.531,
+    "CA_h": 0.6094,
+    "MA_E": 0.3862,
+    "CA_E": 0.6016,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.522,
+    "level_by_D": "beg",
+    "notes_per_quarter": 3.076,
+    "p95_stretch_mm": 65.8,
+    "mean_fret": 2.4,
+    "chroma_cos": 0.724,
+    "chroma_cos_shifted4s": 0.489,
+    "tune_heard_F1": 0.3,
+    "pitch_classes_heard_F1": 0.483,
+    "seconds": 29.2
+   }
+  },
+  {
+   "sid": 540,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.683,
+   "transcription_pc_F1": 0.778,
+   "refine": {
+    "shift_ms": -34.3,
+    "bar_phase": 1,
+    "phase_scores": [
+     0.39,
+     0.813,
+     0.243,
+     0.555
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.6998,
+    "CA_h": 0.8281,
+    "MA_E": 0.6336,
+    "CA_E": 0.8359,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.573,
+    "level_by_D": "int",
+    "notes_per_quarter": 2.128,
+    "p95_stretch_mm": 66.9,
+    "mean_fret": 2.31,
+    "chroma_cos": 0.769,
+    "chroma_cos_shifted4s": 0.513,
+    "tune_heard_F1": 0.382,
+    "pitch_classes_heard_F1": 0.492,
+    "seconds": 25.1
+   }
+  },
+  {
+   "sid": 150,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.659,
+   "transcription_pc_F1": 0.727,
+   "refine": {
+    "shift_ms": -35.5,
+    "bar_phase": 1,
+    "phase_scores": [
+     0.511,
+     0.639,
+     0.406,
+     0.444
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.6644,
+    "CA_h": 0.8125,
+    "MA_E": 0.5934,
+    "CA_E": 0.8359,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.546,
+    "level_by_D": "int",
+    "notes_per_quarter": 2.427,
+    "p95_stretch_mm": 59.6,
+    "mean_fret": 2.6,
+    "chroma_cos": 0.746,
+    "chroma_cos_shifted4s": 0.569,
+    "tune_heard_F1": 0.416,
+    "pitch_classes_heard_F1": 0.469,
+    "seconds": 35.1
+   }
+  },
+  {
+   "sid": 720,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.731,
+   "transcription_pc_F1": 0.774,
+   "refine": {
+    "shift_ms": -31.6,
+    "bar_phase": 3,
+    "phase_scores": [
+     0.409,
+     0.595,
+     0.398,
+     0.598
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.5353,
+    "CA_h": 0.7292,
+    "MA_E": 0.4083,
+    "CA_E": 0.7266,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.615,
+    "level_by_D": "int",
+    "notes_per_quarter": 2.449,
+    "p95_stretch_mm": 66.9,
+    "mean_fret": 2.69,
+    "chroma_cos": 0.726,
+    "chroma_cos_shifted4s": 0.558,
+    "tune_heard_F1": 0.313,
+    "pitch_classes_heard_F1": 0.454,
+    "seconds": 26.3
+   }
+  },
+  {
+   "sid": 100,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.602,
+   "transcription_pc_F1": 0.654,
+   "refine": {
+    "shift_ms": -28.9,
+    "bar_phase": 3,
+    "phase_scores": [
+     0.322,
+     0.452,
+     0.459,
+     0.768
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.6289,
+    "CA_h": 0.6562,
+    "MA_E": 0.4727,
+    "CA_E": 0.6328,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.441,
+    "level_by_D": "beg",
+    "notes_per_quarter": 1.959,
+    "p95_stretch_mm": 32.5,
+    "mean_fret": 2.46,
+    "chroma_cos": 0.688,
+    "chroma_cos_shifted4s": 0.549,
+    "tune_heard_F1": 0.281,
+    "pitch_classes_heard_F1": 0.43,
+    "seconds": 32.7
+   }
+  },
+  {
+   "sid": 410,
+   "tempo": 100.0,
+   "bars": 32,
+   "transcription_note_F1": 0.663,
+   "transcription_pc_F1": 0.724,
+   "refine": {
+    "shift_ms": -28.1,
+    "bar_phase": 2,
+    "phase_scores": [
+     0.315,
+     0.498,
+     0.72,
+     0.467
+    ]
+   },
+   "tracked_tempo": 99.4,
+   "audio_refine": {
+    "MA_h": 0.7352,
+    "CA_h": 0.6406,
+    "MA_E": 0.6479,
+    "CA_E": 0.6406,
+    "windows": 8,
+    "playable_share": 1.0,
+    "D": 0.6,
+    "level_by_D": "int",
+    "notes_per_quarter": 1.93,
+    "p95_stretch_mm": 50.8,
+    "mean_fret": 3.02,
+    "chroma_cos": 0.694,
+    "chroma_cos_shifted4s": 0.601,
+    "tune_heard_F1": 0.384,
+    "pitch_classes_heard_F1": 0.459,
+    "seconds": 31.7
+   }
+  }
+ ]
+}

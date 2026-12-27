@@ -1,0 +1,38 @@
+{
+ "E": {
+  "in_mel_per_beat": 1.611,
+  "in_mel_pitch": 72.4,
+  "in_onset_cover": 0.665,
+  "in_piano_above_mel": 0.085,
+  "out_notes_per_beat": 2.605,
+  "out_onsets_per_beat": 2.243,
+  "out_onsets_on_melody": 0.651,
+  "out_mean_pitch": 61.04,
+  "out_pcs_per_beat": 0.155,
+  "out_top_is_melody_pc": 0.971
+ },
+ "L": {
+  "in_mel_per_beat": 1.258,
+  "in_mel_pitch": 69.0,
+  "in_onset_cover": 0.513,
+  "in_piano_above_mel": 0.301,
+  "out_notes_per_beat": 2.14,
+  "out_onsets_per_beat": 1.836,
+  "out_onsets_on_melody": 0.558,
+  "out_mean_pitch": 59.56,
+  "out_pcs_per_beat": 0.118,
+  "out_top_is_melody_pc": NaN
+ },
+ "H": {
+  "in_mel_per_beat": 1.263,
+  "in_mel_pitch": 71.452,
+  "in_onset_cover": 0.528,
+  "in_piano_above_mel": 0.301,
+  "out_notes_per_beat": 2.159,
+  "out_onsets_per_beat": 1.824,
+  "out_onsets_on_melody": 0.594,
+  "out_mean_pitch": 60.904,
+  "out_pcs_per_beat": 0.119,
+  "out_top_is_melody_pc": 0.96
+ }
+}

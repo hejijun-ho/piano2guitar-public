@@ -1,0 +1,141 @@
+{
+ "clips": {
+  "ae5fad96d80f": {
+   "sid": 520,
+   "system": "ours2",
+   "role": "mos"
+  },
+  "18b064a29320": {
+   "sid": 520,
+   "system": "ours_audio2",
+   "role": "mos"
+  },
+  "2bfcc8d86ddd": {
+   "sid": 520,
+   "system": "piano",
+   "role": "mos",
+   "round1_clip": true
+  },
+  "df210d1c4d77": {
+   "sid": 520,
+   "system": "b2",
+   "role": "mos",
+   "round1_clip": true
+  },
+  "41acfd9a002d": {
+   "sid": 540,
+   "system": "ours2",
+   "role": "mos"
+  },
+  "a8a3045c219a": {
+   "sid": 540,
+   "system": "ours_audio2",
+   "role": "mos"
+  },
+  "13bf9fbd2919": {
+   "sid": 540,
+   "system": "piano",
+   "role": "mos",
+   "round1_clip": true
+  },
+  "0d208f956998": {
+   "sid": 540,
+   "system": "b2",
+   "role": "mos",
+   "round1_clip": true
+  },
+  "151109c2a3d9": {
+   "sid": 570,
+   "system": "ours2",
+   "role": "mos"
+  },
+  "d52dd859a689": {
+   "sid": 570,
+   "system": "ours_audio2",
+   "role": "mos"
+  },
+  "647c5954fa48": {
+   "sid": 570,
+   "system": "piano",
+   "role": "mos",
+   "round1_clip": true
+  },
+  "046ea59764fc": {
+   "sid": 570,
+   "system": "b2",
+   "role": "mos",
+   "round1_clip": true
+  },
+  "15fac2f28fb6": {
+   "sid": 710,
+   "system": "ours2",
+   "role": "mos"
+  },
+  "27e9b8ae1cd5": {
+   "sid": 710,
+   "system": "ours_audio2",
+   "role": "mos"
+  },
+  "1b4a3a1e2cf1": {
+   "sid": 710,
+   "system": "piano",
+   "role": "mos",
+   "round1_clip": true
+  },
+  "041aa13298ca": {
+   "sid": 710,
+   "system": "b2",
+   "role": "mos",
+   "round1_clip": true
+  },
+  "40f920e04a4c": {
+   "sid": 780,
+   "system": "ours2",
+   "role": "mos"
+  },
+  "d13a2f8728ea": {
+   "sid": 780,
+   "system": "ours_audio2",
+   "role": "mos"
+  },
+  "e862b970b489": {
+   "sid": 780,
+   "system": "piano",
+   "role": "mos",
+   "round1_clip": true
+  },
+  "580dbb8dd593": {
+   "sid": 780,
+   "system": "b2",
+   "role": "mos",
+   "round1_clip": true
+  }
+ },
+ "songs": [
+  {
+   "sid": 520,
+   "role": "mos",
+   "tempo": 100.0
+  },
+  {
+   "sid": 540,
+   "role": "mos",
+   "tempo": 100.0
+  },
+  {
+   "sid": 570,
+   "role": "mos",
+   "tempo": 100.0
+  },
+  {
+   "sid": 710,
+   "role": "mos",
+   "tempo": 100.0
+  },
+  {
+   "sid": 780,
+   "role": "mos",
+   "tempo": 100.0
+  }
+ ]
+}

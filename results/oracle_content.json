@@ -1,0 +1,37 @@
+{
+ "n_segments": 200,
+ "G": 4,
+ "E_vs_human": {
+  "melody_F1": 0.655,
+  "chord_root": 0.922,
+  "chord_full": 0.788
+ },
+ "E": {
+  "MA_E": 0.944,
+  "MA_human": 0.632,
+  "CA_E": 0.692,
+  "CA_human": 0.674,
+  "PR": 1.0
+ },
+ "Hmel": {
+  "MA_E": 0.613,
+  "MA_human": 0.859,
+  "CA_E": 0.649,
+  "CA_human": 0.608,
+  "PR": 1.0
+ },
+ "Hchord": {
+  "MA_E": 0.944,
+  "MA_human": 0.63,
+  "CA_E": 0.64,
+  "CA_human": 0.719,
+  "PR": 1.0
+ },
+ "H": {
+  "MA_E": 0.614,
+  "MA_human": 0.861,
+  "CA_E": 0.608,
+  "CA_human": 0.652,
+  "PR": 1.0
+ }
+}

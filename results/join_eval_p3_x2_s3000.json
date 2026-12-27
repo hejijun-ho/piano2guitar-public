@@ -1,0 +1,36 @@
+{
+ "n_songs": 40,
+ "n_segments": 886,
+ "G": 4,
+ "cond": {},
+ "gaps_real": {
+  "big_jump_join": 0.0183,
+  "big_jump_within": 0.0149,
+  "fast_join": 0.0,
+  "fast_within": 0.0029,
+  "feasible": 0.9925,
+  "move_mm_join": 17.2985,
+  "move_mm_within": 15.9882,
+  "n_joins": 15.7586
+ },
+ "gaps_real_pieces": 29,
+ "ctx_join_oct1": {
+  "CA": 0.8573,
+  "CC": 0.9672,
+  "D": 0.6218,
+  "MA": 0.9532,
+  "base": 0.9079,
+  "big_jump_join": 0.009,
+  "big_jump_within": 0.0122,
+  "capo_changes": 0.0,
+  "fast_join": 0.0039,
+  "fast_within": 0.0092,
+  "feasible": 1.0,
+  "gate": 1.0,
+  "move_mm_join": 14.3587,
+  "move_mm_within": 14.7363,
+  "n_joins": 21.65,
+  "octave_jump_join": 0.253,
+  "octave_jump_within": 0.2259
+ }
+}

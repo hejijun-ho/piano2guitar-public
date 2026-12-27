@@ -1,0 +1,233 @@
+{
+ "level": "beginner",
+ "level_params": {
+  "sd": 0.06,
+  "jit": 0.04,
+  "p_pause": 0.15
+ },
+ "ckpt": "runs/tmeldq5_llc/best.pt",
+ "songs": [
+  {
+   "sid": 330,
+   "bars": [
+    33,
+    45
+   ],
+   "steady_sec": 28.8,
+   "beg_sec": 28.6,
+   "midi_old": {
+    "MA_h": 0.465,
+    "CA_h": 0.729,
+    "tempo": 100.0,
+    "frontend": "nominal",
+    "nom_fit": 0.525
+   },
+   "midi_new": {
+    "MA_h": 0.521,
+    "CA_h": 0.833,
+    "tempo": 104.0,
+    "frontend": "pm2s_fix",
+    "nom_fit": 0.525
+   },
+   "audio_old": {
+    "MA_h": 0.462,
+    "CA_h": 0.792,
+    "tempo": 197.0,
+    "frontend": "track_refine_smooth",
+    "nom_fit": null
+   },
+   "audio_new": {
+    "MA_h": 0.482,
+    "CA_h": 0.792,
+    "tempo": 107.1,
+    "frontend": "beatthis_fix",
+    "nom_fit": null
+   }
+  },
+  {
+   "sid": 210,
+   "bars": [
+    62,
+    74
+   ],
+   "steady_sec": 28.8,
+   "beg_sec": 30.3,
+   "midi_old": {
+    "MA_h": 0.551,
+    "CA_h": 0.604,
+    "tempo": 100.0,
+    "frontend": "nominal",
+    "nom_fit": 0.5116
+   },
+   "midi_new": {
+    "MA_h": 0.699,
+    "CA_h": 0.667,
+    "tempo": 114.0,
+    "frontend": "pm2s_fix",
+    "nom_fit": 0.5116
+   },
+   "audio_old": {
+    "MA_h": 0.467,
+    "CA_h": 0.542,
+    "tempo": 96.4,
+    "frontend": "track_refine_smooth",
+    "nom_fit": null
+   },
+   "audio_new": {
+    "MA_h": 0.458,
+    "CA_h": 0.708,
+    "tempo": 103.4,
+    "frontend": "beatthis_fix",
+    "nom_fit": null
+   }
+  },
+  {
+   "sid": 220,
+   "bars": [
+    20,
+    32
+   ],
+   "steady_sec": 28.8,
+   "beg_sec": 31.4,
+   "midi_old": {
+    "MA_h": 0.262,
+    "CA_h": 0.542,
+    "tempo": 100.0,
+    "frontend": "nominal",
+    "nom_fit": 0.4479
+   },
+   "midi_new": {
+    "MA_h": 0.148,
+    "CA_h": 0.542,
+    "tempo": 104.9,
+    "frontend": "pm2s_fix",
+    "nom_fit": 0.4479
+   },
+   "audio_old": {
+    "MA_h": 0.149,
+    "CA_h": 0.562,
+    "tempo": 185.1,
+    "frontend": "track_refine_smooth",
+    "nom_fit": null
+   },
+   "audio_new": {
+    "MA_h": 0.118,
+    "CA_h": 0.583,
+    "tempo": 112.1,
+    "frontend": "beatthis_fix",
+    "nom_fit": null
+   }
+  },
+  {
+   "sid": 520,
+   "bars": [
+    12,
+    24
+   ],
+   "steady_sec": 28.8,
+   "beg_sec": 32.0,
+   "midi_old": {
+    "MA_h": 0.512,
+    "CA_h": 0.729,
+    "tempo": 100.0,
+    "frontend": "nominal",
+    "nom_fit": 0.5506
+   },
+   "midi_new": {
+    "MA_h": 0.499,
+    "CA_h": 0.812,
+    "tempo": 122.9,
+    "frontend": "pm2s_fix",
+    "nom_fit": 0.5506
+   },
+   "audio_old": {
+    "MA_h": 0.288,
+    "CA_h": 0.729,
+    "tempo": 120.3,
+    "frontend": "track_refine_smooth",
+    "nom_fit": null
+   },
+   "audio_new": {
+    "MA_h": 0.345,
+    "CA_h": 0.625,
+    "tempo": 87.0,
+    "frontend": "beatthis_fix",
+    "nom_fit": null
+   }
+  },
+  {
+   "sid": 640,
+   "bars": [
+    29,
+    41
+   ],
+   "steady_sec": 28.8,
+   "beg_sec": 28.6,
+   "midi_old": {
+    "MA_h": 0.375,
+    "CA_h": 0.747,
+    "tempo": 100.0,
+    "frontend": "nominal",
+    "nom_fit": 0.4372
+   },
+   "midi_new": {
+    "MA_h": 0.288,
+    "CA_h": 0.792,
+    "tempo": 107.4,
+    "frontend": "pm2s_fix",
+    "nom_fit": 0.4372
+   },
+   "audio_old": {
+    "MA_h": 0.24,
+    "CA_h": 0.792,
+    "tempo": 102.9,
+    "frontend": "track_refine_smooth",
+    "nom_fit": null
+   },
+   "audio_new": {
+    "MA_h": 0.32,
+    "CA_h": 0.792,
+    "tempo": 100.0,
+    "frontend": "beatthis_fix",
+    "nom_fit": null
+   }
+  },
+  {
+   "sid": 170,
+   "bars": [
+    9,
+    21
+   ],
+   "steady_sec": 28.8,
+   "beg_sec": 29.2,
+   "midi_old": {
+    "MA_h": 0.344,
+    "CA_h": 0.521,
+    "tempo": 100.0,
+    "frontend": "nominal",
+    "nom_fit": 0.5341
+   },
+   "midi_new": {
+    "MA_h": 0.405,
+    "CA_h": 0.604,
+    "tempo": 119.4,
+    "frontend": "pm2s_fix",
+    "nom_fit": 0.5341
+   },
+   "audio_old": {
+    "MA_h": 0.283,
+    "CA_h": 0.396,
+    "tempo": 187.7,
+    "frontend": "track_refine_smooth",
+    "nom_fit": null
+   },
+   "audio_new": {
+    "MA_h": 0.325,
+    "CA_h": 0.479,
+    "tempo": 93.8,
+    "frontend": "beatthis_fix",
+    "nom_fit": null
+   }
+  }
+ ]
+}

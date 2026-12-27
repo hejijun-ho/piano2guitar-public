@@ -1,0 +1,58 @@
+{
+ "n_segments": 200,
+ "G": 4,
+ "E_vs_human": {
+  "melody_F1": 0.655,
+  "chord_root": 0.922,
+  "chord_full": 0.788
+ },
+ "Lc_vs_human": {
+  "chord_root": 0.946,
+  "chord_full": 0.865
+ },
+ "E": {
+  "MA_E": 0.984,
+  "MA_human": 0.65,
+  "MAc_human": 0.798,
+  "CA_E": 0.93,
+  "CA_human": 0.763,
+  "PR": 1.0,
+  "npb": 3.981
+ },
+ "Hmel": {
+  "MA_E": 0.637,
+  "MA_human": 0.928,
+  "MAc_human": 0.972,
+  "CA_E": 0.866,
+  "CA_human": 0.725,
+  "PR": 1.0,
+  "npb": 3.252
+ },
+ "Hchord": {
+  "MA_E": 0.979,
+  "MA_human": 0.646,
+  "MAc_human": 0.792,
+  "CA_E": 0.763,
+  "CA_human": 0.923,
+  "PR": 1.0,
+  "npb": 3.908
+ },
+ "H": {
+  "MA_E": 0.627,
+  "MA_human": 0.914,
+  "MAc_human": 0.956,
+  "CA_E": 0.722,
+  "CA_human": 0.841,
+  "PR": 1.0,
+  "npb": 3.219
+ },
+ "Lc": {
+  "MA_E": 0.982,
+  "MA_human": 0.647,
+  "MAc_human": 0.795,
+  "CA_E": 0.808,
+  "CA_human": 0.826,
+  "PR": 1.0,
+  "npb": 3.892
+ }
+}
