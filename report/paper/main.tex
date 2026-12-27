@@ -83,6 +83,8 @@ We avoid paired data. The key observation is that a piano piece and a guitar tab
 
 Figure~\ref{fig:method} shows the whole system. The input is a piano piece $x$ and a user condition $k$; the output is a tab $y$, a sequence of (string, fret, onset, duration) events.
 
+\textbf{Task and scope.} \emph{Input:} a solo-piano piece as MIDI or as an audio recording (transcribed first). \emph{Output:} one playable tab for one six-string guitar in standard tuning (optional capo 0--7), exported as MusicXML tablature and MIDI. \emph{Kept from the piano:} the melody and one chord per beat. \emph{Controllable:} difficulty level and hand limits (span, barre, highest fret). \emph{Data:} no paired piano--guitar data is used at any stage; the only guitar data are GAPS classical-guitar tabs and the only piano data are POP909 pop songs. \emph{Out of scope:} playing techniques beyond fretted and open notes (bends, slides, strumming, dynamics), right-hand fingering, other tunings, audio with voice or other instruments, and validation by guitarists. Appendix~\ref{app:scope} gives the exact limits.
+
 \subsection{Shared Content Representation}
 The content extractor $E$ maps a tab or a piano segment to (i)~a monophonic melody and (ii)~one chord label per beat (root and quality). For guitar tabs, $E$ is a rule system: a sustain-aware skyline and template matching on a duration-weighted pitch-class histogram with Viterbi smoothing (root 91.5\,\%, full quality 79.0\,\% on POP909 test beats). For piano input at training and inference time we replace the rules by two small learned models trained on POP909's human annotations: a Transformer note classifier for the melody (note F1 .801 vs.\ .589 for the skyline) and a bidirectional Transformer chord recogniser (79.0\,\% $\to$ 84.9\,\% beat accuracy).
 
@@ -325,7 +327,7 @@ Without any paired data, a Transformer pre-trained to reconstruct guitar tabs an
 
 \textbf{Code and demos.} Code and run queues: \url{https://github.com/hejijun-ho/piano2guitar-public}. Audio demos (piano source vs.\ outputs): \url{https://scf1030.asuscomm.com:18082/demo/}.
 
-\section{Additional Details}\label{app:details}
+\section{Additional Details}\label{sec:details}
 
 \textbf{Difficulty score.} $D = \bar s/s_\text{max} + 0.5\min(v_{95}/v_\text{free}, 3) + \bar h + \text{barre rate}$, with $\bar s$ the mean hand span, $v_{95}$ the 95th-percentile hand speed and $\bar h$ the mean hand position relative to fret 12, all from the optimal fingering; the 0.5 and the cap 3 were not tuned. The level bands used for CSR are the thirds of $D$ over GAPS tabs (boundaries .54 and .83).
 
@@ -353,5 +355,29 @@ An AI coding assistant was used to help write and debug code, run and log experi
 
 \smallskip\noindent\emph{Work by team members referred to in the text:} the independent end-to-end replication with annotated inputs (\secref{sec:e2e}), the voicing reward idea, and the seam-metric boundary bug report, all by S.-W. He.
 \end{CJK*}
+
+\section{Task Scope in Detail}\label{app:scope}
+\textbf{Handled.} Piano MIDI of any genre (evaluated on pop) or a solo-piano recording, transcribed by Basic Pitch. Meters with numerator up to 15 and denominator 2, 4, 8 or 16; bars up to 8 quarter notes. Songs of any length, arranged in 4-bar segments. Output on a 1/12-beat grid, 17 duration classes, frets 0--24, capo 0--7, at most one note per string and six per onset. Chords: 12 roots $\times$ 11 qualities (major, minor, diminished, augmented, dominant 7th, major 7th, minor 7th, diminished 7th, half-diminished 7th, sus2, sus4) plus no-chord. Conditions: difficulty beginner / intermediate / advanced, hand span 60--120\,mm, barre allowed or not, highest fret 5--19, each optional.
+
+\textbf{Not handled.} Paired supervision (no piano--guitar pairs exist at scale, so the model never imitates a human arrangement of the same piece); expressive techniques (bends, slides, hammer-ons, harmonics, vibrato), strumming patterns and dynamics; right-hand (plucking) fingering; alternate tunings in the output; audio with singing, drums or other instruments; tempo changes inside a song for audio input beyond what the beat tracker follows; long-range form beyond the previous-bar context and seam search; playability judged by guitarists.
+
+\section{Token Format and Constrained Decoding}\label{app:tokens}
+One vocabulary of 593 tokens: special tokens, condition tokens (difficulty 4, span 7, barre 3, highest fret 7 values, each with ``any''), time signature, onset position (96 per bar), duration (17 classes), chord (133), piano pitch (MIDI 21--108), capo (8), string--fret pairs (6 strings $\times$ 25 frets), and 11 tokens of optional inputs not used by the final system. A sequence is \texttt{<bos>} conditions \texttt{<content>} \{bar, time signature, (position, chord, melody pitch, duration)*\}* [previous-bar context] \texttt{<tab>} capo \{bar, (position, (string--fret, duration)+)*\}* \texttt{<eos>}.
+
+The decoder mask allows, at each step, only tokens that keep the sequence well-formed: one capo token first, then bars in order, onset positions increasing within a bar and inside its length, and the notes of one onset ordered strictly from low to high string, which forbids two notes on one string. Under a hand condition it also removes string--fret tokens whose fret exceeds the limit, whose fretted span with the notes already chosen at the onset exceeds the span limit (in mm), or that would need more than four fingers (a barre counts as one finger when allowed). The same mask is used for the GRPO log-probabilities (\secref{sec:method}).
+
+\section{Learned Piano Extractors}\label{app:extractors}
+\textbf{Melody.} A Transformer encoder classifies every note of a 4-bar window as melody or not, trained on the POP909 human melody track (training split). Per-note features: pitch, bar, position in bar, duration class, number of notes at the onset, rank from the top at the onset, number of sustained notes above it, and whether the skyline would pick it. At most one note per onset is kept, the most probable one above probability .08 (chosen on the development split).
+
+\textbf{Chords.} A bidirectional Transformer (width 256, 6 layers, 8 heads) over beats; per-beat input: duration-weighted pitch-class mass, bass pitch class, onset pitch classes, top-note pitch class and beat position. It predicts one of the 133 chord classes; training uses all 12 transpositions, and a chord-change penalty (tuned on development) smooths the output.
+
+\section{Simulated Unsteady Timing}\label{app:unsteady}
+The log tempo follows an AR(1) process (coefficient .9) with innovation s.d. $\sigma$, clipped to $\pm\ln 1.3$; each note gets Gaussian onset jitter of s.d. $j$; before a bar line a pause of .25--1 beat occurs with probability $p$. Levels ($\sigma$, $j$, $p$): clean (0, 0, 0), slight (.015, 10\,ms, 0), mild (.03, 20\,ms, 0), beginner (.06, 40\,ms, .15). These values are illustrative, not measured on real learners.
+
+\section{Piano Reduction Rules}\label{app:reduce}
+Pitches are never changed. \emph{outer}: at each onset (1/12-beat grid) keep only the highest and the lowest note. \emph{beg}: as outer, but the low line only on integer beats, the top line only notes that are the highest sounding note at their onset, and notes shorter than a 16th that are not the top note are dropped. \emph{sparse}: as beg, with the low line only on beats 1 and 3 of a 4/4 bar and the top line merged to an 8th grid (first note of each 8th kept). These rules are design choices, not tuned.
+
+\section{Reproducibility}\label{app:repro}
+Code: \url{https://github.com/hejijun-ho/piano2guitar-public}. Data are downloaded by \texttt{scripts/download\_data.py} (GAPS, POP909-CL, Fretwork) and windowed by \texttt{scripts/build\_data.py}; Stage~1 is \texttt{scripts/train\_stage1.py}, Stages~2--3 \texttt{scripts/train\_grpo.py}; a whole song is arranged by \texttt{scripts/arrange.py -{}-midi song.mid -{}-out out/song} (optional \texttt{-{}-diff}, \texttt{-{}-span}, \texttt{-{}-barre}, \texttt{-{}-maxfret}). Model names map to run names as listed in \secref{sec:setup}. Audio demos: \url{https://scf1030.asuscomm.com:18082/demo/}.
 
 \end{document}
