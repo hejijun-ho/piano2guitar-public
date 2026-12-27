@@ -58,7 +58,7 @@ Guitarists often want to play songs that exist only as piano scores or recording
 
 We avoid paired data. The key observation is that a piano piece and a guitar tab can both be reduced to the same \emph{content}: a melody line and one chord label per beat. A model that has learned \emph{content $\to$ guitar tab} on guitar data alone can therefore be applied to piano content. The gap between guitar content and piano content, and the need to follow user conditions, are then closed with reinforcement learning against rule rewards that compare the generated tab to the piano.
 
-\textbf{Contributions.} (1)~A three-stage recipe (self-supervised reconstruction, rule-rewarded GRPO, listener-derived reward) for conditional piano-to-guitar arrangement with no paired data, released as code and checkpoints. (2)~An evaluation on symbolic and audio input against two rule baselines, with objective metrics, ablations of every stage, and two listening tests. (3)~Findings that transfer beyond this task: a stability fix for long GRPO runs with constrained decoding; evidence that the input front end, not the arranger, bounds end-to-end quality; and the observation that a reward fitted to listener ratings moved outputs and ratings in the predicted direction, while objective metrics alone did not.
+\textbf{Contributions.} (1)~A three-stage recipe (self-supervised reconstruction, rule-rewarded GRPO, listener-derived reward) for conditional piano-to-guitar arrangement with no paired data, released as code. (2)~An evaluation on symbolic and audio input against two rule baselines, with objective metrics, ablations of every stage, and two listening tests. (3)~Findings that transfer beyond this task: a stability fix for long GRPO runs with constrained decoding; evidence that the input front end, not the arranger, bounds end-to-end quality; and the observation that a reward fitted to listener ratings moved outputs and ratings in the predicted direction, while objective metrics alone did not.
 
 \begin{figure*}[t]
   \centering
@@ -99,7 +99,7 @@ where $R_\text{mel}$ is the strict F1 between the tab's melody and the piano mel
 \textbf{Log-probabilities over legal tokens.} Long runs first collapsed after about 1,700 steps in every configuration. Constrained decoding never emits grammar-illegal tokens, but the policy log-probability was computed over the full vocabulary, so probability mass on illegal tokens drifted unchecked until gradients exploded. Renormalising the policy distribution over the legal tokens at each step (the same mask used for sampling) removed the collapse (\secref{sec:stability}).
 
 \subsection{Stage 3: Reward from a Listening Test}
-Round~1 of our listening test (\secref{sec:listening}) showed listeners preferred the rule baseline B2. Regressing the overall rating on clip features, the rating rose with how often the melody is the top note and fell with the number of notes ($\text{overall} \approx 2.88 + 1.65\,\text{F1}_\text{top} - 0.008\,n_\text{notes}$). We add three terms to \eqnref{eq:reward}: the share of melody notes that are the highest sounding note, the share of onsets on source onsets, and a hinge penalty on notes per beat above 3.4 (B2's density), so that only excess density is penalised; the chord weight is raised to 1.5 so that chord tones are not deleted. We train 600 further steps from the Stage~2 model and keep the best development checkpoint (\texttt{llc\_lis3}).
+Round~1 of our listening test (\secref{sec:listening}) showed listeners preferred the rule baseline B2. Regressing the overall rating on clip features, the rating rose with how often the melody is the top note and fell with the number of notes ($\text{overall} \approx 2.88 + 1.65\,\text{F1}_\text{top} - 0.008\,n_\text{notes}$). We add three terms to \eqnref{eq:reward}: the share of melody notes that are the highest sounding note, the share of onsets on source onsets, and a hinge penalty on notes per beat above 3.4 (B2's density), so that only excess density is penalised; the chord weight is raised to 1.5 so that chord tones are not deleted. We train 600 further steps from Stage~2-D (\secref{sec:setup}) and keep the best development checkpoint (Stage~3).
 
 \subsection{Whole Songs and Audio}
 A song is cut into 4-bar segments; each segment is generated with the previous bar as context, and a beam search (2 beams $\times$ 8 candidates) picks candidates by reward plus a seam score that penalises hand movement and melody octave jumps across segment boundaries. For audio, Basic Pitch~\cite{bittner2022basicpitch} transcribes the piano; beats come from a tracker followed by our \texttt{fix\_beats} step (one metrical level, gaps filled, phase aligned to bass onsets, downbeat chosen where most bass notes and chord changes fall). For MIDI played without a click, a steadiness test (share of onsets within .06 beats of the file's own 16th grid; threshold .657, set on the development split) switches from the file tempo to PM2S~\cite{liu2022pm2s} beat tracking.
@@ -107,9 +107,11 @@ A song is cut into 4-bar segments; each segment is generated with the previous b
 % =====================================================================
 \section{Experimental Setup}\label{sec:setup}
 
-\textbf{Data.} Stage~1: GAPS~\cite{riley2024gaps} tabs (official test split held out; every 14th training piece for validation). Stage~2: POP909~\cite{wang2020pop909}, songs with $\text{id} \bmod 10 = 0$ for test, $=5$ for development (reward weights, checkpoint selection), the rest for training. No paired data is used anywhere.
+\textbf{Data.} Stage~1: GAPS~\cite{riley2024gaps} tabs (official test split held out; every 14th training piece for validation). Stage~2: POP909~\cite{wang2020pop909} in its POP909-CL release (processed MIDI with bar lines and expert chord labels; 909 pop songs), songs with $\text{id} \bmod 10 = 0$ for test, $=5$ for development (reward weights, checkpoint selection), the rest for training. No paired data is used anywhere.
 
-\textbf{Baselines.} \emph{B1} keeps the melody, adds the lowest piano note as bass, and finds an optimal fingering with our hand model. \emph{B2} replaces the bass by a Fretwork chord shape of the piano's chord under the melody; it is the strongest rule system we built. \emph{Stage~1 only} is our model before RL.
+\textbf{Data pipeline.} GAPS MusicXML scores are converted to tabs (string, fret, onset, duration), cut into 4-bar windows, passed through $E$ to obtain the content, and tokenized; the hand model is calibrated on the same tabs. POP909-CL songs are read as one piano part (melody, bridge and accompaniment tracks merged), bar lines are taken from the meter annotations, and the songs are cut into 4-bar segments; the melody and chords given to the model come from $E$ or the learned extractors, and the human labels are used only for evaluation and for training the learned extractors.
+
+\textbf{Baselines.} \emph{B1} keeps the melody, adds the lowest piano note as bass, and finds an optimal fingering with our hand model. \emph{B2} replaces the bass by a standard guitar chord shape of the piano's chord, taken from the public Fretwork chord-shape dataset, under the melody; it is the strongest rule system we built. \emph{Stage~1 only} is our model before RL.
 
 \textbf{Metrics.} MA: strict melody F1 between the tab's melody and the piano melody given to the model. CA: share of beats whose tab notes are recognised as the piano chord. CC: chord-tone coverage. CSR: share of outputs inside the requested difficulty band (1000 samples per level). Idiom distance: distance of texture statistics from real GAPS tabs (lower is better). End to end, MA$_h$/CA$_h$ score the full pipeline against POP909's human melody and chord annotations.
 
@@ -117,7 +119,9 @@ A song is cut into 4-bar segments; each segment is generated with the previous b
 
 \textbf{Listening tests.} 20-second clips rendered with the same guitar SoundFont for every system. Ratings on a 1--5 scale for \emph{Faithfulness} to the piano (melody first), \emph{Harmonicity}, \emph{Naturalness} (would a guitarist arrange it this way) and \emph{Overall musicality}, following arrangement studies~\cite{zhao2023qa,wang2022audio2symbolic}; version order randomised per rater and song; an identical-clip pair as attention check. We report means with 95\,\% CIs and paired within-rater differences.
 
-\textbf{Implementation.} PyTorch; one RTX 5090 or 4090 per run; a 1500-step GRPO run takes about 2\,h. Learning rate $2\cdot10^{-6}$--$5\cdot10^{-6}$; KL weight .01. The released system is 8.8k GRPO steps (\texttt{mlp8k8}) followed by deployment-input training (\texttt{tmeldq5\_llc}) and Stage~3 (\texttt{llc\_lis3}).
+\textbf{Implementation.} PyTorch; one RTX 5090 or 4090 per run; a 1500-step GRPO run takes about 2\,h. Learning rate $2\cdot10^{-6}$--$5\cdot10^{-6}$; KL weight .01. 
+
+\textbf{Model names used below.} \emph{Stage~2}: 8.8k GRPO steps from Stage~1, with prompts from the rule extractor $E$. \emph{Stage~2-D} (``deployment'' Stage~2): further GRPO training in which, with probability .5 each, the prompt's melody and chords come from the learned piano extractors used at deployment instead of $E$; this is the default arranger and the best on objective metrics. \emph{Stage~3}: 600 steps from Stage~2-D with the listener terms. \emph{Stage~3+voicing}: the same with the voicing reward (\secref{sec:listening}). For reproducibility, the corresponding run names in the code repository are \texttt{mlp8k8}, \texttt{tmeldq5\_llc}, \texttt{llc\_lis3} and \texttt{llc\_lisv}.
 
 % =====================================================================
 \section{Results and Findings}\label{sec:results}
@@ -140,7 +144,7 @@ A song is cut into 4-bar segments; each segment is generated with the previous b
   \label{tab:main}
 \end{table}
 
-Table~\ref{tab:main} compares systems on the segment level. GRPO lifts the Stage~1 model on every metric (CA .282 $\to$ .895). The learned arranger beats B2 on harmony (+.077 CA) and on texture (idiom distance less than half of B2's), and it follows the difficulty request, which no rule system does: B2 is ``advanced'' regardless of the request. Beginner outputs thin out like human tabs. The ordering of difficulty levels also holds under measures we did not optimise (Song2Guitar's movement and finger limits, the Fretting-Transformer difficulty formula). After Stage~3, \texttt{llc\_lis3} keeps MA .980, CC .96 and CSR .94/.88/.98, at a cost in CA (.92 $\to$ .88, still above B2).
+Table~\ref{tab:main} compares systems on the segment level. GRPO lifts the Stage~1 model on every metric (CA .282 $\to$ .895). The learned arranger beats B2 on harmony (+.077 CA) and on texture (idiom distance less than half of B2's), and it follows the difficulty request, which no rule system does: B2 is ``advanced'' regardless of the request. Beginner outputs thin out like human tabs. The ordering of difficulty levels also holds under measures we did not optimise (Song2Guitar's movement and finger limits, the Fretting-Transformer difficulty formula). After Stage~3, the model keeps MA .980, CC .96 and CSR .94/.88/.98, at a cost in CA (.92 $\to$ .88, still above B2).
 
 \subsection{Each Stage Is Needed}\label{sec:ablation}
 Ablations of 800 GRPO steps from the same start and seed: \emph{GRPO from scratch} (no Stage~1) collapses to about four open-string notes per segment (MA .006): the rules are satisfied, the output is useless. \emph{Stage~1 without augmentation} never learns the difficulty condition (CSR .04/.12/.86). \emph{Without the difficulty reward}, advanced CSR drops to .37. \emph{Without constrained decoding}, 12\,\% of outputs break the tab grammar.
@@ -178,7 +182,7 @@ Table~\ref{tab:stability}: every full-vocabulary run collapsed after 1,600--1,70
     Audio, tracked beats                & .455 & .685 \\
     Audio, tracked beats + beat repair  & .489 & .854 \\
     \midrule
-    \multicolumn{3}{l}{\emph{Current pipeline (30 songs, \texttt{tmeldq5\_llc})}}\\
+    \multicolumn{3}{l}{\emph{Current pipeline (30 songs, Stage~2-D)}}\\
     MIDI                                 & .768 & .795 \\
     Audio                                & .573 & .800 \\
     Human-annotated melody + chords      & .92  & .82  \\
@@ -233,13 +237,13 @@ Table~\ref{tab:e2e} shows two findings. First, beat tracking errors on audio cos
     \legend{Round 1 (7 raters), Round 2 (4 raters)}
   \end{axis}
   \end{tikzpicture}
-  \caption{Overall rating with 95\,\% CI. Old = \ours{} after Stage~2 (\texttt{mlp8k8}); New = after Stage~3 (\texttt{llc\_lis3}); Voicing = \texttt{llc\_lisv}; Audio = from piano audio (old pipeline in round~1, current in round~2, 2 songs). Old and B2 clips are identical across rounds; the questions were reworded in round~2, so compare within a round.}
+  \caption{Overall rating with 95\,\% CI. Old = \ours{} after Stage~2; New = Stage~3; Voicing = Stage~3+voicing; Audio = from piano audio (old pipeline in round~1, current in round~2, 2 songs). Old and B2 clips are identical across rounds; the questions were reworded in round~2, so compare within a round.}
   \label{fig:mos}
 \end{figure}
 
 \textbf{Round 1} (7 raters, 5 songs, 35 ratings per system; \figref{fig:mos}). Listeners preferred B2 over our Stage~2 model on every criterion; paired \ours{}~$-$~B2: overall $-.80\pm.49$, melody $-.89\pm.45$, harmony $-.77\pm.50$, naturalness $-.49\pm.50$. Favourite version: B2 19, \ours{} 9, B1 7 of 35. \emph{Automatic metrics and listeners disagreed}: \ours{} wins on CA, but B2 keeps the melody as the top voice of every chord and stays on the source rhythm, and our outputs had more notes (130 vs.\ 106 per clip). The difficulty levels were hard to hear: raters ordered the three levels correctly 38\,\% of the time (chance 17\,\%).
 
-\textbf{Stage 3 moves the outputs as intended.} On the 5 survey passages, \texttt{llc\_lis3} has 88 notes per clip (130 before, B2 106), top-melody F1 .89 (.80 before, B2 .99) and a predicted overall of 3.64 (3.15 before, B2 3.66). A plain linear density penalty instead deleted chord tones (CA .92 $\to$ .56); penalising only the excess density keeps them.
+\textbf{Stage 3 moves the outputs as intended.} On the 5 survey passages, Stage~3 has 88 notes per clip (130 before, B2 106), top-melody F1 .89 (.80 before, B2 .99) and a predicted overall of 3.64 (3.15 before, B2 3.66). A plain linear density penalty instead deleted chord tones (CA .92 $\to$ .56); penalising only the excess density keeps them.
 
 \begin{table}[t]
   \centering\small\setlength{\tabcolsep}{2.6pt}
@@ -265,14 +269,14 @@ Table~\ref{tab:e2e} shows two findings. First, beat tracking errors on audio cos
 
 \textbf{Round 2} (4 raters, same 5 songs, the round-1 Old and B2 clips byte for byte; \tabref{tab:round2}). Every rater scored the Stage~3 model above the Stage~2 model (rater means 2.2 vs.\ 1.8, 3.2 vs.\ 3.0, 3.8 vs.\ 3.2, 3.0 vs.\ 2.4), and the paired gap to B2 shrank from $-1.00$ to $-.55$. With 4 raters this is directional, not significant (sign test over raters $p=.125$). Removing the fastest rater (6 minutes, less than the audio length) gives the same picture (New $-$ Old $+.47$, New $-$ B2 $-.33$). B2 is still rated best and is the favourite in 13 of 20 cases. The current audio pipeline improved from 1.37 to 2.00 overall, but this compares across rounds with reworded questions.
 
-\textbf{A voicing reward that does not help listeners.} Penalising same-onset pitch-class doublings and rewarding chord-tone coverage (\texttt{llc\_lisv}) removed 45--65\,\% of doublings relative to \texttt{llc\_lis3}, kept chord accuracy and difficulty control, but left more notes (97 vs.\ 88) and a less clear top melody (.81 vs.\ .89). The round-1 regression predicted a lower rating (3.44 vs.\ 3.64), and listeners agreed: $-.15$ overall and $-.30$ naturalness. Removing doublings alone does not make an arrangement sound better.
+\textbf{A voicing reward that does not help listeners.} Penalising same-onset pitch-class doublings and rewarding chord-tone coverage (Stage~3+voicing) removed 45--65\,\% of doublings relative to Stage~3, kept chord accuracy and difficulty control, but left more notes (97 vs.\ 88) and a less clear top melody (.81 vs.\ .89). The round-1 regression predicted a lower rating (3.44 vs.\ 3.64), and listeners agreed: $-.15$ overall and $-.30$ naturalness. Removing doublings alone does not make an arrangement sound better.
 
 \subsection{Simplifying the Piano First}\label{sec:reduce}
 A learner who plays only part of a score is still recognisable, so a simpler input might give an arrangement listeners prefer. We reduced the piano by fixed rules (not tuned): \emph{outer} keeps only the highest and lowest note of each onset; \emph{beg} also drops short notes under a held higher note and off-beat bass; \emph{sparse} keeps bass on beats 1 and 3 only and merges the top line to an 8th grid.
 
 \textbf{Extraction suffers.} On 91 development songs, without any training, reduction lowered extracted melody F1 by .13 / .20 / .37 and chord accuracy by .05 / .08 / .16 (outer / beg / sparse; 95\,\% CIs $\le\pm.04$) against human labels. The melody is not always the top note, chords need the inner voices, and the learned extractors rely on accompaniment context.
 
-\textbf{Training on reduced prompts does not recover it.} We repeated Stage~2 of \texttt{tmeldq5\_llc} with prompts extracted from the reduced piano while the reward still compared the tab with the original (\texttt{red\_outer}, \texttt{red\_beg}). Table~\ref{tab:reduce} gives the full pipeline on 30 songs: both lose melody and harmony, and are no better than simply reducing the input of the unchanged model. The output is simpler (2.7 vs.\ 3.2 notes per beat). Scoring each guitar against the rule content of its \emph{own} input piano (reduced input $\to$ reduced reference) still gives lower scores than full input $\to$ full reference (melody $-.08$ / $-.11$, chords $-.07$ / $-.10$ for outer / beg; all 95\,\% bootstrap CIs exclude 0), so the model does not follow a simpler piano more faithfully either.
+\textbf{Training on reduced prompts does not recover it.} We repeated the Stage~2-D training with prompts extracted from the reduced piano while the reward still compared the tab with the original (models \emph{Reduced-outer} and \emph{Reduced-beg}). Table~\ref{tab:reduce} gives the full pipeline on 30 songs: both lose melody and harmony, and are no better than simply reducing the input of the unchanged model. The output is simpler (2.7 vs.\ 3.2 notes per beat). Scoring each guitar against the rule content of its \emph{own} input piano (reduced input $\to$ reduced reference) still gives lower scores than full input $\to$ full reference (melody $-.08$ / $-.11$, chords $-.07$ / $-.10$ for outer / beg; all 95\,\% bootstrap CIs exclude 0), so the model does not follow a simpler piano more faithfully either.
 
 \textbf{Conclusion.} Reducing the piano first clearly does not help: it is worse on every measure, at extraction, after retraining, and even against its own simplified input. Its only effect is fewer notes, which the difficulty condition already provides without discarding the input (\tabref{tab:main}).
 
@@ -282,14 +286,14 @@ A learner who plays only part of a score is still recognisable, so a simpler inp
     \toprule
     System (30 songs, MIDI) & MA$_h$ & CA$_h$ & Notes/beat & $D$ \\
     \midrule
-    \texttt{tmeldq5\_llc}, full piano & \textbf{.768} & \textbf{.795} & 3.24 & .68 \\
+    Stage~2-D, full piano & \textbf{.768} & \textbf{.795} & 3.24 & .68 \\
     \quad same model, outer input       & .636 & .748 & 2.70 & .67 \\
-    \texttt{red\_outer}$^\dagger$, outer input & .638 & .747 & 2.66 & .64 \\
+    Reduced-outer$^\dagger$, outer input & .638 & .747 & 2.66 & .64 \\
     \quad same model, beg input         & .560 & .720 & 2.53 & .69 \\
-    \texttt{red\_beg}, beg input        & .560 & .723 & 2.75 & .63 \\
+    Reduced-beg, beg input        & .560 & .723 & 2.75 & .63 \\
     \bottomrule
   \end{tabular}
-  \caption{Simplifying the piano before arranging. ``Same model'' = \texttt{tmeldq5\_llc} with the reduced piano as input, no retraining. $^\dagger$Step 600 of 1500 (stopped twice by out-of-memory under our 50\,\% GPU-memory cap).}
+  \caption{Simplifying the piano before arranging. ``Same model'' = Stage~2-D with the reduced piano as input, no retraining. $^\dagger$Step 600 of 1500 (stopped twice by out-of-memory under our 50\,\% GPU-memory cap).}
   \label{tab:reduce}
 \end{table}
 
@@ -318,7 +322,7 @@ An AI coding assistant was used to help write and debug code, run and log experi
 \begin{CJK*}{UTF8}{bsmi}
 \noindent何吉峻~\textbf{(C.-C. Ho):} System design and implementation (content extractor, tokenizer, Transformer, Stage~1, GRPO with rule rewards, constrained decoding, whole-song arrangement, audio front end); training-stability diagnosis; learned melody and chord extractors; listening tests and analysis; Stage~3 listener reward; report and demo page.
 
-\smallskip\noindent賀少緯~\textbf{(S.-W. Ho):} Benchmarking of arrangement methods, original-key chord scoring, and transition analysis. GRPO fine-tuning and reward ablations, with POP909-CL evaluation and Pop1K7 replication. Melody and chord front-end comparisons and decoding experiments. Audited audio clips, recruited participants and took part in listening-test rounds.
+\smallskip\noindent賀少緯~\textbf{(S.-W. Ho):} Benchmarking of arrangement methods, original-key chord scoring, and transition analysis. GRPO fine-tuning and reward ablations, with POP909-CL evaluation and a replication on the Pop1K7 piano dataset. Melody and chord front-end comparisons and decoding experiments. Audited audio clips, recruited participants and took part in listening-test rounds.
 
 \smallskip\noindent吳以路~\textbf{(Y.-L. Wu):} Piano input reduction experiments, chord boundary ablations. Sustain-aware playability evaluation and dynamic programming for pitch-preserving re-fingering. Sustain-aware reward design, and cross-bar sustain analysis. Participated in listening tests and recruited participants.
 
